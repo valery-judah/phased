@@ -1,0 +1,13 @@
+# Model config: Sonnet 5.5 through Claude Code, with the settings of
+# haiku-5.5-claude-code@2, so a run of both differs in the model only. The timeout is
+# longer, since a phase may now write up to 40,000 output tokens (je-streams@3.2).
+kind: model
+id: sonnet-5.5-claude-code
+version: "1"
+
+api: claude-code            # one isolated `claude -p` call per phase, on this machine
+command: claude
+model: claude-sonnet-5-5    # thinking is always on; only effort sets its depth
+effort: medium              # as haiku-5.5-claude-code@2; others: low, high, xhigh, max
+timeout_seconds: 900
+# No key: it uses this machine's Claude Code login. Claude Code has no temperature.

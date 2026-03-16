@@ -1,0 +1,6 @@
+# Model config: no model call; each phase answers with 13/<case>@<version>/<phase>.json.
+# 13 is 12 with cell integers written verbatim (no commas), to match understanding@3.1.
+kind: model
+id: scripted
+version: "13"
+api: scripted

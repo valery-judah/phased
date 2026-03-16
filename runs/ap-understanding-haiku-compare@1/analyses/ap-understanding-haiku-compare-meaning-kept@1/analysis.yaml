@@ -1,0 +1,13 @@
+analysis: ap-understanding-haiku-compare-meaning-kept@1
+experiment: ap-understanding-haiku-compare@1
+judgings:
+- ap-understanding-haiku-compare-meaning@1
+baseline: baseline
+rule: ranges@1
+exploratory: false
+evals: evals@0.12.0
+python: python@3.12.11
+execution:
+  status: completed
+  started: '2025-11-26T02:34:35Z'
+  ended: '2025-11-26T02:34:35Z'

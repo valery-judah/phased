@@ -1,0 +1,21 @@
+# Experiment: how much the answers of je-understanding@3.3 on Sonnet 5.5 vary between
+# runs. A later experiment that compares a new version with 3.3 can count a change only
+# where it is bigger than this spread. Three Sonnet runs of Claude subscription quota.
+kind: experiment
+id: ap-understanding-sonnet-repeat
+version: "1"
+
+# The question in the five parts of the goal template
+# (docs/evaluation/experiment-model.md, "The basis in empirical research methods"):
+#   object of study: the answers of je-understanding@3.3 on Sonnet 5.5
+#   purpose:         characterize
+#   quality focus:   how much they vary from run to run, under the checks against the
+#                    golden answer
+#   perspective:     the builders of the helper
+#   context:         the one case of ap-understanding@3.2,
+#                    ap-fictitious-vendor-fy25@10, in 3 runs
+question: Do three runs of je-understanding@3.3 on Sonnet 5.5 match the golden answer on the same stages?
+arms:
+  # je-understanding@3.3, sonnet-5.5-claude-code@2, ap-understanding@3.2
+  baseline: ap-understanding-sonnet-claude-code@11
+repeat: 3

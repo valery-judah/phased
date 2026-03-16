@@ -1,0 +1,19 @@
+# Experiment: the smoke check of `runner experiment`. The baseline alone, with scripted
+# answers and no model call. Its judging:
+# evaluation/judgings/ap-streams-scripted-repeat-checks/1.yaml.
+kind: experiment
+id: ap-streams-scripted-repeat
+version: "1"
+
+# The question in the five parts of the goal template
+# (docs/evaluation/experiment-model.md, "The basis in empirical research methods"):
+#   object of study: the runner and the record it keeps
+#   purpose:         evaluate
+#   quality focus:   the same messages sent and the same answers kept in every run
+#   perspective:     the builders of the evaluation
+#   context:         je-streams@3.4 with scripted answers, on the 3 cases of
+#                    ap-streams@1.1, in 3 runs with no model call
+question: Do three runs of ap-streams-scripted@4 send the same messages and keep the same answers?
+arms:
+  baseline: ap-streams-scripted@4
+repeat: 3

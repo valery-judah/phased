@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "ask": [
+      "Bash(task runner:pod -- up *)",
+      "Bash(task runner:pod -- stop *)",
+      "Bash(task runner:pod -- down *)",
+      "Bash(task -x runner:pod -- up *)",
+      "Bash(task -x runner:pod -- stop *)",
+      "Bash(task -x runner:pod -- down *)",
+      "Bash(uv run runner pod up *)",
+      "Bash(uv run runner pod stop *)",
+      "Bash(uv run runner pod down *)",
+      "Bash(task eval:judge *)",
+      "Bash(task -x eval:judge *)",
+      "Bash(uv run python judging.py *)"
+    ]
+  }
+}

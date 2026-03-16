@@ -1,0 +1,19 @@
+# LLM judge: the rule "Do not say or imply that nothing else needs attention" of
+# understanding@3.2, on every text of the answer: the notes, the questions and the
+# lines of not_assessed. It is the product's boundary "no negative assurance"
+# (docs/evaluation/evaluators/evaluation-basis.md), which no evaluator read until this
+# one.
+# Its prompt is no-negative-assurance@1.0, in
+# artifacts/registry/prompts/no-negative-assurance/1.0.md.
+# The model gets the phase's input and answer, between <input> and <answer>, and nothing
+# that names the arm, the run or the system's version.
+kind: evaluator
+id: no-negative-assurance
+version: "1"
+
+system: je-understanding
+phase: understanding
+outputs: [understanding-update@4]
+
+# artifacts/registry/prompts/no-negative-assurance/1.0.md
+prompt: no-negative-assurance@1.0

@@ -1,0 +1,12 @@
+analysis: ap-understanding-sonnet-repeat-questions@1
+experiment: ap-understanding-sonnet-repeat@1
+judgings:
+- ap-understanding-sonnet-repeat-rules@2
+- ap-understanding-sonnet-repeat-measures@1
+exploratory: true
+evals: evals@0.14.0
+python: python@3.12.11
+execution:
+  status: completed
+  started: '2025-11-26T10:00:33Z'
+  ended: '2025-11-26T10:00:33Z'

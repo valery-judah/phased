@@ -1,0 +1,9 @@
+# Judging manifest: the six records of ap-understanding-haiku-compare@1, three of each
+# arm, judged by understanding-checks.
+kind: judging
+id: ap-understanding-haiku-compare-checks
+version: "1"
+
+environment: local  # every record must name it
+records: ap-understanding-haiku-compare@1
+evaluators: understanding-checks@1

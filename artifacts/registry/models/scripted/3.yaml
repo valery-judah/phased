@@ -1,0 +1,6 @@
+# Model config: no model call; each phase answers with 3/<case>@<version>/<phase>.json.
+# 3 holds the answers of je-streams@2.0 for the three cases of ap-streams@1.0.
+kind: model
+id: scripted
+version: "3"
+api: scripted

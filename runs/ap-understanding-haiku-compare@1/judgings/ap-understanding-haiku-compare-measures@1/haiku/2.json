@@ -1,0 +1,67 @@
+{
+  "run": "20251126T021756Z-814d67",
+  "result": "NOT APPLICABLE",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "NOT APPLICABLE",
+      "judges": {
+        "question-load@1": {
+          "scale": "number",
+          "values": {
+            "questions": 5,
+            "words": 161,
+            "longest question": 42
+          },
+          "note": "words in each question: 22, 35, 32, 30, 42"
+        },
+        "question-opening@1": {
+          "scale": "category",
+          "items": {
+            "question 1": {
+              "about": [
+                "SP1"
+              ],
+              "category": "what",
+              "detail": "What drove the change of 1652032 in ACQ-MATCH Dr Inventory /"
+            },
+            "question 2": {
+              "about": [
+                "K1",
+                "SP4"
+              ],
+              "category": "what",
+              "detail": "What is behind the change of 387656 in AP-NONPO Dr Repairs a"
+            },
+            "question 3": {
+              "about": [
+                "PS3",
+                "U1",
+                "U3"
+              ],
+              "category": "how",
+              "detail": "How were the ACQ-MATCH entries posted by K.NOVAK (125591"
+            },
+            "question 4": {
+              "about": [
+                "PS3",
+                "USR1"
+              ],
+              "category": "why",
+              "detail": "Why did the automated SYS_MATCH user not record the ACQ-MATC"
+            },
+            "question 5": {
+              "about": [
+                "CTL2",
+                "K2",
+                "U1",
+                "U4"
+              ],
+              "category": "how",
+              "detail": "how is that access controlled and independently reviewed now"
+            }
+          }
+        }
+      }
+    }
+  }
+}

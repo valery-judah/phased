@@ -1,0 +1,12 @@
+# Run manifest: 2 is 1 with je-understanding@1.1, sonnet-5.5-claude-code@2 and
+# ap-understanding@1.2. The system and the model config only correct comments, and case
+# version 3 has the bundle of version 2, so the message and the settings are those of 1.
+kind: run
+id: ap-understanding-sonnet-claude-code
+version: "2"
+
+environment: local
+system: je-understanding@1.1
+model: sonnet-5.5-claude-code@2     # effort: medium
+# The case ap-fictitious-vendor-fy25@3, with a context and combinations.
+testset: ap-understanding@1.2

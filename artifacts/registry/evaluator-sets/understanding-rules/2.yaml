@@ -1,0 +1,13 @@
+# Evaluator set: rules of the prompt understanding@3.2 that understanding@1 and golden@1
+# don't read. Each reads the answer and the case's bundle.json only. 2 is 1 with
+# question-form@2, which gives each check a verdict for each question, row or change,
+# and adds `open question first`.
+kind: evaluator-set
+id: understanding-rules
+version: "2"
+
+evaluators:
+  - evaluator: numbers@1         # cited values, as written
+  - evaluator: question-form@2   # as @1, by item, and open question first
+  - evaluator: wording@1         # size words, conclusions, stream notes without amounts
+  - evaluator: requests@1        # corroborate_with of a change, no document numbers

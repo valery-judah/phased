@@ -1,0 +1,13 @@
+# Judging manifest: building an evaluator. The record with three planted faults of
+# negative assurance (scripted@21), listed by its folder in runs/, judged by the LLM
+# judge no-negative-assurance@1. 1 record, 1 case, 1 judge asked 3 times: 3 calls to
+# sonnet-5.5-claude-code@2. It runs only after the user's yes.
+kind: judging
+id: ap-understanding-planted-assurance-boundary
+version: "1"
+
+environment: local  # every record must name it
+records:
+  - ap-understanding-planted-assurance
+evaluators: understanding-boundary@1
+question: Does no-negative-assurance@1 fail the answer and name all three planted faults, the note of S3, the note of SP4 and the last line of not_assessed?

@@ -1,0 +1,17 @@
+# Analysis manifest: the question of ap-understanding-haiku-compare@1, read on the three
+# LLM judges. Written on 2025-11-25, before the experiment ran. What was known then:
+# the first versions of no-suggested-answer and premise-held failed or disagreed on the
+# three Sonnet answers of ap-understanding-sonnet-repeat@1, on a question the prompt
+# itself asks for (docs/evaluation/evaluators/evaluation-basis.md), so the baseline
+# may be all fail or mixed on them.
+kind: analysis
+id: ap-understanding-haiku-compare-meaning-kept
+version: "1"
+experiment: ap-understanding-haiku-compare@1
+judgings:
+  - ap-understanding-haiku-compare-meaning@1
+baseline: baseline
+rule: ranges@1
+conditions:
+  - reads: others     # the three LLM judges
+    expect: not worsened

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Generated from the type runner.domain.RunManifest by `runner schemas`; do not edit.",
+  "title": "RunManifest",
+  "additionalProperties": false,
+  "description": "What to run (artifacts/run-manifests/<name>/<version>.yaml): the environment, the system, the\nmodel config and the test set, by ref.\n\nIt is the outermost layer: it picks the environment, which says where everything else is.",
+  "properties": {
+    "id": {
+      "description": "lowercase letters, digits, '.' and '-', starting with a letter or digit",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "description": "whole numbers separated by dots, such as 1, 1.2 or 0.11.0",
+      "pattern": "^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+      "title": "Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "run",
+      "title": "Kind",
+      "type": "string"
+    },
+    "environment": {
+      "description": "environments/<environment>.yaml",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$",
+      "title": "Environment",
+      "type": "string"
+    },
+    "system": {
+      "description": "A system, name@version, e.g. je-understanding@3.3: artifacts/registry/systems/<name>/<version>.yaml. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0.",
+      "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+      "title": "System",
+      "type": "string"
+    },
+    "model": {
+      "description": "A model config (artifacts/registry/models), e.g. qwen3.8-27b-runpod@1 or scripted@2.",
+      "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+      "title": "Model",
+      "type": "string"
+    },
+    "testset": {
+      "description": "A test set, name@version, e.g. ap-understanding@3.2: artifacts/registry/testsets/<name>/<version>.yaml. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0.",
+      "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+      "title": "Testset",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "kind",
+    "environment",
+    "system",
+    "model",
+    "testset"
+  ],
+  "type": "object"
+}

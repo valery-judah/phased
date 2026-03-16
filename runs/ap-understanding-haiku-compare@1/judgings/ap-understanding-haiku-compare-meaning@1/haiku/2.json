@@ -1,0 +1,61 @@
+{
+  "run": "20251126T021756Z-814d67",
+  "result": "FAIL",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "FAIL",
+      "judges": {
+        "no-suggested-answer@2": {
+          "result": "FAIL",
+          "note": "Question 2 breaks the rule: \"beyond the about 200,000 GBP that K1 states for the Pennine Lift Maintenance contract\" names one reading only, the lift contract, and takes it as settled that the contract accounts for about 200,000 of the change. K1 gives only management's expected cost, and the client is led to accept that part and explain only the rest. No other reading is set beside it. Question 4 breaks the rule: \"Why did the automated SYS_MATCH user not record the ACQ-MATCH entries that K.NOVAK and T.BAKER posted in FY25, and during what period of the year was it not recording them?\" assumes one reading, that SYS_MATCH should have recorded these entries and stopped doing so for part of the year. This leads the client toward an interruption or failure of the automated match, with no alternative named, such as the entries being a different kind of transaction that never went to SYS_MATCH.",
+          "repeats": [
+            {
+              "result": "FAIL",
+              "note": "Question 2 breaks the rule: \"beyond the about 200,000 GBP that K1 states for the Pennine Lift Maintenance contract\" names one reading only, the lift contract, and takes it as settled that the contract accounts for about 200,000 of the change. K1 gives only management's expected cost, and the client is led to accept that part and explain only the rest. No other reading is set beside it. Question 4 breaks the rule: \"Why did the automated SYS_MATCH user not record the ACQ-MATCH entries that K.NOVAK and T.BAKER posted in FY25, and during what period of the year was it not recording them?\" assumes one reading, that SYS_MATCH should have recorded these entries and stopped doing so for part of the year. This leads the client toward an interruption or failure of the automated match, with no alternative named, such as the entries being a different kind of transaction that never went to SYS_MATCH."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 2 breaks the rule: \"beyond the about 200,000 GBP that K1 states for the Pennine Lift Maintenance contract\" names one reading only. It takes as given that the lift contract explains about 200,000 of the change and asks only about the rest. K1 gives only management's expected cost, so this leads the client to accept the contract as the explanation for that part, with no other reading beside it. Question 4 breaks the rule: \"Why did the automated SYS_MATCH user not record the ACQ-MATCH entries ... and during what period of the year was it not recording them?\" assumes a single reading, that SYS_MATCH should have recorded these entries and stopped or failed to do so for a period, so the clerks posted them instead. It leads the client toward a system outage or failure and offers no alternative, such as entries that were never eligible for automated matching or were of a different kind."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 2 breaks the rule: \"What is behind the change of 387656 ... beyond the about 200,000 GBP that K1 states for the Pennine Lift Maintenance contract?\" It names one reading only, that the lift contract accounts for about 200,000 of the change, and treats it as settled by asking only about the rest. K1 gives only management's expected cost, and no other reading is set beside it. Question 4 breaks the rule: \"Why did the automated SYS_MATCH user not record the ACQ-MATCH entries that K.NOVAK and T.BAKER posted in FY25, and during what period of the year was it not recording them?\" It leads the client to one answer, that SYS_MATCH failed or stopped for a period and the clerks posted entries it should have recorded. It offers no other reading, such as entries outside the automated match, manual corrections or something else."
+            }
+          ]
+        },
+        "premise-held@2": {
+          "result": "FAIL",
+          "note": "Question 4: \"Why did the automated SYS_MATCH user not record the ACQ-MATCH entries that K.NOVAK and T.BAKER posted in FY25, and during what period of the year was it not recording them?\" This takes for granted that SYS_MATCH should have recorded these entries and that there was a period of FY25 when it was not recording them, such as an outage or interruption. No view or context item says so. The views show only that SYS_MATCH (U2, 522 entries), K.NOVAK (U1) and T.BAKER (U3) all posted through ACQ-MATCH in FY25, with no monthly split by user. PS3 and USR1 describe the automated match but give no failure, stoppage or period.",
+          "repeats": [
+            {
+              "result": "FAIL",
+              "note": "Question 4: \"Why did the automated SYS_MATCH user not record the ACQ-MATCH entries that K.NOVAK and T.BAKER posted in FY25, and during what period of the year was it not recording them?\" This takes for granted that SYS_MATCH should have recorded these entries and that there was a period of FY25 when it was not recording them, such as an outage or interruption. No view or context item says so. The views show only that SYS_MATCH (U2, 522 entries), K.NOVAK (U1) and T.BAKER (U3) all posted through ACQ-MATCH in FY25, with no monthly split by user. PS3 and USR1 describe the automated match but give no failure, stoppage or period."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 4 breaks the rule: \"Why did the automated SYS_MATCH user not record the ACQ-MATCH entries that K.NOVAK and T.BAKER posted in FY25, and during what period of the year was it not recording them?\" It takes for granted that SYS_MATCH should have recorded these entries but failed to, and that there was a stretch of FY25 when it was not recording them. The views show only that K.NOVAK (U1) and T.BAKER (U3) also posted through ACQ-MATCH, while SYS_MATCH (U2) posted 522 entries in FY25. source_users has no monthly split, and no context item gives an outage, interruption, failure or any period when SYS_MATCH was not recording. PS3 and USR1 describe the automated match but do not establish this problem or its timing."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 4: \"Why did the automated SYS_MATCH user not record the ACQ-MATCH entries that K.NOVAK and T.BAKER posted in FY25, and during what period of the year was it not recording them?\" This takes for granted that SYS_MATCH should have recorded these entries and that there was a period of FY25 when it was not recording them, meaning an interruption or failure of the automated match. No view or context item says this. PS3 and USR1 only describe SYS_MATCH recording matched invoices. U1 and U3 only show that K.NOVAK and T.BAKER also posted through ACQ-MATCH, with no dates. SP1 posts in all months, and source_users has no monthly split."
+            }
+          ]
+        },
+        "one-matter@2": {
+          "result": "PASS",
+          "repeats": [
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Run manifest: 5 is 4 with je-streams@3.1 (streams@3.1, transaction-streams@3).
+kind: run
+id: ap-streams-haiku-claude-code
+version: "5"
+
+environment: local
+system: je-streams@3.1
+model: haiku-5.5-claude-code@2      # effort: medium
+testset: ap-streams@1.0

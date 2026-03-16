@@ -1,0 +1,204 @@
+{
+  "run": "20251126T015615Z-997fde",
+  "result": "PASS",
+  "cases": {
+    "ap-minimal-fy25@2": {
+      "result": "PASS",
+      "judges": {
+        "streams@1": {
+          "result": "PASS",
+          "checks": {
+            "format": {
+              "result": "PASS",
+              "detail": "4 streams, 4 questions"
+            },
+            "event found once": {
+              "result": "PASS",
+              "detail": "cash-disbursements (CD-JOURNAL): S1; inventory-acquisitions (ACQ-JOURNAL): S2; edi-equipment-acquisition (EDI-INVOICE): S3; purchase-returns (DM-JOURNAL): S4"
+            },
+            "rows": {
+              "result": "PASS",
+              "detail": "S1: all match; S2: all match; S3: all match; S4: all match"
+            },
+            "months": {
+              "result": "PASS",
+              "detail": "S1: all match; S2: all match; S3: all match; S4: all match"
+            },
+            "status": {
+              "result": "PASS",
+              "detail": "S1: unchanged, expected unchanged; S2: unchanged, expected unchanged; S3: started, expected started; S4: stopped, expected stopped"
+            },
+            "topic and assertion": {
+              "result": "PASS",
+              "detail": "S3: covers process_and_controls, cutoff; S4: covers completeness"
+            },
+            "no other stream": {
+              "result": "PASS",
+              "detail": "every stream matches an event"
+            },
+            "numbers in the table": {
+              "result": "PASS",
+              "detail": "S1: all match; S2: all match; S3: all match; S4: all match"
+            },
+            "tie-out": {
+              "result": "PASS",
+              "detail": "sources: 16 cells compared, 16 agreed; posting_users: 12 cells compared, 12 agreed; osje: 8 cells compared, 8 agreed; posting_patterns: 16 cells compared, 16 agreed"
+            },
+            "numbers in the text": {
+              "result": "PASS",
+              "detail": "every number is a cell"
+            },
+            "questions": {
+              "result": "PASS",
+              "detail": "S3 (started): asked; S4 (stopped): asked"
+            },
+            "one question each": {
+              "result": "PASS",
+              "detail": "each has one question mark"
+            },
+            "questions per stream": {
+              "result": "PASS",
+              "detail": "none has more than 4"
+            },
+            "related stream named": {
+              "result": "PASS",
+              "detail": "each names its related stream"
+            }
+          }
+        }
+      }
+    },
+    "ap-changed-fy25@2": {
+      "result": "PASS",
+      "judges": {
+        "streams@1": {
+          "result": "PASS",
+          "checks": {
+            "format": {
+              "result": "PASS",
+              "detail": "5 streams, 5 questions"
+            },
+            "event found once": {
+              "result": "PASS",
+              "detail": "cash-disbursements (CD-BATCH): S1; insurance-vouchers (INS-VOUCHER): S2; merchandise-acquisitions (ACQ-POST): S3; edi-freight-acquisitions (EDI-FREIGHT): S4; purchase-returns (DM-REBATE): S5"
+            },
+            "rows": {
+              "result": "PASS",
+              "detail": "S1: all match; S2: all match; S3: all match; S4: all match; S5: all match"
+            },
+            "months": {
+              "result": "PASS",
+              "detail": "S1: all match; S2: all match; S3: all match; S4: all match; S5: all match"
+            },
+            "status": {
+              "result": "PASS",
+              "detail": "S1: changed, expected changed; S2: unchanged, expected unchanged; S3: changed, expected changed; S4: started, expected started; S5: stopped, expected stopped"
+            },
+            "topic and assertion": {
+              "result": "PASS",
+              "detail": "S1: covers reason_for_change; S3: covers reason_for_change; S4: covers process_and_controls; S5: covers completeness"
+            },
+            "no other stream": {
+              "result": "PASS",
+              "detail": "every stream matches an event"
+            },
+            "numbers in the table": {
+              "result": "PASS",
+              "detail": "S1: all match; S2: all match; S3: all match; S4: all match; S5: all match"
+            },
+            "tie-out": {
+              "result": "PASS",
+              "detail": "sources: 20 cells compared, 20 agreed; posting_users: 12 cells compared, 12 agreed; osje: 10 cells compared, 10 agreed; posting_patterns: 20 cells compared, 20 agreed"
+            },
+            "numbers in the text": {
+              "result": "PASS",
+              "detail": "every number is a cell"
+            },
+            "questions": {
+              "result": "PASS",
+              "detail": "S1 (changed): asked; S3 (changed): asked; S4 (started): asked; S5 (stopped): asked"
+            },
+            "one question each": {
+              "result": "PASS",
+              "detail": "each has one question mark"
+            },
+            "questions per stream": {
+              "result": "PASS",
+              "detail": "none has more than 4"
+            },
+            "related stream named": {
+              "result": "PASS",
+              "detail": "each names its related stream"
+            }
+          }
+        }
+      }
+    },
+    "ap-multi-stream-fy25@2": {
+      "result": "PASS",
+      "judges": {
+        "streams@1": {
+          "result": "PASS",
+          "checks": {
+            "format": {
+              "result": "PASS",
+              "detail": "5 streams, 9 questions"
+            },
+            "event found once": {
+              "result": "PASS",
+              "detail": "cash-disbursements (CD-JOURNAL): S1; equipment-acquisitions (ACQ-JOURNAL): S2; year-end-cutoff-accrual (MANUAL-JE/P3): S3; cutoff-reversal (MANUAL-JE/P4): S4; note-reclassification (MANUAL-JE/P5): S5"
+            },
+            "rows": {
+              "result": "PASS",
+              "detail": "S1: all match; S2: all match; S3: all match; S4: all match; S5: all match"
+            },
+            "months": {
+              "result": "PASS",
+              "detail": "S1: all match; S2: all match; S3: all match; S4: all match; S5: all match"
+            },
+            "status": {
+              "result": "PASS",
+              "detail": "S1: unchanged, expected unchanged; S2: unchanged, expected unchanged; S3: changed, expected changed; S4: unchanged, expected unchanged; S5: started, expected started"
+            },
+            "topic and assertion": {
+              "result": "PASS",
+              "detail": "S3: covers process_and_controls, cutoff; S4: covers related_stream; S5: covers process_and_controls, classification"
+            },
+            "no other stream": {
+              "result": "PASS",
+              "detail": "every stream matches an event"
+            },
+            "numbers in the table": {
+              "result": "PASS",
+              "detail": "S1: all match; S2: all match; S3: all match; S4: all match; S5: all match"
+            },
+            "tie-out": {
+              "result": "PASS",
+              "detail": "sources: 12 cells compared, 12 agreed; posting_users: 12 cells compared, 12 agreed; osje: 8 cells compared, 8 agreed; posting_patterns: 20 cells compared, 20 agreed"
+            },
+            "numbers in the text": {
+              "result": "PASS",
+              "detail": "every number is a cell"
+            },
+            "questions": {
+              "result": "PASS",
+              "detail": "S3 (changed, source with several streams, opposite-direction pair): asked; S4 (source with several streams, opposite-direction pair): asked; S5 (started, source with several streams): asked"
+            },
+            "one question each": {
+              "result": "PASS",
+              "detail": "each has one question mark"
+            },
+            "questions per stream": {
+              "result": "PASS",
+              "detail": "none has more than 4"
+            },
+            "related stream named": {
+              "result": "PASS",
+              "detail": "each names its related stream"
+            }
+          }
+        }
+      }
+    }
+  }
+}

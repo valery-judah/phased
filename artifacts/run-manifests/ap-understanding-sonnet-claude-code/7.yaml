@@ -1,0 +1,10 @@
+# Run manifest: 7 is 6 on a case where clerks post through ACQ-MATCH while the automated
+# match is stopped, and nobody tells the auditor.
+kind: run
+id: ap-understanding-sonnet-claude-code
+version: "7"
+
+environment: local
+system: je-understanding@2.1
+model: sonnet-5.5-claude-code@2     # effort: medium
+testset: ap-understanding@2.1       # ap-fictitious-vendor-fy25@7

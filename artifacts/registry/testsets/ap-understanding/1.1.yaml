@@ -1,0 +1,12 @@
+# Test set: simulated Acquisition and payment cycle cases with a context and the view
+# `combinations`, for je-understanding@1.0.
+# 1.1 has version 2 of the case: its known event K1 gives the lift contract's cost for
+# FY25. In version 1 it gave a year's cost of a contract that started in March, so a
+# reader couldn't tell whether it covered the change.
+kind: testset
+id: ap-understanding
+version: "1.1"
+designed_by: claude
+
+cases:
+  - ap-fictitious-vendor-fy25@2   # a known new contract, a staff cut, an uncovered rise

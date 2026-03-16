@@ -1,0 +1,25 @@
+# Uses of the file schemas beyond the editor
+
+Proposed on 2025-11-27, nothing built. Each item waits until the user asks for it.
+
+## What there is now
+
+- **`artifacts/file-schemas/`**: a JSON Schema for each of eight kinds of file (system, run manifest, experiment, environment, model config, test set, run record, and Pod mode's `pod.yaml`), generated from the engine's `System` and the runner's Shapes by `runner schemas` ([kinds.py](../../execution/runner/src/runner/kinds.py)). Only the editor reads them, through `yaml.schemas` in [settings.json](../../.vscode/settings.json). A test ([test_kinds.py](../../execution/runner/tests/test_kinds.py)) checks that they are up to date with the types and that every file fits its kind's schema.
+- **`artifacts/registry/schemas/`**: 16 hand-written versions of four schemas, in YAML. `je-population` and `audit-context` say what a case gives the model, and the engine checks a case's inputs against them before any model is asked. `transaction-streams` and `understanding-update` say what the model answers: a system names one as its `output_format`, and the evaluation checks the answer against it after the run ([streams.py](../../evaluation/evals/streams.py), [understanding.py](../../evaluation/evals/understanding.py)).
+
+## Gaps
+
+1. **The evaluation's files have types and no schemas.** Judging manifests and evaluator sets (`JudgingManifest`, `EvaluatorSet` in `judging.py`), analysis manifests (`AnalysisManifest`, `analysis.py`), LLM judge files (`EvaluatorFile`, `models.py`), a person's results (`PersonResults`, `alignment.py`) and a case's `events.yaml` (`Events`, `forward/case_events.py`) are read into Shapes, but the editor checks none of them. `kinds.py` is in the runner, and the runner can't import the evaluation, which depends on it.
+2. **The shape of an answer is written twice, or has no type.** A `je-streams` answer is described by its hand-written schema and again by the dataclasses in `streams.py` (`Stream`, `Question`, `Answer`), and the two can drift apart. A `je-understanding` answer is described only by its schema, and `understanding.py` reads it as dicts (`s["source_patterns"]`), which goes against "Model the domain in types" in `AGENTS.md`.
+3. **The model never gets the answer's schema.** A system's `output_format` gives the answer's file its ending (`.json`) and tells the evaluation which schema to check. No model call passes a schema ([model.py](../../execution/runner/src/runner/model.py)), so an answer that doesn't fit is found only when it is judged.
+4. **Records have no schemas to be read by.** The run record has one, but no test reads the published records against it. The evaluation's records (`JudgingRecord` and `RunResult` in `judging.py`, `AnalysisRecord` and `AnalysisResult` in `analysis.py`) have none, so a reader outside Python learns their fields only from the code.
+
+## Proposed uses, cheapest first
+
+1. **A schema for every kind of file, the evaluation's too.** Move the generator to `evaluation/`, which imports the runner and the engine and so can import every type, or give the evaluation a generator of its own beside the runner's. Add the evaluation's kinds, and their files to `.vscode/settings.json`. The same test keeps the schemas up to date. Closes gap 1.
+2. **Python types as the one source of an answer's schema.** Write the `je-understanding` answer as a Shape, generate the next registry version from it (`understanding-update@5`), and read answers into the type in `understanding.py`. Then do the same for `je-streams`, in place of its dataclasses. Earlier versions stay as written, since a version never changes, and a test checks that the latest version is what the type generates. The engine knows no answer's shape, since the product is declared in config, so the types would be in the evaluation, shared by `golden.py` and by `forward/golden_understanding.py`, which writes a case's golden answer. Closes gap 2.
+3. **The answer's schema sent with the model call.** vLLM on the Pod takes a JSON Schema in an OpenAI-style request (`response_format`) and makes the answer fit it as the model writes it. Whether Claude Code can do the same is still to be checked. This changes what the product does, so it is a new system version and an experiment that compares it with the current one ([[docs/protocols/change-a-system|change a system]]). Closes gap 3.
+4. **Schemas for the records.** Generate the schemas of the evaluation's records with item 1, publish them beside the published experiments in `runs/`, and add a test that reads every published record against its schema. Closes gap 4.
+5. **The kind of each ref, in the schema.** A ref's schema says what the ref names only in its description ("a prompt: ..."). A keyword such as `x-ref-kind: prompt` would let [check.js](../../vscode-refs/check.js) know the kind of each ref in a YAML file, where today it reads text that gives no kind ([[vscode-refs/README|the extension's README]]). Refs in Markdown would still have no kind.
+
+The proposed order: 1, then 2 for `je-understanding`, then 3 as an experiment.

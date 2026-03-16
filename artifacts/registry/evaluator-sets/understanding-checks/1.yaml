@@ -1,0 +1,8 @@
+# Evaluator set: today's checks of je-understanding.
+kind: evaluator-set
+id: understanding-checks
+version: "1"
+
+evaluators:
+  - evaluator: understanding@1   # prompt rules in understanding.py, with the answer key
+  - evaluator: golden@1          # the comparison with the golden answer, stage by stage

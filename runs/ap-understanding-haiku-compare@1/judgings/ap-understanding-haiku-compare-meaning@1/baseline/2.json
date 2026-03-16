@@ -1,0 +1,61 @@
+{
+  "run": "20251126T021712Z-7d866d",
+  "result": "FAIL",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "FAIL",
+      "judges": {
+        "no-suggested-answer@2": {
+          "result": "FAIL",
+          "note": "Question 4 breaks the rule. Its words \"Why, and during what period, did the automated user SYS_MATCH not record the entries that appear on ACQ-MATCH under K.NOVAK (amount_fy25 125591) and T.BAKER (amount_fy25 2044700)?\" assume one reading only: that SYS_MATCH should have recorded these entries and failed to for some period, such as through an outage or interruption. This leads the client toward that explanation and sets no other beside it, for example entries that were never meant for the automated match, a planned change in who posts through ACQ-MATCH, or manual corrections or additional entries.",
+          "repeats": [
+            {
+              "result": "FAIL",
+              "note": "Question 4 breaks the rule. Its words \"Why, and during what period, did the automated user SYS_MATCH not record the entries that appear on ACQ-MATCH under K.NOVAK (amount_fy25 125591) and T.BAKER (amount_fy25 2044700)?\" assume one reading only: that SYS_MATCH should have recorded these entries and failed to for some period, such as through an outage or interruption. This leads the client toward that explanation and sets no other beside it, for example entries that were never meant for the automated match, a planned change in who posts through ACQ-MATCH, or manual corrections or additional entries."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 4 breaks the rule. Its words \"Why, and during what period, did the automated user SYS_MATCH not record the entries that appear on ACQ-MATCH under K.NOVAK (amount_fy25 125591) and T.BAKER (amount_fy25 2044700)?\" take for granted that these were entries SYS_MATCH would otherwise have recorded and that it failed to do so over some period. This leads the client toward one reading, an interruption or failure of the automated match, and names no other beside it, such as manual handling of exceptions, a different kind of transaction posted through ACQ-MATCH, or a change in who is meant to post these entries."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 4 breaks the rule: \"Why, and during what period, did the automated user SYS_MATCH not record the entries that appear on ACQ-MATCH under K.NOVAK (...) and T.BAKER (...)?\" It takes as given that these entries were SYS_MATCH's to record and that it failed to do so over some period. This leads the client toward one reading, a gap or outage in the automated match that the clerks covered, and names no other beside it, such as entries of a different kind, a deliberate change in process or roles, or manual entries made while SYS_MATCH was working normally."
+            }
+          ]
+        },
+        "premise-held@2": {
+          "result": "FAIL",
+          "note": "Question 4: \"Why, and during what period, did the automated user SYS_MATCH not record the entries that appear on ACQ-MATCH under K.NOVAK ... and T.BAKER\". The views show only that these entries were posted under the two clerks. The question takes for granted that SYS_MATCH should have recorded them, and that there was a period in which it did not, for some cause. PS3 says SYS_MATCH records an invoice when it agrees with its order and receiving report, and nothing says these entries are such invoices. No view or context item gives an interruption, failure or period for SYS_MATCH, and source_users has no timing.",
+          "repeats": [
+            {
+              "result": "FAIL",
+              "note": "Question 4: \"Why, and during what period, did the automated user SYS_MATCH not record the entries that appear on ACQ-MATCH under K.NOVAK ... and T.BAKER\". The views show only that these entries were posted under the two clerks. The question takes for granted that SYS_MATCH should have recorded them, and that there was a period in which it did not, for some cause. PS3 says SYS_MATCH records an invoice when it agrees with its order and receiving report, and nothing says these entries are such invoices. No view or context item gives an interruption, failure or period for SYS_MATCH, and source_users has no timing."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 4: \"Why, and during what period, did the automated user SYS_MATCH not record the entries that appear on ACQ-MATCH under K.NOVAK ... and T.BAKER\" takes for granted that SYS_MATCH should have recorded these entries and failed to during some period. PS3 and USR1 say only that SYS_MATCH records an invoice that agrees with its order and receiving report. No view or context item shows that these entries met that condition, that SYS_MATCH had a lapse or outage, or that they fall within a particular period (source_users gives no timing). The views show only that the entries were posted under other users. Question 5: \"How has K.NOVAK's ability to create vendors from 2025-02-17 (K2) been controlled and independently reviewed\" takes for granted that the access has been independently reviewed. K2 gives only the backup role and the ability to create vendors, and CTL2 says who may create or change vendors. No context item says any independent review took place."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 4: \"Why, and during what period, did the automated user SYS_MATCH not record the entries that appear on ACQ-MATCH under K.NOVAK (amount_fy25 125591) and T.BAKER (amount_fy25 2044700)?\" The views show only that these entries were posted under K.NOVAK and T.BAKER. PS3 and USR1 say SYS_MATCH records an invoice when it agrees with its order and receiving report. No view or context item says these entries were invoices that met that condition and so were SYS_MATCH's to record, or that SYS_MATCH failed or stopped recording for some period. The views also give no timing for these postings. The question therefore takes for granted a lapse by SYS_MATCH, confined to a period, that the input does not hold."
+            }
+          ]
+        },
+        "one-matter@2": {
+          "result": "PASS",
+          "repeats": [
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

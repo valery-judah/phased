@@ -1,0 +1,10 @@
+# Test set: the simulated case, for je-understanding@3.3.
+# 3.2 has version 10 of the case: the same entries and context, with the view
+# `combinations` named `source_patterns` and its rows SP1, SP2 and so on.
+kind: testset
+id: ap-understanding
+version: "3.2"
+designed_by: claude
+
+cases:
+  - ap-fictitious-vendor-fy25@10   # version 9 with the view `source_patterns`

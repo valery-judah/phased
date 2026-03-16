@@ -1,0 +1,66 @@
+{
+  "streams": [
+    {
+      "id": "S1",
+      "source": "CD-JOURNAL",
+      "preparer": "SYS_AP",
+      "other_side_account": "Cash in bank",
+      "posting_pattern": "P1",
+      "totals_view": "sources",
+      "months": { "current": "all", "prior": "all" },
+      "amount": { "current": 1200000, "prior": 1200000 },
+      "entries": { "current": 12, "prior": 12 },
+      "status": "unchanged",
+      "linked_by": "CD-JOURNAL matches Cash in bank and P1 on 1,200,000 across 12 entries in both periods; SYS_AP in FY24 matches CD-JOURNAL alone on 1,200,000 and 12 entries, and every month of trend holds at least 100,000 on the assumption that the 12 entries are equal."
+    },
+    {
+      "id": "S2",
+      "source": "ACQ-JOURNAL",
+      "preparer": "J.MILLER",
+      "other_side_account": "Inventory",
+      "posting_pattern": "P2",
+      "totals_view": "sources",
+      "months": { "current": ["Apr", "Oct"], "prior": ["Apr", "Oct"] },
+      "amount": { "current": 1000000, "prior": 1000000 },
+      "entries": { "current": 2, "prior": 2 },
+      "status": "unchanged",
+      "linked_by": "ACQ-JOURNAL matches J.MILLER, Inventory and P2 on 1,000,000 and 2 entries in both periods; Apr and Oct hold 600,000 in both periods against 100,000 in baseline months on the assumption of equal entries."
+    },
+    {
+      "id": "S3",
+      "source": "EDI-INVOICE",
+      "preparer": "SYS_AP",
+      "other_side_account": "Equipment",
+      "posting_pattern": "P3",
+      "totals_view": "sources",
+      "months": { "current": ["Dec"], "prior": [] },
+      "amount": { "current": 3000000, "prior": null },
+      "entries": { "current": 1, "prior": null },
+      "status": "started",
+      "linked_by": "EDI-INVOICE matches Equipment and P3 on 3,000,000 and 1 entry in FY25; SYS_AP holds 4,200,000 across 13 entries in FY25, matching CD-JOURNAL and EDI-INVOICE together, and Dec holds 3,100,000 in FY25 against 100,000 in FY24."
+    },
+    {
+      "id": "S4",
+      "source": "DM-JOURNAL",
+      "preparer": "R.SINGH",
+      "other_side_account": "Purchase returns and allowances",
+      "posting_pattern": "P4",
+      "totals_view": "sources",
+      "months": { "current": [], "prior": ["Mar", "Sep"] },
+      "amount": { "current": null, "prior": 600000 },
+      "entries": { "current": null, "prior": 2 },
+      "status": "stopped",
+      "linked_by": "DM-JOURNAL matches R.SINGH, Purchase returns and allowances and P4 on 600,000 and 2 entries in FY24; Mar and Sep hold 400,000 in FY24 against 100,000 in FY25 on the assumption of equal entries."
+    }
+  ],
+  "questions": [
+    {
+      "stream": "S3",
+      "question": "Does the December FY25 EDI-INVOICE credit of 3,000,000 against Equipment reflect a new supplier EDI interface, and do the receiving report and shipping terms confirm title passed on or before year end?"
+    },
+    {
+      "stream": "S4",
+      "question": "Why did DM-JOURNAL postings against Purchase returns and allowances stop in FY25 after 600,000 across 2 entries in FY24—were there no supplier returns or are debit memos now recorded in another journal?"
+    }
+  ]
+}

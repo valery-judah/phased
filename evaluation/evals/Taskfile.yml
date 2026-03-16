@@ -1,0 +1,106 @@
+version: "3"
+
+tasks:
+  default:
+    desc: Show the task catalog
+    cmds:
+      - task: help
+
+  help:
+    desc: Show the task catalog
+    cmds:
+      - task --list
+
+  repo:sync:
+    desc: Sync development dependencies
+    cmds:
+      - uv sync --group dev {{.CLI_ARGS}}
+
+  repo:lock:
+    desc: "Re-lock dependencies: -- --upgrade-package <package>, or -- --upgrade for all"
+    cmds:
+      - uv lock {{.CLI_ARGS}}
+
+  repo:add:
+    desc: "Add a dependency and lock it: -- <package>, or -- --dev <package> for a dev one"
+    cmds:
+      - uv add {{.CLI_ARGS}}
+
+  quality:fmt:
+    desc: Format and auto-fix lint issues
+    cmds:
+      - uv run ruff format . {{.CLI_ARGS}}
+      - uv run ruff check . --fix {{.CLI_ARGS}}
+
+  quality:fmt:check:
+    desc: Check formatting without modifying files
+    cmds:
+      - uv run ruff format . --check {{.CLI_ARGS}}
+
+  quality:lint:
+    desc: Run lint checks
+    cmds:
+      - uv run ruff check . {{.CLI_ARGS}}
+
+  quality:type:
+    desc: Run static type checks
+    cmds:
+      - uv run pyright {{.CLI_ARGS}}
+
+  quality:test:
+    desc: Run tests
+    cmds:
+      - uv run pytest {{.CLI_ARGS}}
+
+  quality:verify:
+    desc: Run the read-only verification suite
+    cmds:
+      - task: quality:fmt:check
+      - task: quality:lint
+      - task: quality:type
+      - task: quality:test
+
+  quality:check:
+    desc: Alias for the read-only verification suite
+    cmds:
+      - task: quality:verify
+
+  eval:judge:
+    desc: "Judge the records a judging manifest names: -- <judging>@<version>"
+    cmds:
+      - uv run python judging.py {{.CLI_ARGS}}
+
+  eval:tables:
+    desc: "Print the tables of an experiment's judgings: -- <experiment>@<version>"
+    cmds:
+      - uv run python analysis.py --tables {{.CLI_ARGS}}
+
+  eval:analyse:
+    desc: "Carry out an analysis manifest, keep its output and write its charts: -- <analysis>@<version>"
+    cmds:
+      - uv run python analysis.py {{.CLI_ARGS}}
+
+  eval:charts:
+    desc: "Write the charts of kept analyses again: -- <analysis>@<version> ..."
+    cmds:
+      - uv run python charts.py {{.CLI_ARGS}}
+
+  eval:align:
+    desc: "Set a kept judging beside a file of a person's results: -- <judging>@<version> <person-results>@<version>"
+    cmds:
+      - uv run python alignment.py {{.CLI_ARGS}}
+
+  eval:streams:
+    desc: "Run the checks of the transaction streams system on one record: -- ../../runs/<record>"
+    cmds:
+      - uv run python streams.py {{.CLI_ARGS}}
+
+  eval:understanding:
+    desc: "Run the checks of the understanding system on one record: -- ../../runs/<record>"
+    cmds:
+      - uv run python understanding.py {{.CLI_ARGS}}
+
+  eval:golden:
+    desc: "Compare each case of one understanding record with its golden answer: -- ../../runs/<record>"
+    cmds:
+      - uv run python golden.py {{.CLI_ARGS}}

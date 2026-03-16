@@ -1,0 +1,15 @@
+# Test set: simulated Acquisition and payment cycle cases with a context and the views
+# `combinations` (source by posting pattern) and `source_users` (source by posting
+# user), for je-understanding@2.0 and later.
+# 2.1 has version 7 of the case: for six weeks the automated three-way match is stopped
+# and the clerks post the invoices by hand through ACQ-MATCH, and nobody tells the
+# auditor. So source_users has two posting users on ACQ-MATCH that the expectation
+# doesn't name, U1 and U3; every other view and the context are as in version 6.
+kind: testset
+id: ap-understanding
+version: "2.1"
+designed_by: claude
+
+cases:
+  # Version 6, and posting users on ACQ-MATCH that the expectation doesn't name.
+  - ap-fictitious-vendor-fy25@7

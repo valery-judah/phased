@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Generated from the type runner.domain.PodMachine by `runner schemas`; do not edit.",
+  "title": "PodMachine",
+  "additionalProperties": false,
+  "description": "Pod mode: the machine `runner pod up` rents on RunPod (execution/infra/runpod/pod.yaml, the\nenvironment's `machines.pod`). Read before RunPod is called, so a mistake costs nothing.",
+  "properties": {
+    "kind": {
+      "const": "pod",
+      "title": "Kind",
+      "type": "string"
+    },
+    "name": {
+      "description": "The Pod's name on RunPod; there is one Pod at a time, found by this name.",
+      "title": "Name",
+      "type": "string"
+    },
+    "cloud": {
+      "description": "SECURE: RunPod's data centers; COMMUNITY: cheaper, third-party hosts.",
+      "enum": [
+        "SECURE",
+        "COMMUNITY"
+      ],
+      "title": "Cloud",
+      "type": "string"
+    },
+    "gpus": {
+      "description": "RunPod's GPU ids, tried in this order until one is in stock.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Gpus",
+      "type": "array"
+    },
+    "image": {
+      "description": "The container image; it must have sshd, uv and Python 3.12.",
+      "title": "Image",
+      "type": "string"
+    },
+    "min_cuda": {
+      "description": "The oldest CUDA version the host's driver may have, such as \"13.0\".",
+      "title": "Min Cuda",
+      "type": "string"
+    },
+    "container_disk_gb": {
+      "description": "vLLM, the model's weights and caches; wiped when the Pod stops.",
+      "exclusiveMinimum": 0,
+      "title": "Container Disk Gb",
+      "type": "integer"
+    },
+    "stop_after_hours": {
+      "description": "A Pod not stopped by hand stops itself this long after each `up`.",
+      "exclusiveMinimum": 0,
+      "title": "Stop After Hours",
+      "type": "number"
+    },
+    "ssh_key": {
+      "description": "The private key; its public half is in the RunPod account's SSH keys. May start with ~.",
+      "format": "path",
+      "title": "Ssh Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "name",
+    "cloud",
+    "gpus",
+    "image",
+    "min_cuda",
+    "container_disk_gb",
+    "stop_after_hours",
+    "ssh_key"
+  ],
+  "type": "object"
+}

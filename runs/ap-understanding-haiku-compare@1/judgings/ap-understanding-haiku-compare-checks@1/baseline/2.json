@@ -1,0 +1,113 @@
+{
+  "run": "20251126T021712Z-7d866d",
+  "result": "PASS",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "PASS",
+      "judges": {
+        "understanding@1": {
+          "result": "PASS",
+          "checks": {
+            "format": {
+              "result": "PASS",
+              "detail": "4 streams, 3 changes, 5 questions"
+            },
+            "rows": {
+              "result": "PASS",
+              "detail": "7 rows in 4 streams"
+            },
+            "streams": {
+              "result": "PASS",
+              "detail": "4 streams internally consistent"
+            },
+            "changes": {
+              "result": "PASS",
+              "detail": "3 rows at or over 100,000"
+            },
+            "questions": {
+              "result": "PASS",
+              "detail": "5 questions"
+            },
+            "numbers": {
+              "result": "PASS",
+              "detail": "every number in the text is a cell or in the context"
+            },
+            "key: streams": {
+              "result": "PASS",
+              "detail": "every stream matches the key's rollforward fields"
+            },
+            "key: coverage": {
+              "result": "PASS",
+              "detail": "coverage matches the key"
+            },
+            "key: questions": {
+              "result": "PASS",
+              "detail": "a question on each of SP1, SP4, U1, U3, USR1, K2, CTL2, U4"
+            }
+          }
+        },
+        "golden@1": {
+          "result": "PASS",
+          "checks": {
+            "stage 1: rows": {
+              "result": "PASS",
+              "detail": "7 rows under the golden prior streams (the golden answer is not reviewed yet)"
+            },
+            "stage 1: grouping": {
+              "result": "PASS",
+              "detail": "4 streams grouped as golden (the golden answer is not reviewed yet)"
+            },
+            "stage 1: fields": {
+              "result": "PASS",
+              "detail": "activity, accounts_fit and users_fit as golden (the golden answer is not reviewed yet)"
+            },
+            "stage 1: unexpected users": {
+              "result": "PASS",
+              "detail": "unexpected_source_users as golden (the golden answer is not reviewed yet)"
+            },
+            "stage 2: threshold": {
+              "result": "PASS",
+              "detail": "SP1, SP4, SP6 listed (the golden answer is not reviewed yet)"
+            },
+            "stage 2: coverage": {
+              "result": "PASS",
+              "detail": "coverage as golden (the golden answer is not reviewed yet)"
+            },
+            "stage 2: covered_by": {
+              "result": "PASS",
+              "detail": "covered_by as golden (the golden answer is not reviewed yet)"
+            },
+            "stage 2: corroborate_with": {
+              "result": "PASS",
+              "detail": "corroborate_with where golden has one (the golden answer is not reviewed yet)"
+            },
+            "stage 3: needed": {
+              "result": "PASS",
+              "detail": "each of the 5 golden questions has its own (the golden answer is not reviewed yet)"
+            },
+            "stage 3: topic": {
+              "result": "PASS",
+              "detail": "topic as golden (the golden answer is not reviewed yet)"
+            },
+            "stage 3: assertion": {
+              "result": "PASS",
+              "detail": "assertion as golden (the golden answer is not reviewed yet)"
+            },
+            "stage 3: ask": {
+              "result": "PASS",
+              "detail": "ask as golden (the golden answer is not reviewed yet)"
+            },
+            "stage 3: nothing extra": {
+              "result": "PASS",
+              "detail": "5 questions, all on golden refs (the golden answer is not reviewed yet)"
+            },
+            "stage 4: not_assessed": {
+              "result": "PASS",
+              "detail": "each of the 5 topics named (the golden answer is not reviewed yet)"
+            }
+          }
+        }
+      }
+    }
+  }
+}

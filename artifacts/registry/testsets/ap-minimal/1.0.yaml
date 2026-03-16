@@ -1,0 +1,11 @@
+# Test set: a minimal Acquisition and payment cycle population on Accounts payable
+# (docs/workstreams/ws001_economic_activity.md).
+kind: testset
+id: ap-minimal
+version: "1.0"
+designed_by: copilot
+
+cases:
+  # Four Acquisition and payment streams, and 4 FY25 lines: December entries and entries
+  # of 500,000 USD or more.
+  - ap-minimal-fy25@1

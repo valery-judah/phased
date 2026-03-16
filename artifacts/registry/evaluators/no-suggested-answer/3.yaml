@@ -1,0 +1,17 @@
+# LLM judge: the rule `no suggested answer` of understanding@3.2, asked about each
+# question. 3 is 2 asked about each question at once: its prompt,
+# no-suggested-answer@2.0, keeps the rule of no-suggested-answer@1.0 word for word and
+# asks for one result for each question, PASS, or FAIL with a note. Each question is an
+# item, kept with the ids its about names, and the repeats must agree on each question.
+# The model gets the phase's input and answer, between <input> and <answer>, and nothing
+# that names the arm, the run or the system's version.
+kind: evaluator
+id: no-suggested-answer
+version: "3"
+
+system: je-understanding
+phase: understanding
+outputs: [understanding-update@4]
+
+prompt: no-suggested-answer@2.0  # artifacts/registry/prompts/no-suggested-answer/2.0.md
+asks: question

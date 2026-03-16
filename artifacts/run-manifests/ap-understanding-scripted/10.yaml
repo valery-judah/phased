@@ -1,0 +1,10 @@
+# Run manifest: scripted smoke run of je-understanding@3.3 on a case with the view
+# `source_patterns`.
+kind: run
+id: ap-understanding-scripted
+version: "10"
+
+environment: local
+system: je-understanding@3.3
+model: scripted@15                  # the reference answer, no model call
+testset: ap-understanding@3.2       # ap-fictitious-vendor-fy25@10

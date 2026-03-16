@@ -1,0 +1,21 @@
+# System: transaction streams and inquiries, to understand the flows of transactions.
+# 3.1 keeps the streams of 3.0 and changes the questions: each asks one thing, with one
+# `topic`, at most one `assertion`, the role to `ask` and what to `corroborate_with`.
+# The prompt no longer takes a source as manual from its name, states how streams pair
+# across a period end, and holds no figure or situation of a test case
+# (docs/workstreams/ws001_prompt_refactor.md, sections 5 and 6).
+kind: pipeline
+id: je-streams
+version: "3.1"
+engine: phased@0.13.0
+
+inputs:
+  population: je-population@1
+
+output_format: transaction-streams@3    # checked in evaluation/evals/streams.py
+
+phases:
+  - id: streams
+    prompt: streams@3.1
+    receives: [population.scope, population.views]
+    max_output_tokens: 16000

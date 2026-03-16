@@ -1,0 +1,11 @@
+# Judging manifest: the six records of ap-understanding-haiku-compare@1, three of each
+# arm, judged by understanding-meaning@4: no-suggested-answer@3 alone, asked about each
+# question. The answer of haiku/3 can't be read, and its model isn't asked: 5 records x
+# 1 LLM judge x 3 = 15 Sonnet calls.
+kind: judging
+id: ap-understanding-haiku-compare-meaning
+version: "2"
+
+environment: local  # every record must name it
+records: ap-understanding-haiku-compare@1
+evaluators: understanding-meaning@4

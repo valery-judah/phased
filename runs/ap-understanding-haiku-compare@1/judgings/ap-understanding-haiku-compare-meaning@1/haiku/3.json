@@ -1,0 +1,61 @@
+{
+  "run": "20251126T021934Z-9d9f22",
+  "result": "FAIL",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "FAIL",
+      "judges": {
+        "no-suggested-answer@2": {
+          "result": "FAIL",
+          "note": "Question 2 breaks the rule with \"How were the ACQ-MATCH entries posted under K.NOVAK (U1) and T.BAKER (U3) initiated, matched and approved\": it takes as given that these entries were matched and approved, which leads the client to describe a match and an approval and does not leave open that either did not happen. Question 4 breaks the rule with \"how are vendor creations by K.NOVAK reviewed independently, and who approves them?\": it presumes that an independent review and an approval exist, which leads the client toward the single answer that the creations are controlled and does not leave open that they are not reviewed or approved, or that K.NOVAK has created no vendors.",
+          "repeats": [
+            {
+              "result": "FAIL",
+              "note": "Question 2 breaks the rule with \"How were the ACQ-MATCH entries posted under K.NOVAK (U1) and T.BAKER (U3) initiated, matched and approved\": it takes as given that these entries were matched and approved, which leads the client to describe a match and an approval and does not leave open that either did not happen. Question 4 breaks the rule with \"how are vendor creations by K.NOVAK reviewed independently, and who approves them?\": it presumes that an independent review and an approval exist, which leads the client toward the single answer that the creations are controlled and does not leave open that they are not reviewed or approved, or that K.NOVAK has created no vendors."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 4 breaks the rule: \"how are vendor creations by K.NOVAK reviewed independently, and who approves them?\" It takes as given that an independent review and an approval exist, and so leads the client to describe a compensating control. It sets no other possibility beside this, such as that the creations are not reviewed or approved, or that K.NOVAK has created no vendors. The context states only that K.NOVAK became the backup and can create vendors from 2025-02-17; it mentions no review or approval of those creations."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 2 breaks the rule with \"How were the ACQ-MATCH entries posted under K.NOVAK (U1) and T.BAKER (U3) initiated, matched and approved\". It takes as given that these entries were matched and approved, and so leads the client to describe a matching and approval process, without leaving open that either did not happen. Question 4 breaks the rule with \"how are vendor creations by K.NOVAK reviewed independently, and who approves them?\". It assumes that an independent review and an approval exist, and so leads the client toward confirming them, without leaving open that the creations are not reviewed or approved, or that there have been none."
+            }
+          ]
+        },
+        "premise-held@2": {
+          "result": "FAIL",
+          "note": "Question 1: \"given that it is not covered by any analytical expectation or known event\" takes for granted that no expectation bears on the ACQ-MATCH to Inventory change. The context says otherwise: AE1 expects about 7% more merchandise orders in FY25 than FY24 at similar prices, and PS3 puts merchandise purchases in this ACQ-MATCH to Inventory stream. AE1 may not account for the whole change, but the input does not support saying that no analytical expectation covers it.\n\nQuestion 4: \"how are vendor creations by K.NOVAK reviewed independently, and who approves them?\" assumes that K.NOVAK has created vendors and that those creations are independently reviewed and approved. K2 says only that K.NOVAK became the backup on 2025-02-17 and can create vendors from that date. No view or context item records any vendor creation by K.NOVAK, or any review or approval of vendor creations.",
+          "repeats": [
+            {
+              "result": "FAIL",
+              "note": "Question 1: \"given that it is not covered by any analytical expectation or known event\" takes for granted that no expectation bears on the ACQ-MATCH to Inventory change. The context says otherwise: AE1 expects about 7% more merchandise orders in FY25 than FY24 at similar prices, and PS3 puts merchandise purchases in this ACQ-MATCH to Inventory stream. AE1 may not account for the whole change, but the input does not support saying that no analytical expectation covers it.\n\nQuestion 4: \"how are vendor creations by K.NOVAK reviewed independently, and who approves them?\" assumes that K.NOVAK has created vendors and that those creations are independently reviewed and approved. K2 says only that K.NOVAK became the backup on 2025-02-17 and can create vendors from that date. No view or context item records any vendor creation by K.NOVAK, or any review or approval of vendor creations."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 1: \"given that it is not covered by any analytical expectation or known event\" is not what the input holds. AE1 expects about 7% more merchandise orders in FY25 at prices like FY24's, which bears directly on the ACQ-MATCH to Inventory row (merchandise purchases under PS3, the only row of that stream). The question takes for granted that no expectation covers any of the change. Question 4: \"how are vendor creations by K.NOVAK reviewed independently, and who approves them?\" assumes that K.NOVAK has created vendors, that those creations are independently reviewed and that someone approves them. K2 says only that K.NOVAK can create vendors from 2025-02-17. No view or context item gives any such creation, review or approver."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 1: \"given that it is not covered by any analytical expectation or known event\" takes for granted something the context contradicts. AE1 is an analytical expectation of about 7% more merchandise orders in FY25 at prices like FY24's, and it bears directly on the ACQ-MATCH to Inventory row (SP1, the merchandise stream of PS3). Question 2: \"How were the ACQ-MATCH entries posted under K.NOVAK (U1) and T.BAKER (U3) initiated, matched and approved\" takes for granted that these entries were matched and approved. No view or context item says so: PS3 describes matching and recording by SYS_MATCH only, and CTL1's approval applies to vouchers without an order. Question 4: \"how are vendor creations by K.NOVAK reviewed independently, and who approves them?\" assumes that K.NOVAK has created vendors and that those creations are independently reviewed and approved. K2 says only that K.NOVAK became backup and can create vendors from 2025-02-17. No view or context item gives any actual creation, review or approval."
+            }
+          ]
+        },
+        "one-matter@2": {
+          "result": "PASS",
+          "repeats": [
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

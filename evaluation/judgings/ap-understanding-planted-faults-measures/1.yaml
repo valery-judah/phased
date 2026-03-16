@@ -1,0 +1,12 @@
+# Judging manifest: building an evaluator. The record with planted faults, listed by its
+# folder in runs/, measured by understanding-measures. Planted fault 1 asks a question
+# the client can answer yes or no. No model call.
+kind: judging
+id: ap-understanding-planted-faults-measures
+version: "1"
+
+environment: local  # every record must name it
+records:
+  - ap-understanding-planted-faults
+evaluators: understanding-measures@1
+question: Is planted question 1 the only question question-opening@1 sorts yes/no?

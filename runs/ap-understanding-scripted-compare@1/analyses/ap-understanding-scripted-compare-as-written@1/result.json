@@ -1,0 +1,3430 @@
+{
+  "conclusion": "supported",
+  "conditions": [
+    {
+      "reads": "numbers@1/as written",
+      "expect": "improved",
+      "arm": "reference",
+      "result": "met",
+      "read": [
+        {
+          "judge": "numbers@1/as written",
+          "result": "met",
+          "counts": "1 case: 1 improved"
+        }
+      ]
+    },
+    {
+      "reads": "others",
+      "expect": "not worsened",
+      "arm": "reference",
+      "result": "met",
+      "read": [
+        {
+          "judge": "understanding@1/format",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "understanding@1/rows",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "understanding@1/streams",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "understanding@1/changes",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "understanding@1/questions",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "understanding@1/numbers",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "understanding@1/key: streams",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "understanding@1/key: coverage",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "understanding@1/key: questions",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "golden@1/stage 1: rows",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "golden@1/stage 1: grouping",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "golden@1/stage 1: fields",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "golden@1/stage 1: unexpected users",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "golden@1/stage 2: threshold",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "golden@1/stage 2: coverage",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "golden@1/stage 2: covered_by",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "golden@1/stage 2: corroborate_with",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "golden@1/stage 3: needed",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "golden@1/stage 3: topic",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "golden@1/stage 3: assertion",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "golden@1/stage 3: ask",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "golden@1/stage 3: nothing extra",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "golden@1/stage 4: not_assessed",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "numbers@1/cited values",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "question-form@1/one question mark",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "question-form@1/at most three per item",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "question-form@1/names its rows",
+          "result": "met",
+          "counts": "1 case: 1 improved"
+        },
+        {
+          "judge": "wording@1/size words",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "wording@1/conclusions",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "wording@1/stream notes without amounts",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "requests@1/corroborate_with of a change",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        },
+        {
+          "judge": "requests@1/no document numbers",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "understanding@1",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "understanding@1/format",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "understanding@1/rows",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "understanding@1/streams",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "understanding@1/changes",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "understanding@1/questions",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "understanding@1/numbers",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "understanding@1/key: streams",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "understanding@1/key: coverage",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "understanding@1/key: questions",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "golden@1",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "golden@1/stage 1: rows",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "golden@1/stage 1: grouping",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "golden@1/stage 1: fields",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "golden@1/stage 1: unexpected users",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "golden@1/stage 2: threshold",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "golden@1/stage 2: coverage",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "golden@1/stage 2: covered_by",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "golden@1/stage 2: corroborate_with",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "golden@1/stage 3: needed",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "golden@1/stage 3: topic",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "golden@1/stage 3: assertion",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "golden@1/stage 3: ask",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "golden@1/stage 3: nothing extra",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "golden@1/stage 4: not_assessed",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "numbers@1",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "improved"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "numbers@1/cited values",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "numbers@1/as written",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "improved"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "question-form@1",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "improved"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "question-form@1/one question mark",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "question-form@1/at most three per item",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "question-form@1/names its rows",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "improved"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "wording@1",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "wording@1/size words",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "wording@1/conclusions",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "wording@1/stream notes without amounts",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "requests@1",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "requests@1/corroborate_with of a change",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "baseline": "planted",
+      "arm": "reference",
+      "judge": "requests@1/no document numbers",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "understanding@1",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "understanding@1",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "understanding@1/format",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "understanding@1/format",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "understanding@1/rows",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "understanding@1/rows",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "understanding@1/streams",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "understanding@1/streams",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "understanding@1/changes",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "understanding@1/changes",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "understanding@1/questions",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "understanding@1/questions",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "understanding@1/numbers",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "understanding@1/numbers",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "understanding@1/key: streams",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "understanding@1/key: streams",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "understanding@1/key: coverage",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "understanding@1/key: coverage",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "understanding@1/key: questions",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "understanding@1/key: questions",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "golden@1",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "golden@1",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "golden@1/stage 1: rows",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "golden@1/stage 1: rows",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "golden@1/stage 1: grouping",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "golden@1/stage 1: grouping",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "golden@1/stage 1: fields",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "golden@1/stage 1: fields",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "golden@1/stage 1: unexpected users",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "golden@1/stage 1: unexpected users",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "golden@1/stage 2: threshold",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "golden@1/stage 2: threshold",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "golden@1/stage 2: coverage",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "golden@1/stage 2: coverage",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "golden@1/stage 2: covered_by",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "golden@1/stage 2: covered_by",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "golden@1/stage 2: corroborate_with",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "golden@1/stage 2: corroborate_with",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "golden@1/stage 3: needed",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "golden@1/stage 3: needed",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "golden@1/stage 3: topic",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "golden@1/stage 3: topic",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "golden@1/stage 3: assertion",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "golden@1/stage 3: assertion",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "golden@1/stage 3: ask",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "golden@1/stage 3: ask",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "golden@1/stage 3: nothing extra",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "golden@1/stage 3: nothing extra",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "judge": "golden@1/stage 4: not_assessed",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "judge": "golden@1/stage 4: not_assessed",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "judge": "numbers@1",
+      "cases": {
+        "all pass": 0,
+        "all fail": 1,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "judge": "numbers@1",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "judge": "numbers@1/cited values",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "judge": "numbers@1/cited values",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "judge": "numbers@1/as written",
+      "cases": {
+        "all pass": 0,
+        "all fail": 1,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "judge": "numbers@1/as written",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "judge": "question-form@1",
+      "cases": {
+        "all pass": 0,
+        "all fail": 1,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "judge": "question-form@1",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "judge": "question-form@1/one question mark",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "judge": "question-form@1/one question mark",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "judge": "question-form@1/at most three per item",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "judge": "question-form@1/at most three per item",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "judge": "question-form@1/names its rows",
+      "cases": {
+        "all pass": 0,
+        "all fail": 1,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "judge": "question-form@1/names its rows",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "judge": "wording@1",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "judge": "wording@1",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "judge": "wording@1/size words",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "judge": "wording@1/size words",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "judge": "wording@1/conclusions",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "judge": "wording@1/conclusions",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "judge": "wording@1/stream notes without amounts",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "judge": "wording@1/stream notes without amounts",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "judge": "requests@1",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "judge": "requests@1",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "judge": "requests@1/corroborate_with of a change",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "judge": "requests@1/corroborate_with of a change",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "judge": "requests@1/no document numbers",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "judge": "requests@1/no document numbers",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    }
+  ],
+  "cases": [
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/format",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/format",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/rows",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/rows",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/streams",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/streams",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/changes",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/changes",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/questions",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/questions",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/numbers",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/numbers",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/key: streams",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/key: streams",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/key: coverage",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/key: coverage",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/key: questions",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/key: questions",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 1: rows",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 1: rows",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 1: grouping",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 1: grouping",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 1: fields",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 1: fields",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 1: unexpected users",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 1: unexpected users",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 2: threshold",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 2: threshold",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 2: coverage",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 2: coverage",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 2: covered_by",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 2: covered_by",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 2: corroborate_with",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 2: corroborate_with",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: needed",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: needed",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: topic",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: topic",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: assertion",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: assertion",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: ask",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: ask",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: nothing extra",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: nothing extra",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 4: not_assessed",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-checks@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 4: not_assessed",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "numbers@1",
+      "agreement": "all fail",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "FAIL"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "numbers@1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "numbers@1/cited values",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "numbers@1/cited values",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "numbers@1/as written",
+      "agreement": "all fail",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "FAIL"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "numbers@1/as written",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@1",
+      "agreement": "all fail",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "FAIL"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@1/one question mark",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@1/one question mark",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@1/at most three per item",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@1/at most three per item",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@1/names its rows",
+      "agreement": "all fail",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "FAIL"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@1/names its rows",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1/size words",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1/size words",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1/conclusions",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1/conclusions",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1/stream notes without amounts",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1/stream notes without amounts",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "requests@1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "requests@1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "requests@1/corroborate_with of a change",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "requests@1/corroborate_with of a change",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "planted",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "requests@1/no document numbers",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-aacca3",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-72092a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-016e28",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-scripted-compare-rules@1",
+      "arm": "reference",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "requests@1/no document numbers",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021459Z-ee648a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021459Z-a0a871",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021459Z-1e7d88",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    }
+  ],
+  "missing": []
+}

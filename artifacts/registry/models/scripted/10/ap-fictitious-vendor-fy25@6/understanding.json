@@ -1,0 +1,91 @@
+{
+  "streams": [
+    {
+      "id": "S1",
+      "expectation": "E3",
+      "combinations": ["C1"],
+      "standing": "changed",
+      "note": "E3 names ACQ-MATCH, SYS_MATCH and Inventory; C1 and U1 have them and no other user posted through ACQ-MATCH. C1 is in changes."
+    },
+    {
+      "id": "S2",
+      "expectation": "E1",
+      "combinations": ["C2", "C3", "C4", "C5"],
+      "standing": "changed",
+      "note": "E1 names AP-NONPO, K.NOVAK and T.BAKER, and four expense accounts; C2 to C5 and U2 to U3 have these and no other. C4 is in changes."
+    },
+    {
+      "id": "S3",
+      "expectation": "E4",
+      "combinations": ["C6"],
+      "standing": "changed",
+      "note": "E4 names CD-RUN, SYS_PAY and Cash in bank; C6 and U4 have them and no other user posted through CD-RUN. C6 is in changes."
+    },
+    {
+      "id": "S4",
+      "expectation": "E2",
+      "combinations": ["C7"],
+      "standing": "as_understood",
+      "note": "E2 names DM-JOURNAL, T.BAKER and Purchase returns and allowances; C7 and U5 have them, and C7's amount_change is under the threshold."
+    }
+  ],
+  "changes": [
+    {
+      "combination": "C1",
+      "stream": "S1",
+      "coverage": "partly_covered",
+      "covered_by": ["E8"],
+      "note": "E8 has about 7% more merchandise orders at prices like those of FY24. Entries rose from 560 to 601, and amount_change is 1,652,032 against 15,732,822 in FY24. E8 states no amount, so the cells do not say whether it accounts for all of the change.",
+      "corroborate_with": null
+    },
+    {
+      "combination": "C4",
+      "stream": "S2",
+      "coverage": "partly_covered",
+      "covered_by": ["K1"],
+      "note": "K1 states a lift maintenance contract expected to cost about 200,000 GBP in FY25, charged to Repairs and maintenance. C4's amount_change is 387,656, from 496,880 in 64 entries to 884,536 in 83 entries, well above 200,000, so K1 accounts for only part of the rise.",
+      "corroborate_with": "The lift maintenance contract and its invoices for FY25."
+    },
+    {
+      "combination": "C6",
+      "stream": "S3",
+      "coverage": "partly_covered",
+      "covered_by": ["E4", "C1", "C4"],
+      "note": "E4 has SYS_PAY pay the vouchers that are due, so C6 follows the rows of vouchers. Both voucher rows in changes, C1 and C4, are partly covered.",
+      "corroborate_with": null
+    }
+  ],
+  "questions": [
+    {
+      "about": ["C1"],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "What is behind the rise in ACQ-MATCH postings to Inventory, from 15,732,822 in 560 entries in FY24 to 17,384,854 in 601 entries in FY25?",
+      "corroborate_with": "Purchases by vendor for both periods, and the price changes agreed with the main vendors."
+    },
+    {
+      "about": ["C4", "K1"],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "Beyond the lift maintenance contract expected to cost about 200,000 GBP in K1, what is behind the 387,656 rise in AP-NONPO postings to Repairs and maintenance, from 496,880 in 64 entries in FY24 to 884,536 in 83 entries in FY25?",
+      "corroborate_with": "A list of the vendors and invoices behind AP-NONPO postings to Repairs and maintenance in both periods, with the date each vendor was created."
+    },
+    {
+      "about": ["K2", "E6"],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "management",
+      "question": "E1 has K.NOVAK enter vouchers and K2 lets K.NOVAK create vendors from 2025-02-17: who reviews a vendor that K.NOVAK creates?",
+      "corroborate_with": "The log of vendors created or changed since 2025-02-17, with the user, and the record of its review."
+    }
+  ],
+  "not_assessed": [
+    "The views hold no vendors and no documents, so which vendors or invoices are behind a row was not assessed.",
+    "Who approved an entry is not in the views.",
+    "Whether the population is complete and agrees with the general ledger was not assessed.",
+    "The rows whose amount_change is under the threshold were not set against the context one by one.",
+    "What management said in K1 and K2 was taken as stated and was not corroborated."
+  ]
+}

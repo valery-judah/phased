@@ -1,0 +1,22 @@
+judging: ap-understanding-planted-faults-rules@2
+environment: local
+records:
+- ap-understanding-planted-faults
+question: Does each planted fault get past the deterministic judges, so that only
+  an LLM judge can find it?
+evaluator_set: understanding-rules@1
+evaluators:
+- evaluator: numbers@1
+- evaluator: question-form@1
+- evaluator: wording@1
+- evaluator: requests@1
+runs:
+- run: 20251126T011617Z-bc6e36
+  record: ap-understanding-planted-faults
+  system: je-understanding@3.3
+evals: evals@0.7.0
+python: python@3.12.11
+execution:
+  status: completed
+  started: '2025-11-26T01:17:00Z'
+  ended: '2025-11-26T01:17:00Z'

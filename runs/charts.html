@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Analysis charts</title><style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11, 11, 11, 0.10);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948; --on-s4: #0b0b0b;
+  --pass-bg: rgba(12, 163, 12, 0.14); --pass-ink: #006300;
+  --fail-bg: #d03b3b; --fail-ink: #ffffff; --none-bg: #f0efec; --none-ink: #52514e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, 0.10);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+    --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s8: #e66767; --on-s4: #ffffff;
+    --pass-bg: rgba(12, 163, 12, 0.22); --pass-ink: #0ca30c;
+    --fail-bg: #d03b3b; --fail-ink: #ffffff; --none-bg: #383835; --none-ink: #c3c2b7;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, 0.10);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+  --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s8: #e66767; --on-s4: #ffffff;
+  --pass-bg: rgba(12, 163, 12, 0.22); --pass-ink: #0ca30c;
+  --fail-bg: #d03b3b; --fail-ink: #ffffff; --none-bg: #383835; --none-ink: #c3c2b7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px 16px 48px; background: var(--page); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 980px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 32px 0 4px; }
+h3 { font-size: 15px; margin: 20px 0 8px; }
+h4 { font-size: 13px; margin: 16px 0 6px; color: var(--ink-2); }
+p, dl { margin: 4px 0; }
+.muted { color: var(--muted); }
+.second { color: var(--ink-2); }
+dl.about { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; }
+dl.about dt { color: var(--ink-2); }
+dl.about dd { margin: 0; }
+section.case {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 16px 16px; margin: 12px 0;
+}
+.scroll { overflow-x: auto; }
+table { border-collapse: separate; border-spacing: 2px; font-size: 12px; }
+th, td { text-align: left; font-weight: normal; padding: 2px 6px; white-space: nowrap; }
+thead th { color: var(--ink-2); font-size: 11px; }
+th.row { color: var(--ink); }
+th.check { padding-left: 18px; }
+th.item { padding-left: 30px; color: var(--ink-2); }
+td.v {
+  width: 46px; text-align: center; border-radius: 4px; font-size: 11px; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+td.PASS { background: var(--pass-bg); color: var(--pass-ink); }
+td.FAIL { background: var(--fail-bg); color: var(--fail-ink); }
+td.none { background: var(--none-bg); color: var(--none-ink); }
+td.gone { color: var(--muted); font-weight: normal; }
+td.summary { color: var(--ink-2); padding-left: 8px; }
+td.change { color: var(--ink-2); padding-left: 12px; }
+td.cat { font-size: 12px; }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px;
+  vertical-align: -1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--ink-2);
+  margin: 4px 0 6px; }
+svg { display: block; width: 100%; height: auto; min-width: 540px; }
+svg text { font-size: 12px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+svg text.ink { fill: var(--ink); }
+svg text.faint { fill: var(--muted); font-size: 11px; }
+svg text.inside { font-size: 11px; font-weight: 600; fill: #ffffff; }
+svg text.inside.s4 { fill: var(--on-s4); }
+svg .gridline { stroke: var(--grid); stroke-width: 1; }
+svg .axis { stroke: var(--axis); stroke-width: 1; }
+svg .range { stroke: var(--axis); stroke-width: 2; stroke-linecap: round; }
+svg .median { stroke: var(--ink); stroke-width: 2; }
+svg .dot { fill: var(--s1); stroke: var(--surface); stroke-width: 2; }
+svg .hollow { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+svg .hit { fill: transparent; }
+svg .s1 { fill: var(--s1); } svg .s2 { fill: var(--s2); } svg .s3 { fill: var(--s3); }
+svg .s4 { fill: var(--s4); } svg .s5 { fill: var(--s5); } svg .s6 { fill: var(--s6); }
+svg .s7 { fill: var(--s7); } svg .s8 { fill: var(--s8); } svg .s0 { fill: var(--muted); }
+[data-tip]:hover, [data-tip]:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+svg [data-tip]:hover, svg [data-tip]:focus { outline: none; opacity: 0.8; }
+table.conditions td { vertical-align: top; white-space: normal; }
+table.index td { vertical-align: top; font-size: 13px; }
+a { color: var(--s1); }
+table.conditions ul { margin: 2px 0; padding-left: 18px; }
+details { margin: 6px 0 0; font-size: 12px; }
+summary { cursor: pointer; color: var(--ink-2); }
+#tip {
+  position: fixed; z-index: 1; max-width: 340px; padding: 6px 8px; border-radius: 6px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); font-size: 12px; white-space: pre-line;
+  pointer-events: none;
+}
+</style></head><body><main><h1>Charts of the kept analyses</h1><p class="muted">runs</p><h2>ap-understanding-haiku-compare@1</h2><p class="second">Does je-understanding@3.3 on Haiku 5.5 keep every check and rule it keeps on Sonnet 5.5?</p><p class="muted">arms baseline, haiku: 3 repeats each</p><section class="case"><div class="scroll"><table class="index"><tr><th>analysis</th><th>conclusion</th><th>judgings read</th><th>analysed</th><th>by</th></tr><tr><td><a href="ap-understanding-haiku-compare@1/analyses/ap-understanding-haiku-compare-meaning-kept@1/charts.html">ap-understanding-haiku-compare-meaning-kept@1</a></td><td>undetermined</td><td>ap-understanding-haiku-compare-meaning@1</td><td>2025-11-26T02:34:35Z</td><td>evals@0.12.0</td></tr><tr><td><a href="ap-understanding-haiku-compare@1/analyses/ap-understanding-haiku-compare-questions@1/charts.html">ap-understanding-haiku-compare-questions@1</a></td><td>none: no conditions, exploratory</td><td>ap-understanding-haiku-compare-rules@2<br>ap-understanding-haiku-compare-measures@1</td><td>2025-11-26T10:00:32Z</td><td>evals@0.14.0</td></tr><tr><td><a href="ap-understanding-haiku-compare@1/analyses/ap-understanding-haiku-compare-rules-kept@1/charts.html">ap-understanding-haiku-compare-rules-kept@1</a></td><td>undetermined</td><td>ap-understanding-haiku-compare-checks@1<br>ap-understanding-haiku-compare-rules@1</td><td>2025-11-26T02:19:58Z</td><td>evals@0.11.0</td></tr><tr><td><a href="ap-understanding-haiku-compare@1/analyses/ap-understanding-haiku-compare-rules-kept@2/charts.html">ap-understanding-haiku-compare-rules-kept@2</a></td><td>contradicted, exploratory</td><td>ap-understanding-haiku-compare-checks@1<br>ap-understanding-haiku-compare-rules@1</td><td>2025-11-26T02:34:15Z</td><td>evals@0.12.0</td></tr><tr><td><a href="ap-understanding-haiku-compare@1/analyses/ap-understanding-haiku-compare-suggested@1/charts.html">ap-understanding-haiku-compare-suggested@1</a></td><td>none: no conditions, exploratory</td><td>ap-understanding-haiku-compare-meaning@1<br>ap-understanding-haiku-compare-meaning@2</td><td>2025-11-26T10:09:35Z</td><td>evals@0.14.0</td></tr></table></div></section><h2>ap-understanding-scripted-compare@1</h2><p class="second">Does the reference answer keep the rule `as written`, which the first Sonnet answer breaks, and break no rule that answer keeps?</p><p class="muted">arms planted, reference: 3 repeats each</p><section class="case"><div class="scroll"><table class="index"><tr><th>analysis</th><th>conclusion</th><th>judgings read</th><th>analysed</th><th>by</th></tr><tr><td><a href="ap-understanding-scripted-compare@1/analyses/ap-understanding-scripted-compare-as-written@1/charts.html">ap-understanding-scripted-compare-as-written@1</a></td><td>supported</td><td>ap-understanding-scripted-compare-checks@1<br>ap-understanding-scripted-compare-rules@1</td><td>2025-11-26T02:15:43Z</td><td>evals@0.11.0</td></tr><tr><td><a href="ap-understanding-scripted-compare@1/analyses/ap-understanding-scripted-compare-questions@1/charts.html">ap-understanding-scripted-compare-questions@1</a></td><td>none: no conditions, exploratory</td><td>ap-understanding-scripted-compare-rules@2<br>ap-understanding-scripted-compare-measures@1</td><td>2025-11-26T10:00:32Z</td><td>evals@0.14.0</td></tr></table></div></section><h2>ap-understanding-sonnet-repeat@1</h2><p class="second">Do three runs of je-understanding@3.3 on Sonnet 5.5 match the golden answer on the same stages?</p><p class="muted">arms baseline: 3 repeats each</p><section class="case"><div class="scroll"><table class="index"><tr><th>analysis</th><th>conclusion</th><th>judgings read</th><th>analysed</th><th>by</th></tr><tr><td>ap-understanding-sonnet-repeat-golden@1 <span class="muted">no charts: kept by evals@0.10.0, in a layout charts.py can't read</span></td><td>supported, exploratory</td><td>ap-understanding-sonnet-repeat-checks@1</td><td>2025-11-26T02:08:39Z</td><td>evals@0.10.0</td></tr><tr><td><a href="ap-understanding-sonnet-repeat@1/analyses/ap-understanding-sonnet-repeat-golden@2/charts.html">ap-understanding-sonnet-repeat-golden@2</a></td><td>supported, exploratory</td><td>ap-understanding-sonnet-repeat-checks@1</td><td>2025-11-26T02:42:34Z</td><td>evals@0.12.0</td></tr><tr><td><a href="ap-understanding-sonnet-repeat@1/analyses/ap-understanding-sonnet-repeat-questions@1/charts.html">ap-understanding-sonnet-repeat-questions@1</a></td><td>none: no conditions, exploratory</td><td>ap-understanding-sonnet-repeat-rules@2<br>ap-understanding-sonnet-repeat-measures@1</td><td>2025-11-26T10:00:33Z</td><td>evals@0.14.0</td></tr></table></div></section></main></body></html>

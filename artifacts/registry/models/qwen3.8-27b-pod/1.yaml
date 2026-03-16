@@ -1,0 +1,21 @@
+# Model config: Qwen 3.8 27B in Pod mode. `runner pod up qwen3.8-27b-pod@1` rents a Pod
+# (execution/infra/runpod/pod.yaml), starts vLLM on it with `serve` and opens an SSH
+# tunnel from `url` to it; `runner pod down` closes the tunnel and deletes the Pod.
+kind: model
+id: qwen3.8-27b-pod
+version: "1"
+
+api: openai-chat                                    # POST {url}/chat/completions
+url: http://127.0.0.1:8002/v1                       # tunnel to the Pod's loopback
+model: Qwen/Qwen3.8-27B-FP8
+temperature: 0
+extra:                                              # merged into every request
+  chat_template_kwargs: { enable_thinking: false }  # vLLM's switch for Qwen thinking
+timeout_seconds: 600                                # per request
+
+serve:                          # how `runner pod up` starts vLLM on the Pod
+  vllm: 0.29.0                  # as the serverless endpoint and lang-assistant
+  max_model_len: 32768          # as the serverless endpoint
+  gpu_memory_utilization: 0.90
+  enforce_eager: true           # no CUDA graphs: slower answers, but the tested start
+  reasoning_parser: qwen3

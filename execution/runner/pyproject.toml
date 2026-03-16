@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "runner"
+version = "0.9.1"
+description = "Driver that runs the phased SUT over test cases and collects run records."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "artifacts",
+  "phased",
+  "pyyaml>=6,<7",
+]
+
+[tool.uv.sources]
+artifacts = { path = "../artifacts", editable = true }
+phased = { path = "../engine", editable = true }
+
+[dependency-groups]
+dev = [
+  "pyright>=1.1.408",
+  "pytest>=8.4.0",
+  "ruff>=0.12.0",
+  "types-pyyaml>=6.0.12.20251103",
+]
+
+[project.scripts]
+"runner" = "runner.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/runner"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "strict"
+reportMissingTypeStubs = false
+reportUnnecessaryTypeIgnoreComment = "warning"
+include = ["src", "tests", "scripts/clean.py"]
+exclude = [
+  ".venv",
+  ".venv/**",
+  ".venv-*",
+  ".venv-*/**",
+  "**/.venv",
+  "**/.venv/**",
+  "**/.venv-*",
+  "**/.venv-*/**",
+  "**/node_modules",
+  "**/__pycache__",
+  "**/.*",
+  ".pytest_cache",
+  ".ruff_cache",
+  ".mypy_cache",
+  ".pyright",
+  "build",
+  "dist",
+]
+extraPaths = ["src", "../engine", "../artifacts"]  # the engine and the toolkit, installed from their folders
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

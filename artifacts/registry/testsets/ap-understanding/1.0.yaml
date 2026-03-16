@@ -1,0 +1,9 @@
+# Test set: simulated Acquisition and payment cycle cases with a context and the view
+# `combinations`, for je-understanding@1.0.
+kind: testset
+id: ap-understanding
+version: "1.0"
+designed_by: claude
+
+cases:
+  - ap-fictitious-vendor-fy25@1   # a known new contract, a staff cut, an uncovered rise

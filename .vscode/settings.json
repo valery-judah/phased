@@ -1,0 +1,17 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/execution/runner/.venv/bin/python",
+  "python.analysis.extraPaths": ["execution/engine", "execution/runner/src", "execution/artifacts"],
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "yaml.schemas": {
+    "./artifacts/file-schemas/system.schema.json": "artifacts/registry/systems/*/*.yaml",
+    "./artifacts/file-schemas/run-manifest.schema.json": "artifacts/run-manifests/*/*.yaml",
+    "./artifacts/file-schemas/experiment.schema.json": "evaluation/experiments/*/*.yaml",
+    "./artifacts/file-schemas/environment.schema.json": "environments/*.yaml",
+    "./artifacts/file-schemas/model-config.schema.json": "artifacts/registry/models/*/*.yaml",
+    "./artifacts/file-schemas/testset.schema.json": "artifacts/registry/testsets/*/*.yaml",
+    "./artifacts/file-schemas/pod.schema.json": "execution/infra/runpod/pod.yaml"
+  }
+}
+

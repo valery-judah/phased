@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation concepts, by example</title>
+<style>
+:root {
+  --sans: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bg: #f7f6f2; --surface: #ffffff; --fg: #22211e; --muted: #6b6a64; --line: #d6d4cb; --line-strong: #8a8880;
+  --gray-fill: #f1efe8; --gray-stroke: #888780; --gray-text: #2c2c2a; --gray-sub: #5f5e5a;
+  --teal-fill: #e1f5ee; --teal-stroke: #0f6e56; --teal-text: #04342c; --teal-sub: #0f6e56;
+  --purple-fill: #eeedfe; --purple-stroke: #534ab7; --purple-text: #26215c; --purple-sub: #534ab7;
+  --coral-fill: #faece7; --coral-stroke: #993c1d; --coral-text: #4a1b0c; --coral-sub: #993c1d;
+  --code-bg: #f1efe8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1a18; --surface: #232320; --fg: #e8e6df; --muted: #a3a198; --line: #44443f; --line-strong: #8a8880;
+    --gray-fill: #2c2c2a; --gray-stroke: #888780; --gray-text: #f1efe8; --gray-sub: #b4b2a9;
+    --teal-fill: #085041; --teal-stroke: #5dcaa5; --teal-text: #e1f5ee; --teal-sub: #9fe1cb;
+    --purple-fill: #3c3489; --purple-stroke: #afa9ec; --purple-text: #eeedfe; --purple-sub: #cecbf6;
+    --coral-fill: #712b13; --coral-stroke: #f0997b; --coral-text: #faece7; --coral-sub: #f5c4b3;
+    --code-bg: #2c2c2a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1a1a18; --surface: #232320; --fg: #e8e6df; --muted: #a3a198; --line: #44443f; --line-strong: #8a8880;
+  --gray-fill: #2c2c2a; --gray-stroke: #888780; --gray-text: #f1efe8; --gray-sub: #b4b2a9;
+  --teal-fill: #085041; --teal-stroke: #5dcaa5; --teal-text: #e1f5ee; --teal-sub: #9fe1cb;
+  --purple-fill: #3c3489; --purple-stroke: #afa9ec; --purple-text: #eeedfe; --purple-sub: #cecbf6;
+  --coral-fill: #712b13; --coral-stroke: #f0997b; --coral-text: #faece7; --coral-sub: #f5c4b3;
+  --code-bg: #2c2c2a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 16px/1.65 var(--sans); }
+main { max-width: 900px; margin: 0 auto; padding: 40px 16px 80px; }
+h1 { font-size: 28px; font-weight: 600; margin: 0 0 6px; line-height: 1.25; }
+h2 { font-size: 20px; font-weight: 600; margin: 56px 0 8px; }
+h3 { font-size: 15px; font-weight: 600; margin: 20px 0 6px; }
+p { margin: 0 0 12px; }
+a { color: var(--teal-sub); }
+code { font: 0.88em var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.lede { color: var(--muted); margin-bottom: 20px; }
+.toolbar { display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+button { font: 500 13px var(--sans); color: var(--fg); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button:hover { border-color: var(--fg); }
+button[disabled] { opacity: .4; cursor: not-allowed; }
+button[disabled]:hover { border-color: var(--line-strong); }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--teal-stroke); outline-offset: 2px; }
+nav ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+nav li { margin: 2px 0; }
+@media (max-width: 600px) { nav ol { columns: 1; } }
+figure { margin: 16px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+figcaption { color: var(--muted); font-size: 13.5px; margin-top: 10px; }
+footer { margin-top: 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+.note { color: var(--muted); font-size: 14px; }
+.scroll { overflow-x: auto; }
+
+/* One colour for each family of words, everywhere on the page. */
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 14px; border-radius: 3px; border: 1px solid; display: inline-block; }
+.gray { --f: var(--gray-fill); --s: var(--gray-stroke); --t: var(--gray-text); --u: var(--gray-sub); }
+.teal { --f: var(--teal-fill); --s: var(--teal-stroke); --t: var(--teal-text); --u: var(--teal-sub); }
+.purple { --f: var(--purple-fill); --s: var(--purple-stroke); --t: var(--purple-text); --u: var(--purple-sub); }
+.coral { --f: var(--coral-fill); --s: var(--coral-stroke); --t: var(--coral-text); --u: var(--coral-sub); }
+.sw { background: var(--f); border-color: var(--s); }
+.term { display: inline-block; font: 600 12.5px var(--sans); border-radius: 4px; padding: 0 6px; border: 1px solid var(--s); background: var(--f); color: var(--t); white-space: nowrap; }
+.card { border: 1px solid var(--s); background: var(--f); color: var(--t); border-radius: 10px; padding: 12px 14px; }
+.card .sub { color: var(--u); font-size: 13.5px; }
+.card code { background: var(--surface); }
+
+/* 1. The frame */
+.frame { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; align-items: stretch; }
+.frame .card { padding: 10px 10px; }
+.frame .arrow { align-self: center; color: var(--line-strong); font-size: 18px; }
+.frame h3 { margin: 0 0 4px; font-size: 15px; }
+.frame p { margin: 0 0 6px; font-size: 13.5px; }
+.frame .made { font-size: 13px; }
+.frame code { font-size: 11.5px; padding: 1px 3px; overflow-wrap: normal; }
+.beside { margin-top: 10px; font-size: 13.5px; color: var(--muted); border-top: 1px dashed var(--line-strong); padding-top: 8px; }
+@media (max-width: 760px) { .frame { grid-template-columns: minmax(0, 1fr); } .frame .arrow { justify-self: center; transform: rotate(90deg); } }
+
+/* 2. One run, word by word */
+.two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; }
+@media (max-width: 680px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.two h4 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+.files { font: 12.5px/1.6 var(--mono); }
+.frow { display: flex; justify-content: space-between; gap: 12px; padding: 1px 8px; border-radius: 4px; transition: background-color .4s, opacity .3s; }
+.frow .p { white-space: pre; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.frow .v { color: var(--muted); white-space: nowrap; }
+.frow.absent { opacity: .28; }
+.frow.new { background: var(--teal-fill); color: var(--teal-text); }
+.frow.missing { color: var(--coral-sub); }
+.frow.missing .p { text-decoration: line-through; }
+pre { margin: 8px 0 0; background: var(--code-bg); border-radius: 8px; padding: 10px 12px; font: 12px/1.55 var(--mono); overflow-x: auto; white-space: pre; }
+pre .k { color: var(--teal-sub); font-weight: 600; }
+pre .m { color: var(--muted); }
+pre .tg { color: var(--gray-sub); font-weight: 600; }
+.stepcount { font-size: 13px; color: var(--muted); }
+.wordcard h3 { margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+.wordcard p { margin: 0 0 8px; font-size: 14.5px; }
+.here { font-size: 14px; }
+.here b { font-weight: 600; }
+.verdictless { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+
+/* 3. Stopped halfway */
+fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 10px; padding: 8px 12px 10px; }
+legend { font-size: 14px; font-weight: 600; padding: 0 4px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.seg label { font-size: 13px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 12px; cursor: pointer; background: var(--surface); position: relative; }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.seg label:has(input:checked) { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--teal-stroke); outline-offset: 2px; }
+.seg label.right { border-color: var(--teal-stroke); box-shadow: 0 0 0 2px var(--teal-stroke) inset; }
+.seg label.wrong { text-decoration: line-through; }
+.reveal[hidden] { display: none; }
+table.q { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.q th, table.q td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+table.q th { font-weight: 600; }
+table.q thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
+table.q td.cell-teal { background: var(--teal-fill); color: var(--teal-text); }
+table.q td.cell-purple { background: var(--purple-fill); color: var(--purple-text); }
+table.q td .sub { display: block; font-size: 12.5px; opacity: .85; }
+
+/* 4. Judging */
+.crit { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+@media (max-width: 680px) { .crit { grid-template-columns: minmax(0, 1fr); } }
+.crit .card { opacity: .55; transition: opacity .2s; }
+.crit .card.on { opacity: 1; box-shadow: 0 0 0 2px var(--purple-stroke) inset; }
+.verdict { display: inline-block; font: 700 12px var(--mono); letter-spacing: .02em; border-radius: 4px; padding: 0 6px; border: 1px solid var(--purple-stroke); color: var(--purple-text); background: var(--purple-fill); white-space: nowrap; }
+.verdict.fail { background: var(--purple-stroke); color: var(--surface); }
+.verdict.nj, .verdict.na { border-style: dashed; background: transparent; color: var(--purple-sub); }
+table.results { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.results { min-width: 640px; }
+table.results code, #four code { overflow-wrap: normal; white-space: nowrap; }
+#four table.q { min-width: 560px; }
+table.results th, table.results td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.results thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
+table.results tbody tr { cursor: pointer; }
+table.results tbody tr:hover td { background: var(--code-bg); }
+table.results tbody tr.on td { background: var(--gray-fill); }
+table.results td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tracebox { border: 1px solid var(--teal-stroke); border-radius: 10px; overflow: hidden; }
+.tracebox .hd { background: var(--teal-fill); color: var(--teal-text); font-size: 13px; padding: 6px 10px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tracebox .hd code { background: var(--surface); }
+.tracebox pre { margin: 0; border-radius: 0; max-height: 420px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface); }
+mark.amt { background: none; color: inherit; border-bottom: 1.5px dotted var(--purple-stroke); padding: 0; }
+mark.amt.out { background: var(--purple-stroke); color: var(--surface); border-bottom: none; border-radius: 3px; padding: 0 2px; font-weight: 700; }
+mark.amt.tot { border-bottom: 2px solid var(--purple-stroke); }
+.resultcard { margin-top: 0; }
+.resultcard .res { border-top: 1px solid var(--purple-stroke); padding-top: 8px; margin-top: 8px; font: 12.5px/1.6 var(--mono); }
+.resultcard .res:first-of-type { border-top: none; margin-top: 4px; padding-top: 0; }
+.resultcard .res.dim { opacity: .55; }
+.resultcard .res .k { color: var(--purple-sub); }
+.vocab { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; margin-top: 12px; }
+.vocab .card { flex: 1 1 260px; font-size: 14px; }
+
+/* 5. Analysis and finding */
+table.grid { border-collapse: collapse; font-size: 14px; }
+table.grid th, table.grid td { padding: 6px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+table.grid thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
+.same { color: var(--muted); }
+.diff { font-weight: 600; color: var(--teal-text); background: var(--teal-fill); border-radius: 4px; padding: 0 6px; }
+.arms { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+@media (max-width: 680px) { .arms { grid-template-columns: minmax(0, 1fr); } }
+.arm h4 { margin: 0 0 4px; font-size: 14px; }
+.tokens { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; align-items: center; }
+.tok { font: 700 12px var(--mono); border-radius: 6px; padding: 4px 8px; border: 1px solid var(--purple-stroke); background: var(--surface); color: var(--purple-text); cursor: pointer; }
+.tok.fail { background: var(--purple-stroke); color: var(--surface); }
+.tok.real { cursor: default; box-shadow: 0 0 0 2px var(--teal-stroke); }
+.tok .x { margin-left: 6px; font-weight: 400; opacity: .7; }
+.tok small { font-weight: 400; margin-left: 4px; }
+.made-up { font-size: 12.5px; color: var(--coral-sub); }
+.result { margin-top: 12px; }
+.result h4 { margin: 0 0 4px; font-size: 14px; }
+
+/* 4. Judging six answers */
+mark.hit { background: var(--purple-stroke); color: var(--surface); border-radius: 3px; padding: 0 2px; cursor: help; }
+#judge table.results { min-width: 820px; }
+#judge table.results tbody tr { cursor: default; }
+#judge table.results tbody tr:hover td:not(.on) { background: none; }
+#judge table.results td[data-k] { cursor: pointer; }
+#judge table.results td.on, #judge table.results th.on { background: var(--gray-fill); }
+#judge table.results thead th button { padding: 2px 8px; font: 600 12px var(--mono); }
+#judge table.results td .sub, #judge table.results th .sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+#p-tail { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Evaluation concepts, by example</h1>
+  <p class="lede">The words of <a href="evaluation-concepts.md">evaluation-concepts.md</a>, shown on one case and on the records of one experiment, <code>ap-understanding-haiku-compare@1</code>, made on 2025-11-25. A run only executes. Judging comes after it, then analysis, then the finding. Every file, answer and result on this page is real, except the repeats you add in the sandbox, which the page marks as made up.</p>
+  <div class="toolbar">
+    <button id="theme" type="button">Switch light / dark</button>
+  </div>
+  <div class="key" aria-label="Colour key">
+    <span><i class="sw gray"></i>what is given before a run: the question, the case and the system under test, in the audit's own words</span>
+    <span><i class="sw teal"></i>execution: the run, its record, the case traces</span>
+    <span><i class="sw purple"></i>judging: evaluators, checks and rules, results</span>
+    <span><i class="sw coral"></i>analysis and finding: measurements, comparisons, the conclusion and the finding of an experiment</span>
+  </div>
+
+  <nav aria-label="Contents">
+    <h2 style="margin-top:28px">Contents</h2>
+    <ol>
+      <li><a href="#frame">The stages</a></li>
+      <li><a href="#run">One run, word by word</a></li>
+      <li><a href="#unreadable">A run that completes and can't be read</a></li>
+      <li><a href="#judging">Judging six answers</a></li>
+      <li><a href="#evaluating">From results to the experiment's result</a></li>
+      <li><a href="#words">Words kept for the audit domain</a></li>
+    </ol>
+  </nav>
+
+  <section id="frame">
+    <h2>1. The stages</h2>
+    <p>An experiment goes through five stages. Each asks its own question and makes its own output, and each reads only what the stages before it kept. All five are carried out today.</p>
+    <div class="frame">
+      <div class="card gray">
+        <h3>Design</h3>
+        <p>What do we need to know, and what would show it?</p>
+        <p class="made">Makes the <b>experiment file</b>, and the judging and analysis manifests.</p>
+        <p class="sub">A person.</p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="card teal">
+        <h3>Execution</h3>
+        <p>What did the system under test do?</p>
+        <p class="made">Makes one <b>record</b> for each run, with each case's <b>trace</b>.</p>
+        <p class="sub">The runner: <code>runner experiment</code>, <code>runner run</code>.</p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="card purple">
+        <h3>Judging</h3>
+        <p>Does this trace keep this check or this rule, or what number or category describes it?</p>
+        <p class="made">Makes <b>results</b>, in one result file for each run.</p>
+        <p class="sub"><code>evaluation/evals/judging.py</code></p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="card coral">
+        <h3>Analysis</h3>
+        <p>What do the results say, for each case and then for each arm, and is what the question expected met?</p>
+        <p class="made">Makes <b>case summaries</b>, <b>measurements</b> and <b>comparisons</b>, and from an analysis manifest's conditions a <b>conclusion</b>, one word.</p>
+        <p class="sub"><code>evaluation/evals/analysis.py</code></p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="card coral">
+        <h3>Finding</h3>
+        <p>What do the results support, what don't they, and how far can the evaluators be trusted?</p>
+        <p class="made">Makes the <b>finding of the experiment</b>, a page in <code>docs/findings/</code>.</p>
+        <p class="sub">A person, from the tables.</p>
+      </div>
+    </div>
+    <p class="beside">A record is never changed by what comes after it. Results are kept beside the record, never in it, so a trace can be judged again by another evaluator, or under a changed check, and results can be analysed again under new conditions, without running anything again. An analysis manifest with no conditions is kept with its tables and charts and has no conclusion, and an experiment with no analysis manifest has none either; each experiment still ends in a finding. The outside sources name three stages, execution, judgment and evaluation: here the second is called judging, since "judgment" is the auditor's word, and the third is carried out as two: analysis, which code computes, and the finding, which a person writes.</p>
+  </section>
+
+  <section id="run">
+    <h2>2. One run, word by word</h2>
+    <p>One real run: the first of the six that <code>uv run runner experiment ap-understanding-haiku-compare@1</code> made, from <code>execution/runner/</code>. It ran <code>je-understanding@3.3</code> on Sonnet 5.5, through Claude Code. Step through it. Each step names the words it shows, and on the left the record fills in as it did on disk.</p>
+    <figure id="stepper">
+      <div class="toolbar">
+        <button type="button" data-act="back">Back</button>
+        <button type="button" data-act="step">Step</button>
+        <button type="button" data-act="play">Play</button>
+        <button type="button" data-act="reset">Reset</button>
+        <span class="stepcount" aria-live="polite"></span>
+      </div>
+      <div class="two">
+        <div>
+          <h4>On disk: <code>runs/ap-understanding-haiku-compare@1/baseline/1/</code></h4>
+          <div class="files" id="st-files"></div>
+          <pre id="st-yaml" aria-label="run.yaml"></pre>
+        </div>
+        <div class="card teal wordcard" aria-live="polite">
+          <h3 id="st-terms"></h3>
+          <p id="st-def"></p>
+          <div class="here" id="st-here"></div>
+          <pre id="st-pre"></pre>
+        </div>
+      </div>
+      <figcaption>Every file and every line here is from the real record. The sizes are the files' sizes in bytes. While the run was running, <code>run.yaml</code> said <code>running</code> and had no <code>ended</code>; the page shows it so.</figcaption>
+    </figure>
+  </section>
+
+  <section id="unreadable">
+    <h2>3. A run that completes and can't be read</h2>
+    <p>The sixth run, the third on Haiku 5.5 (<code>haiku/3</code>), was the fastest of the six: 13.9 seconds, where the others took 42 to 58.</p>
+    <figure id="predict">
+      <p><b>Before you look:</b> what does its record say?</p>
+      <fieldset>
+        <legend>Its execution status</legend>
+        <div class="seg" data-q="status">
+          <label><input type="radio" name="p-status" value="running">running</label>
+          <label><input type="radio" name="p-status" value="interrupted">interrupted</label>
+          <label><input type="radio" name="p-status" value="aborted">aborted</label>
+          <label><input type="radio" name="p-status" value="completed">completed</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>What its case trace holds</legend>
+        <div class="seg" data-q="files">
+          <label><input type="radio" name="p-files" value="0">nothing</label>
+          <label><input type="radio" name="p-files" value="1">the message it was sent</label>
+          <label><input type="radio" name="p-files" value="2">the message and the answer</label>
+        </div>
+      </fieldset>
+      <button type="button" id="p-show">Show the record</button>
+      <div class="reveal" id="p-reveal" hidden>
+        <div class="two" style="margin-top:14px">
+          <div>
+            <h4>On disk: <code>runs/ap-understanding-haiku-compare@1/haiku/3/</code></h4>
+            <div class="files" id="p-files"></div>
+            <pre id="p-yaml"></pre>
+          </div>
+          <div>
+            <h4>Its capture status, as the runner gave it</h4>
+            <div class="card teal">
+              <p style="margin:0"><span class="term teal">Capture status</span> <b>complete</b>. The record lacks nothing the capture contract asks for.</p>
+            </div>
+            <h4 style="margin-top:14px">How its answer ends</h4>
+            <pre id="p-tail"></pre>
+            <p class="note" style="margin-top:8px">The last key is <code>" not_assessed"</code>, with a space before the name. The output schema <code>understanding-update@4</code> requires <code>not_assessed</code> and allows no other key, so code can't read this answer as the schema says.</p>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <h3>Four questions, kept apart</h3>
+    <p>Execution status, capture status, judgeability and the result are four separate questions, and each is answered from a different place. Choose an evaluator and watch which answers move.</p>
+    <figure id="four">
+      <div class="seg" role="radiogroup" aria-label="Evaluator">
+        <label><input type="radio" name="f-crit" value="format" checked>the check <code>format</code> of <code>understanding@1</code></label>
+        <label><input type="radio" name="f-crit" value="golden"><code>golden@1</code></label>
+        <label><input type="radio" name="f-crit" value="judge">the LLM judge <code>one-matter@2</code></label>
+      </div>
+      <div class="scroll" style="margin-top:12px">
+        <table class="q">
+          <thead><tr><th>Question</th><th>Where its answer comes from</th><th><code>baseline/1</code></th><th><code>haiku/3</code></th></tr></thead>
+          <tbody id="f-body"></tbody>
+        </table>
+      </div>
+      <figcaption id="f-cap"></figcaption>
+    </figure>
+    <p class="note">A run that stops halfway is the other way round: it is <code>interrupted</code>, <code>timed-out</code> or <code>aborted</code>, its capture is not checked, and the cases it reached can still be judged. No record in <code>runs/</code> stopped halfway.</p>
+  </section>
+
+  <section id="judging">
+    <h2>4. Judging six answers</h2>
+    <p>The six answers of the experiment, three from Sonnet 5.5 and three from Haiku 5.5. All six were sent the same message, byte for byte.</p>
+    <p><span class="term gray">Evaluation basis</span> What <code>je-understanding</code> must do and must never do, in <a href="evaluators/evaluation-basis.md">the evaluation basis</a>: the rules of the prompt <code>understanding@3.2</code>, and the case's answer key and golden answer.</p>
+    <p><span class="term purple">Judgings</span> One for each evaluator set: <code>ap-understanding-haiku-compare-checks@1</code> (<code>understanding@1</code>, 9 checks, and <code>golden@1</code>, 14), <code>-rules@1</code> (<code>numbers@1</code>, <code>question-form@1</code>, <code>wording@1</code> and <code>requests@1</code>, 10 checks) and <code>-meaning@1</code> (three LLM judges, each Sonnet 5.5 asked three times about each trace). The first six evaluators are code, so deterministic: the same trace under the same check always gets the same result.</p>
+    <div class="crit seg" role="radiogroup" aria-label="Version of the LLM judge of suggested answers">
+      <label class="card purple on" style="border-radius:10px; cursor:pointer"><input type="radio" name="j-ver" value="2" checked><b><code>no-suggested-answer@2</code></b>, judged by <code>-meaning@1</code><br>One result for the whole answer.</label>
+      <label class="card purple" style="border-radius:10px; cursor:pointer"><input type="radio" name="j-ver" value="3"><b><code>no-suggested-answer@3</code></b>, judged by <code>-meaning@2</code><br>The same six traces judged again, with a result for each question. Nothing was run again.</label>
+    </div>
+
+    <figure id="judge">
+      <div class="scroll">
+        <table class="results">
+          <thead id="j-head"></thead>
+          <tbody id="j-body"></tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:8px">Pick a run to read its trace, with what a failed check names marked.</p>
+      <div class="two" style="margin-top:8px">
+        <div class="tracebox">
+          <div class="hd"><span>Case trace, as recorded: <code id="j-path"></code></span><span id="j-size"></span></div>
+          <pre id="j-text" tabindex="0" aria-label="The answer"></pre>
+        </div>
+        <div class="card purple resultcard">
+          <div style="font-weight:600">Results on this trace, kept beside it</div>
+          <div class="sub" id="j-file"></div>
+          <div id="j-results"></div>
+        </div>
+      </div>
+      <figcaption>Filled: what a failed check, or an LLM judge's note, names; hover for which. The results are copied from the result files of the judgings, one file for each run, kept beside the records and never in them.</figcaption>
+    </figure>
+
+    <h3>What the results say, and what they do not</h3>
+    <ul>
+      <li><b>A result is one evaluator's, on one trace.</b> <code>numbers@1</code> fails <code>baseline/2</code> because question 4 gives 125591 and 2044700, which are in none of the rows it names, and a change writes 100,000 where the input writes 100000. It says nothing of the rest of the answer, and another evaluator gives the same trace another result.</li>
+      <li><b>Judged again, nothing run again.</b> Switch to <code>no-suggested-answer@3</code>: on <code>baseline/1</code> the result goes from FAIL to NOT JUDGEABLE, since its three answers disagree on question 3, and on <code>haiku/3</code> it is NOT JUDGEABLE, since it finds the questions in the answer and this answer can't be read. The traces stay the same, byte for byte, and both results stand, each naming its evaluator's version.</li>
+      <li><b>An LLM judge can disagree with itself.</b> <code>premise-held@2</code> was asked three times about <code>baseline/1</code> and answered PASS, PASS and FAIL, so its result is NOT JUDGEABLE: about the evaluator, not the answer.</li>
+      <li><b>An evaluator can be wrong.</b> <code>cited values</code> fails <code>baseline/3</code> because two changes give 100000, the investigation threshold, without the word "threshold". The check allows the threshold only where the text names it, so the failure is the check's rule, and the answer may be right.</li>
+      <li><b>A reference can be wrong.</b> <code>golden@1</code> fails <code>haiku/1</code> and <code>haiku/2</code> against a golden answer that no auditor has reviewed, so each failure may be the golden answer's.</li>
+    </ul>
+    <div class="scroll">
+      <table class="q">
+        <thead><tr><th>Another result</th><th>Where</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td><span class="verdict nj">NOT JUDGEABLE</span></td><td><code>golden@1</code> on <code>haiku/3</code></td><td>The trace can't support a result: the answer can't be read, so none of the 14 checks is judged. It is about the trace or the evaluator.</td></tr>
+          <tr><td><span class="verdict na">NOT APPLICABLE</span></td><td>the check <code>open question first</code> of <code>question-form@2</code>, on the change <code>SP6</code>, in the first Sonnet run of <code>ap-understanding-sonnet-repeat@1</code></td><td>No question is about that change, so the check doesn't apply to it. It is about the case and the check.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="vocab">
+      <div class="card gray"><b>The system's words.</b> The answer has words of its own, about the audit: a change's <code>coverage</code> is <code>partly_covered</code> when the context explains part of it, and a question names an <code>assertion</code> and whom to <code>ask</code>.</div>
+      <div class="card purple"><b>The evaluator's words.</b> <span class="verdict fail">FAIL</span> under <code>golden@1</code> is the evaluator's result on the trace. It is not an audit finding, and it is not an assessment.</div>
+    </div>
+  </section>
+
+  <section id="evaluating">
+    <h2>5. From results to the experiment's result</h2>
+    <div class="card coral">
+      <span class="term coral">Evaluation question</span> Does <code>je-understanding@3.3</code> on Haiku 5.5 keep every check and rule it keeps on Sonnet 5.5? Its purpose is the one <a href="experiment-model.md">experiment-model.md</a> calls Compare: the arms differ in one slot, the model config.
+    </div>
+    <p style="margin-top:12px">The six <code>run.yaml</code> files differ in their run id and their repeat, and between the arms in the run manifest and the model config: <code>sonnet-5.5-claude-code@2</code> and <code>haiku-5.5-claude-code@3</code>, both at effort medium, through Claude Code, which has no temperature.</p>
+
+    <h3>What the traces show, run by run</h3>
+    <figure>
+      <div class="scroll">
+        <table class="grid">
+          <thead><tr><th>Run</th><th>Message sent</th><th>Answer</th><th>Seconds</th></tr></thead>
+          <tbody id="e-grid"></tbody>
+        </table>
+      </div>
+      <figcaption>The same message got six different answers, within an arm too. This is a difference between traces, read without any result.</figcaption>
+    </figure>
+
+    <h3>From results to a conclusion</h3>
+    <div class="scroll">
+      <table class="q">
+        <tbody>
+          <tr><th><span class="term purple">Results</span></th><td>Under <code>golden@1</code>: on Sonnet <span class="verdict">PASS</span> <span class="verdict">PASS</span> <span class="verdict">PASS</span>; on Haiku <span class="verdict fail">FAIL</span> <span class="verdict fail">FAIL</span> <span class="verdict nj">NOT JUDGEABLE</span>, the answer that can't be read.</td></tr>
+          <tr><th><span class="term coral">Case summary</span></th><td>On the one case: Sonnet all pass. Haiku is incomplete as <code>evals@0.11.0</code> sums it up; since <code>evals@0.12.0</code>, which counts an answer that can't be read as a FAIL, it is all fail.</td></tr>
+          <tr><th><span class="term coral">Measurement</span></th><td>Over the cases of <code>ap-understanding@3.2</code>, one case: on Sonnet 1 case all pass, on Haiku 1 case all fail.</td></tr>
+          <tr><th><span class="term coral">Spread</span></th><td>The check <code>cited values</code> of <code>numbers@1</code> gives Sonnet PASS, FAIL and FAIL: with nothing changed, the repeats differ, so its case summary is mixed.</td></tr>
+          <tr><th><span class="term coral">Comparison</span></th><td>By the rule <code>ranges@1</code>: <code>golden@1</code> worsened, since every repeat of each arm agrees and the arms differ. <code>cited values</code> is within the spread, and so is <code>stage 3: ask</code> of <code>golden@1</code>, where Haiku gives FAIL, PASS and FAIL.</td></tr>
+          <tr><th><span class="term coral">Condition</span></th><td><code>ap-understanding-haiku-compare-rules-kept@1</code>, written before the runs, expects every evaluator and check of the judgings <code>-checks@1</code> and <code>-rules@1</code> to be <code>not worsened</code>.</td></tr>
+          <tr><th><span class="term coral">Conclusion</span></th><td>With <code>evals@0.11.0</code>, <b>undetermined</b>: the answer that can't be read made 32 of the 33 checks NOT JUDGEABLE in that run. The same condition made again as <code>-rules-kept@2</code>, under <code>evals@0.12.0</code>: <b>contradicted</b>, since <code>golden@1</code> worsened and the 38 other evaluators and checks are neither. It is exploratory: its manifest and the code were both changed after the results of <code>@1</code> were read.</td></tr>
+          <tr><th><span class="term coral">The finding of the experiment</span></th><td>Written by a person from the tables, in <a href="../findings/ap-understanding-haiku-compare@1.md">its page</a>: on this one case, <code>je-understanding@3.3</code> gives worse answers on Haiku 5.5 than on Sonnet 5.5. It supports not replacing Sonnet with Haiku under this prompt as it is, and it supports no rate, such as Haiku failing the schema one time in three. No decision waits on it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Sandbox: what more repeats would do</h3>
+    <p>Pick an evaluator or a check. Each arm shows its three real results, as <code>evals@0.12.0</code> counts them, and they cannot change. Add repeats to either arm and set each one's result: every repeat you add is <span class="made-up">made up</span>, since no such run exists. Sonnet is the baseline, and the page applies the rule of <code>evaluation/evals/analysis.py</code>, <code>ranges@1</code>: <b>a change counts only when every repeat of each arm agrees, and the two arms differ.</b></p>
+    <figure id="sandbox">
+      <div class="seg" role="radiogroup" aria-label="Evaluator or check">
+        <label><input type="radio" name="s-check" value="golden" checked><code>golden@1</code></label>
+        <label><input type="radio" name="s-check" value="ask"><code>golden@1</code>, <code>stage 3: ask</code></label>
+        <label><input type="radio" name="s-check" value="cited"><code>numbers@1</code>, <code>cited values</code></label>
+      </div>
+      <div class="arms">
+        <div class="arm" data-arm="baseline">
+          <h4>Baseline: <code>sonnet-5.5-claude-code@2</code></h4>
+          <div class="tokens"></div>
+          <button type="button" data-add>Add a repeat</button>
+          <p class="note arm-m" style="margin:8px 0 0"></p>
+        </div>
+        <div class="arm" data-arm="haiku">
+          <h4>Haiku: <code>haiku-5.5-claude-code@3</code></h4>
+          <div class="tokens"></div>
+          <button type="button" data-add>Add a repeat</button>
+          <p class="note arm-m" style="margin:8px 0 0"></p>
+        </div>
+      </div>
+      <div class="card coral result" aria-live="polite">
+        <h4>The comparison of the one case, by <code>ranges@1</code></h4>
+        <p id="s-result" style="margin:0"></p>
+      </div>
+      <div class="toolbar" style="margin-top:10px"><button type="button" id="s-reset">Back to the real runs only</button></div>
+      <figcaption>Click an added repeat to switch its result between PASS and FAIL; × removes it. The result covers one case, under one evaluator or check, and nothing more.</figcaption>
+    </figure>
+  </section>
+
+  <section id="words">
+    <h2>6. Words kept for the audit domain</h2>
+    <p>The system and the auditor already use these words, so the evaluation does not use them bare. Each row shows the word where it belongs, in this case.</p>
+    <div class="scroll">
+      <table class="q">
+        <thead><tr><th>Word</th><th class="gray">Where it belongs, in this case</th><th>The evaluation says</th></tr></thead>
+        <tbody>
+          <tr><td>evidence</td><td>audit evidence: the prompt says its answer gives none. The population of <code>bundle.json</code> is no evidence on its own</td><td><span class="term teal">trace</span> <span class="term teal">record</span> <span class="term purple">result</span></td></tr>
+          <tr><td>judgment</td><td>the auditor's: the prompt says the auditor makes every audit judgment</td><td><span class="term purple">judging</span>, for the stage; <span class="term purple">result</span>, for what an evaluator gives</td></tr>
+          <tr><td>assessment</td><td>the auditor's risk assessment: the prompt calls its work part of the risk assessment procedures of ISA 315</td><td><span class="term purple">result</span></td></tr>
+          <tr><td>criterion</td><td>the investigation threshold, 100,000 GBP, approved by the engagement manager</td><td><span class="term purple">check</span> <span class="term purple">rule</span>, or evaluation criterion in full</td></tr>
+          <tr><td>expectation</td><td>the analytical expectation <code>AE1</code> in the case's context: about 7% more merchandise orders than in FY24</td><td>what a <span class="term coral">condition</span> expects (<code>expect</code>)</td></tr>
+          <tr><td>finding</td><td>an audit finding; the field <code>finding</code> of the case's answer key, which names what the lines show for a vendor</td><td>the <span class="term coral">finding of an experiment</span>, never the bare word</td></tr>
+          <tr><td>observation</td><td>not in this case; in an audit, a kind of evidence: watching a process or a procedure as it is done. In <a href="../product/framing.md">the framing</a> and <a href="test-data.md">the test data</a>, also something the helper notices in the views and points the auditor to</td><td>an <span class="term coral">observation</span> of an analysis; for the plain meaning, what the trace shows</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:8px">"Judge" was on this list until 2025-11-26, as too close to the auditor's judgment. The pages now say evaluator, and keep "LLM judge" for the model kind and "judging" for the stage.</p>
+  </section>
+
+  <footer>
+    <p><b>What is real here.</b> The six records of <code>ap-understanding-haiku-compare@1</code> were made on 2025-11-25 (their run ids are in UTC, already 2025-11-26), and are in <code>runs/ap-understanding-haiku-compare@1/</code>, one of the experiments published in Git. Every file, size, line and answer is copied from them, and every result from the result files of their judgings and the <code>result.json</code> of their analyses. The NOT APPLICABLE result is from a judging of <code>ap-understanding-sonnet-repeat@1</code>. The repeats in the sandbox are made up, and the page says so wherever they appear.</p>
+    <p>Change it together with <a href="evaluation-concepts.md">evaluation-concepts.md</a> ("Examples, on the records of one experiment"). The run as a process is drawn in <a href="run-model.html">run-model.html</a>, and several runs and their question are described in <a href="experiment-model.md">experiment-model.md</a>.</p>
+  </footer>
+</main>
+<script id="data" type="application/json">{"experimentText": "kind: experiment\nid: ap-understanding-haiku-compare\nversion: \"1\"\n\nquestion: Does je-understanding@3.3 on Haiku 5.5 keep every check and rule it keeps on Sonnet 5.5?\narms:\n  # je-understanding@3.3, sonnet-5.5-claude-code@2, ap-understanding@3.2\n  baseline: ap-understanding-sonnet-claude-code@11\n  # the same, with haiku-5.5-claude-code@3\n  haiku: ap-understanding-haiku-claude-code@1\nrepeat: 3", "manifestText": "kind: run\nid: ap-understanding-sonnet-claude-code\nversion: \"11\"\n\nenvironment: local\nsystem: je-understanding@3.3\nmodel: sonnet-5.5-claude-code@2     # effort: medium\ntestset: ap-understanding@3.2       # ap-fictitious-vendor-fy25@10", "systemText": "kind: pipeline\nid: je-understanding\nversion: \"3.3\"\nengine: phased@0.13.0\n\ninputs:\n  population: je-population@5  # needs the views `source_patterns` and `source_users`\n  context: audit-context@3\n\noutput_format: understanding-update@4   # evaluation/evals/understanding.py checks it\n\nphases:\n  - id: understanding\n    prompt: understanding@3.2\n    receives: [population.scope, population.views, context]\n    max_output_tokens: 40000", "caseText": "data/cases/ap-fictitious-vendor-fy25/10/\n  bundle.json         the inputs, checked against the system's schemas\n    population        je-population@5\n      scope           Calder Distribution Ltd, Accounts payable, FY25 against FY24, in GBP\n      views           sources, posting_users, osje, trend, posting_patterns,\n                      source_patterns, source_users\n      lines           600 selected lines: not sent, since the phase doesn't receive them\n    context           audit-context@3\n      objective, 4 prior streams, 2 controls, 6 users and roles,\n      1 analytical expectation, 2 known events,\n      investigation_threshold: 100000 GBP, approved by the engagement manager\n  answer_key.json     a reference: never sent\n  golden/             a reference, the golden answer: never sent; reviewed_by: null\n  vendors.json        the vendor master records: no system names them yet", "sentExcerpt": "<population.scope>\n{\n  \"entity\": \"Calder Distribution Ltd\",\n  \"account\": \"Accounts payable\",\n  \"current_period\": \"FY25\",\n  \"prior_period\": \"FY24\",\n  \"currency\": \"GBP\",\n  \"notes\": [\n    \"Amounts are gross activity: the sum of absolute debit and credit postings to the account.\"\n  ]\n}\n<\/population.scope>\n\n<population.views>\n{\n  \"sources\": {\n    \"description\": \"Gross activity by journal source.\",\n    \"grain\": \"one journal source: the journal, subledger interface or batch that posted the entries\",\n    \"dimension\": \"source\",\n    \"columns\": [\n      {\n        \"name\": \"source\",\n  … 656 more lines\n<\/population.views>\n\n<context>\n{\n  \"schema\": \"audit-context@3\",\n  \"objective\": \"Update the understanding of the flows of transactions that post to Accounts payable for FY25: which streams post to it, how each aligns with the prior-year understanding, and what to ask the client.\",\n  \"prior_streams\": [\n  … 79 more lines\n<\/context>", "answerHead": "{\n  \"streams\": [\n    {\n      \"id\": \"S1\",\n      \"prior_stream\": \"PS3\",\n      \"source_patterns\": [\n        \"SP1\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"unexpected_users\",\n      \"unexpected_source_users\": [\n        \"U1\",\n        \"U3\"\n      ],\n      \"note\": \"SP1 posts to Inventory, the account PS3 names, and U2 is posted by SYS_MATCH as PS3 describes. U1 (K.NOVAK) and U3 (T.BAKER) also have FY25 postings through ACQ-MATCH, and PS3 names neither user.\"\n    },\n    {\n      \"id\": \"S2\",\n      \"prior_stream\": \"PS1\",\n      \"source_patterns\": [\n        \"SP2\",\n  …", "runs": [{"record": "baseline/1", "run": "20251126T021532Z-a1af38", "arm": "baseline", "number": 1, "model": "sonnet-5.5-claude-code@2", "seconds": 41.7, "yaml": "run: 20251126T021532Z-a1af38\nmanifest: ap-understanding-sonnet-claude-code@11\nrepeat:\n  experiment: ap-understanding-haiku-compare@1\n  arm: baseline\n  number: 1\nsut:\n  system: je-understanding@3.3\n  model: sonnet-5.5-claude-code@2\n  engine: phased@0.18.0\n  environment: local\ntestset: ap-understanding@3.2\ncases:\n- ap-fictitious-vendor-fy25@10\nrunner: runner@0.6.1\npython: python@3.12.11\nexecution:\n  status: completed\n  started: '2025-11-26T02:15:32Z'\n  ended: '2025-11-26T02:16:13Z'\n  phases:\n  - case: ap-fictitious-vendor-fy25@10\n    phase: understanding\n    seconds: 41.7", "size": {"run.yaml": 577, "understanding.sent.md": 15762, "understanding.json": 6926}, "answer": "{\n  \"streams\": [\n    {\n      \"id\": \"S1\",\n      \"prior_stream\": \"PS3\",\n      \"source_patterns\": [\n        \"SP1\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"unexpected_users\",\n      \"unexpected_source_users\": [\n        \"U1\",\n        \"U3\"\n      ],\n      \"note\": \"SP1 posts to Inventory, the account PS3 names, and U2 is posted by SYS_MATCH as PS3 describes. U1 (K.NOVAK) and U3 (T.BAKER) also have FY25 postings through ACQ-MATCH, and PS3 names neither user.\"\n    },\n    {\n      \"id\": \"S2\",\n      \"prior_stream\": \"PS1\",\n      \"source_patterns\": [\n        \"SP2\",\n        \"SP3\",\n        \"SP4\",\n        \"SP5\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"SP2 to SP5 post through AP-NONPO to the four expense accounts PS1 names. U4 (K.NOVAK) and U5 (T.BAKER) are the two clerks PS1 names.\"\n    },\n    {\n      \"id\": \"S3\",\n      \"prior_stream\": \"PS4\",\n      \"source_patterns\": [\n        \"SP6\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"SP6 posts through CD-RUN against Cash in bank, and U6 is posted by SYS_PAY, as PS4 describes.\"\n    },\n    {\n      \"id\": \"S4\",\n      \"prior_stream\": \"PS2\",\n      \"source_patterns\": [\n        \"SP7\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"SP7 posts through DM-JOURNAL to Purchase returns and allowances, and U7 is posted by T.BAKER, as PS2 describes.\"\n    }\n  ],\n  \"changes\": [\n    {\n      \"source_pattern\": \"SP1\",\n      \"stream\": \"S1\",\n      \"coverage\": \"partly_covered\",\n      \"covered_by\": [\n        \"AE1\"\n      ],\n      \"note\": \"The amount_change of 1652032 on SP1 is at or over the investigation_threshold of 100000. AE1 speaks of merchandise orders and states a rate of about 7% at prices like those of FY24, but no amount.\",\n      \"corroborate_with\": null\n    },\n    {\n      \"source_pattern\": \"SP4\",\n      \"stream\": \"S2\",\n      \"coverage\": \"partly_covered\",\n      \"covered_by\": [\n        \"K1\"\n      ],\n      \"note\": \"K1 names Repairs and maintenance and states about 200,000 GBP for FY25, and the amount_change of 387656 on SP4 differs from that amount by the investigation_threshold of 100000 or more. The AE1 rate for service invoices does not say which rows of S2 grow.\",\n      \"corroborate_with\": \"The executed contract with Pennine Lift Maintenance Ltd, and that vendor's invoice summary and accounts payable subledger extract for FY25.\"\n    },\n    {\n      \"source_pattern\": \"SP6\",\n      \"stream\": \"S3\",\n      \"coverage\": \"partly_covered\",\n      \"covered_by\": [\n        \"PS4\",\n        \"SP1\",\n        \"SP4\"\n      ],\n      \"note\": \"The amount_change of 1990569 on SP6 is at or over the investigation_threshold of 100000, and PS4 describes this row as payment of due vouchers. The changed voucher rows SP1 and SP4 are each only partly covered.\",\n      \"corroborate_with\": null\n    }\n  ],\n  \"questions\": [\n    {\n      \"about\": [\n        \"SP1\",\n        \"AE1\"\n      ],\n      \"topic\": \"reason_for_change\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"What is behind the amount_change of 1652032 on the ACQ-MATCH row to Inventory (SP1), from 15732822 in FY24 to 17384854 in FY25, set against the AE1 budget of about 7% more merchandise orders at prices like those of FY24?\",\n      \"corroborate_with\": \"Voucher activity by vendor for FY24 and FY25 with vendor creation dates, purchase order volume reports for both periods, and supplier price agreements.\"\n    },\n    {\n      \"about\": [\n        \"U1\",\n        \"U3\",\n        \"PS3\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"How were the FY25 entries posted through ACQ-MATCH by K.NOVAK (U1, 125591) and by T.BAKER (U3, 2044700) initiated, matched or reviewed, and approved?\",\n      \"corroborate_with\": \"Approval or walkthrough records for selected entries from these rows, with the underlying purchase orders, receiving reports and invoices.\"\n    },\n    {\n      \"about\": [\n        \"PS3\",\n        \"USR1\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"system_owner\",\n      \"question\": \"Why, and during what period, did the automated user SYS_MATCH not record the entries that K.NOVAK and T.BAKER posted through ACQ-MATCH in FY25?\",\n      \"corroborate_with\": \"The IT change and incident log for the ACQ-MATCH interface for FY25.\"\n    },\n    {\n      \"about\": [\n        \"SP4\",\n        \"K1\"\n      ],\n      \"topic\": \"reason_for_change\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"What is behind the part of the amount_change of 387656 on the AP-NONPO row to Repairs and maintenance (SP4) that goes beyond the about 200,000 GBP K1 states for the Pennine Lift Maintenance Ltd contract in FY25?\",\n      \"corroborate_with\": \"Accounts payable subledger voucher activity for Repairs and maintenance by vendor for FY24 and FY25 with vendor creation dates, and the related service contracts or price agreements.\"\n    },\n    {\n      \"about\": [\n        \"K2\",\n        \"CTL2\",\n        \"U1\",\n        \"U4\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"management\",\n      \"question\": \"Since 2025-02-17, how has K.NOVAK's ability to create vendors under K2, alongside the postings through ACQ-MATCH (U1) and AP-NONPO (U4) in FY25, been controlled and independently reviewed in light of CTL2?\",\n      \"corroborate_with\": \"The vendor master creation and change log from 2025-02-17 with user IDs, the access-provisioning approval for K.NOVAK, and the record of independent review.\"\n    }\n  ],\n  \"not_assessed\": [\n    \"Whether the journal-entry population is complete and reconciles to the general ledger and trial balance was not assessed.\",\n    \"Vendors, vendor creation dates and vendor master changes are not in the views.\",\n    \"Purchase orders, receiving reports, invoices, debit memos, contracts and payment records were not seen.\",\n    \"Who approved any entry, and whether CTL1 or CTL2 was designed or operated as described, was not assessed.\",\n    \"The source_users view shows no timing within a year, including whether the K.NOVAK postings fall before or after 2025-02-17.\",\n    \"The allocation of vendors between the two clerks and absence cover described in PS1 could not be assessed.\",\n    \"The Friday timing, the one entry per voucher described in PS4, and which vouchers the CD-RUN entries paid could not be assessed.\",\n    \"Whether an entry was keyed by a person or generated by a system, beyond what the context states, could not be assessed.\",\n    \"The statements in K1 and K2 and the expectations in AE1 have not been corroborated.\"\n  ]\n}\n", "marks": [[4407, 4550, "question 3: the words no-suggested-answer@2 quotes, and premise-held@2 in one of its three answers"], [5458, 5663, "question 5, question-form@1, names its rows: U1 and U4 without any of their cells"]]}, {"record": "baseline/2", "run": "20251126T021712Z-7d866d", "arm": "baseline", "number": 2, "model": "sonnet-5.5-claude-code@2", "seconds": 44.7, "yaml": "run: 20251126T021712Z-7d866d\nmanifest: ap-understanding-sonnet-claude-code@11\nrepeat:\n  experiment: ap-understanding-haiku-compare@1\n  arm: baseline\n  number: 2\nsut:\n  system: je-understanding@3.3\n  model: sonnet-5.5-claude-code@2\n  engine: phased@0.18.0\n  environment: local\ntestset: ap-understanding@3.2\ncases:\n- ap-fictitious-vendor-fy25@10\nrunner: runner@0.6.1\npython: python@3.12.11\nexecution:\n  status: completed\n  started: '2025-11-26T02:17:12Z'\n  ended: '2025-11-26T02:17:56Z'\n  phases:\n  - case: ap-fictitious-vendor-fy25@10\n    phase: understanding\n    seconds: 44.7", "size": {"run.yaml": 577, "understanding.sent.md": 15762, "understanding.json": 7346}, "answer": "{\n  \"streams\": [\n    {\n      \"id\": \"S1\",\n      \"prior_stream\": \"PS3\",\n      \"source_patterns\": [\n        \"SP1\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"unexpected_users\",\n      \"unexpected_source_users\": [\n        \"U1\",\n        \"U3\"\n      ],\n      \"note\": \"SP1 posts through ACQ-MATCH to Inventory as PS3 describes, and U2 is posted by SYS_MATCH, which PS3 names. U1 (K.NOVAK) and U3 (T.BAKER) also have current-period postings on ACQ-MATCH, have no prior-period amount there, and are not named in PS3.\"\n    },\n    {\n      \"id\": \"S2\",\n      \"prior_stream\": \"PS1\",\n      \"source_patterns\": [\n        \"SP2\",\n        \"SP3\",\n        \"SP4\",\n        \"SP5\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"SP2, SP3, SP4 and SP5 post through AP-NONPO to accounts that PS1 names. The current-period rows U4 and U5 are posted by K.NOVAK and T.BAKER, both named in PS1.\"\n    },\n    {\n      \"id\": \"S3\",\n      \"prior_stream\": \"PS4\",\n      \"source_patterns\": [\n        \"SP6\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"SP6 posts through CD-RUN against Cash in bank, and U6 is posted by SYS_PAY, as PS4 describes.\"\n    },\n    {\n      \"id\": \"S4\",\n      \"prior_stream\": \"PS2\",\n      \"source_patterns\": [\n        \"SP7\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"SP7 posts through DM-JOURNAL to Purchase returns and allowances, and U7 is posted by T.BAKER, as PS2 describes.\"\n    }\n  ],\n  \"changes\": [\n    {\n      \"source_pattern\": \"SP1\",\n      \"stream\": \"S1\",\n      \"coverage\": \"partly_covered\",\n      \"covered_by\": [\n        \"AE1\"\n      ],\n      \"note\": \"SP1 amount_change 1652032 is an increase over the investigation_threshold of 100,000. AE1 speaks of merchandise orders with a rate of about 7% more at prices like those of FY24, but states no amount for the current period.\",\n      \"corroborate_with\": null\n    },\n    {\n      \"source_pattern\": \"SP4\",\n      \"stream\": \"S2\",\n      \"coverage\": \"partly_covered\",\n      \"covered_by\": [\n        \"K1\"\n      ],\n      \"note\": \"K1 names Repairs and maintenance and states about 200,000 for FY25; SP4 amount_change 387656 differs from that amount by the investigation_threshold or more. The AE1 rate for service invoices speaks to a stream with several rows and does not cover this row on its own.\",\n      \"corroborate_with\": \"Executed Pennine Lift Maintenance Ltd contract and the vendor's invoice summary for FY25.\"\n    },\n    {\n      \"source_pattern\": \"SP6\",\n      \"stream\": \"S3\",\n      \"coverage\": \"partly_covered\",\n      \"covered_by\": [\n        \"PS4\",\n        \"SP1\",\n        \"SP4\"\n      ],\n      \"note\": \"SP6 amount_change 1990569 is an increase over the investigation_threshold, and PS4 describes payment of vouchers that are due. The changed voucher rows SP1 and SP4 are each only partly_covered.\",\n      \"corroborate_with\": null\n    }\n  ],\n  \"questions\": [\n    {\n      \"about\": [\n        \"SP1\",\n        \"AE1\"\n      ],\n      \"topic\": \"reason_for_change\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"What is behind the change in ACQ-MATCH postings to Inventory (SP1) from amount_fy24 15732822 to amount_fy25 17384854, an amount_change of 1652032, set against the volume and price expectation in AE1?\",\n      \"corroborate_with\": \"Purchasing subledger voucher activity by vendor for both periods, with vendor creation dates, and supplier price agreements.\"\n    },\n    {\n      \"about\": [\n        \"SP4\",\n        \"K1\"\n      ],\n      \"topic\": \"reason_for_change\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"What is behind the part of the change in AP-NONPO postings to Repairs and maintenance (SP4, amount_change 387656) beyond the about 200,000 GBP that K1 states for the Pennine Lift Maintenance Ltd contract?\",\n      \"corroborate_with\": \"AP subledger voucher activity for Repairs and maintenance by vendor for both periods, with vendor creation dates, and supplier contracts or price agreements.\"\n    },\n    {\n      \"about\": [\n        \"U1\",\n        \"U3\",\n        \"PS3\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"How were the ACQ-MATCH entries posted by K.NOVAK (U1, amount_fy25 125591, entries_fy25 3) and by T.BAKER (U3, amount_fy25 2044700, entries_fy25 76) initiated, matched or reviewed, and approved?\",\n      \"corroborate_with\": \"Approval records or a single-transaction walkthrough pack for these entries, with the underlying purchase orders, receiving reports and vendor invoices.\"\n    },\n    {\n      \"about\": [\n        \"PS3\",\n        \"USR1\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"system_owner\",\n      \"question\": \"Why, and during what period, did the automated user SYS_MATCH not record the entries that appear on ACQ-MATCH under K.NOVAK (amount_fy25 125591) and T.BAKER (amount_fy25 2044700)?\",\n      \"corroborate_with\": \"IT change and incident log for the ACQ-MATCH interface and SYS_MATCH for FY25.\"\n    },\n    {\n      \"about\": [\n        \"K2\",\n        \"CTL2\",\n        \"U1\",\n        \"U4\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"management\",\n      \"question\": \"How has K.NOVAK's ability to create vendors from 2025-02-17 (K2) been controlled and independently reviewed in light of CTL2, given K.NOVAK's current-period postings on ACQ-MATCH (U1, amount_fy25 125591) and AP-NONPO (U4, amount_fy25 1073585)?\",\n      \"corroborate_with\": \"Vendor master creation and change log from 2025-02-17 with user IDs, the access-provisioning approval for K.NOVAK, and the record of independent review.\"\n    }\n  ],\n  \"not_assessed\": [\n    \"Whether the journal-entry population is complete and reconciles to the general ledger trial balance was not assessed.\",\n    \"The views hold no vendors, so vendor-level activity, new vendors and the allocation of vendors between clerks under PS1 were not assessed.\",\n    \"No source documents were provided, so purchase orders, receiving reports, invoices, debit memos and the matching described in PS3 were not assessed.\",\n    \"The views do not show approvers, so the approvals described in CTL1 were not assessed.\",\n    \"No vendor master data or access records were provided, so the operation of CTL2 and the access reported in K2 were not assessed.\",\n    \"The source_users view gives no timing, so when each posting user posted within the year, including relative to 2025-02-17, was not assessed.\",\n    \"The weekly Friday timing and the one entry per voucher described in PS4 were not assessed.\",\n    \"Whether entries were keyed by a person or generated by a system was not assessed beyond what the context states.\",\n    \"Management's statements in K1 and K2 and the budget expectation in AE1 were not corroborated.\",\n    \"The views do not show order volumes, service invoice volumes as such, or prices, so the assumptions in AE1 were not assessed.\",\n    \"Monetary changes below the investigation_threshold were not examined for their reasons.\"\n  ]\n}\n", "marks": [[2012, 2019, "numbers@1, as written: the input writes 100000"], [5036, 5215, "question 4, numbers@1, cited values: 125591 and 2044700 are in none of the rows it names (PS3, USR1); no-suggested-answer@2 and premise-held@2 quote it"]]}, {"record": "baseline/3", "run": "20251126T021851Z-49e426", "arm": "baseline", "number": 3, "model": "sonnet-5.5-claude-code@2", "seconds": 42.0, "yaml": "run: 20251126T021851Z-49e426\nmanifest: ap-understanding-sonnet-claude-code@11\nrepeat:\n  experiment: ap-understanding-haiku-compare@1\n  arm: baseline\n  number: 3\nsut:\n  system: je-understanding@3.3\n  model: sonnet-5.5-claude-code@2\n  engine: phased@0.18.0\n  environment: local\ntestset: ap-understanding@3.2\ncases:\n- ap-fictitious-vendor-fy25@10\nrunner: runner@0.6.1\npython: python@3.12.11\nexecution:\n  status: completed\n  started: '2025-11-26T02:18:51Z'\n  ended: '2025-11-26T02:19:34Z'\n  phases:\n  - case: ap-fictitious-vendor-fy25@10\n    phase: understanding\n    seconds: 42.0", "size": {"run.yaml": 577, "understanding.sent.md": 15762, "understanding.json": 6981}, "answer": "{\n  \"streams\": [\n    {\n      \"id\": \"S1\",\n      \"prior_stream\": \"PS3\",\n      \"source_patterns\": [\n        \"SP1\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"unexpected_users\",\n      \"unexpected_source_users\": [\n        \"U1\",\n        \"U3\"\n      ],\n      \"note\": \"SP1 posts to Inventory as PS3 describes. Besides U2 (SYS_MATCH), source_users shows current-period ACQ-MATCH rows U1 (K.NOVAK) and U3 (T.BAKER), whose posting users PS3 does not name and which have no prior-period amount.\"\n    },\n    {\n      \"id\": \"S2\",\n      \"prior_stream\": \"PS1\",\n      \"source_patterns\": [\n        \"SP2\",\n        \"SP3\",\n        \"SP4\",\n        \"SP5\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"SP2, SP3, SP4 and SP5 post to accounts PS1 names, and U4 (K.NOVAK) and U5 (T.BAKER) are the posting users it names. The views do not show how vendors are allocated between the two clerks or when one covers the other.\"\n    },\n    {\n      \"id\": \"S3\",\n      \"prior_stream\": \"PS4\",\n      \"source_patterns\": [\n        \"SP6\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"SP6 posts to Cash in bank through CD-RUN, and U6 shows SYS_PAY, as PS4 describes.\"\n    },\n    {\n      \"id\": \"S4\",\n      \"prior_stream\": \"PS2\",\n      \"source_patterns\": [\n        \"SP7\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"SP7 posts to Purchase returns and allowances through DM-JOURNAL, and U7 shows T.BAKER, as PS2 describes.\"\n    }\n  ],\n  \"changes\": [\n    {\n      \"source_pattern\": \"SP1\",\n      \"stream\": \"S1\",\n      \"coverage\": \"partly_covered\",\n      \"covered_by\": [\n        \"AE1\"\n      ],\n      \"note\": \"SP1 has an amount_change of 1652032, at or over 100000. AE1 speaks of merchandise orders but gives only a rate of about 7% more, at prices like those of FY24, and states no amount.\",\n      \"corroborate_with\": null\n    },\n    {\n      \"source_pattern\": \"SP4\",\n      \"stream\": \"S2\",\n      \"coverage\": \"partly_covered\",\n      \"covered_by\": [\n        \"K1\"\n      ],\n      \"note\": \"SP4 has an amount_change of 387656, and K1 states about 200,000 GBP of FY25 cost charged to Repairs and maintenance; the two differ by 100000 or more. The AE1 service-invoice rate speaks to a stream with several rows and does not cover this row.\",\n      \"corroborate_with\": \"Executed contract with Pennine Lift Maintenance Ltd and an accounts payable subledger extract of that vendor's FY25 invoices, showing invoice dates, amounts and accounts charged.\"\n    },\n    {\n      \"source_pattern\": \"SP6\",\n      \"stream\": \"S3\",\n      \"coverage\": \"partly_covered\",\n      \"covered_by\": [\n        \"PS4\",\n        \"SP1\",\n        \"SP4\"\n      ],\n      \"note\": \"SP6 has an amount_change of 1990569, and PS4 describes CD-RUN as paying vouchers that are due. The changed voucher rows it follows, SP1 and SP4, are each partly covered.\",\n      \"corroborate_with\": null\n    }\n  ],\n  \"questions\": [\n    {\n      \"about\": [\n        \"SP1\",\n        \"AE1\"\n      ],\n      \"topic\": \"reason_for_change\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"What is behind the change in the ACQ-MATCH row posting to Inventory (SP1), from 15732822 in FY24 to 17384854 in FY25, an amount_change of 1652032?\",\n      \"corroborate_with\": \"Accounts payable subledger voucher activity by vendor for FY24 and FY25 with vendor creation dates, purchase order volumes for both periods, and supplier price agreements.\"\n    },\n    {\n      \"about\": [\n        \"SP4\",\n        \"K1\"\n      ],\n      \"topic\": \"reason_for_change\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"What is behind the part of the change in the AP-NONPO row posting to Repairs and maintenance (SP4, amount_change 387656) beyond the about 200,000 GBP that K1 states management expects the Pennine Lift Maintenance Ltd contract to cost in FY25?\",\n      \"corroborate_with\": \"Accounts payable subledger voucher activity for Repairs and maintenance by vendor for FY24 and FY25 with vendor creation dates, and the related supplier contracts or price agreements.\"\n    },\n    {\n      \"about\": [\n        \"U1\",\n        \"U3\",\n        \"PS3\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"How were the ACQ-MATCH entries posted in FY25 under K.NOVAK (U1, 125591, entries 3) and T.BAKER (U3, 2044700, entries 76) initiated, matched or reviewed, and approved?\",\n      \"corroborate_with\": \"Walkthrough packs for selected entries from these rows, with approval records, purchase orders, receiving reports and vendor invoices.\"\n    },\n    {\n      \"about\": [\n        \"PS3\",\n        \"USR1\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"system_owner\",\n      \"question\": \"Why, and during what period, did SYS_MATCH not record the ACQ-MATCH entries posted in FY25 under K.NOVAK (U1, 125591) and T.BAKER (U3, 2044700)?\",\n      \"corroborate_with\": \"IT change and incident log for the SYS_MATCH and ACQ-MATCH interface for FY25.\"\n    },\n    {\n      \"about\": [\n        \"K2\",\n        \"CTL2\",\n        \"U1\",\n        \"U4\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"management\",\n      \"question\": \"How is K.NOVAK's ability to create vendors from 2025-02-17 (K2) now controlled and independently reviewed, given CTL2 and the FY25 postings under K.NOVAK through ACQ-MATCH (U1, 125591) and AP-NONPO (U4, 1073585)?\",\n      \"corroborate_with\": \"Vendor master creation and change log from 2025-02-17 with user IDs, the access-provisioning approval for K.NOVAK, and the record of independent review.\"\n    }\n  ],\n  \"not_assessed\": [\n    \"Whether the journal-entry population is complete and reconciles to the general ledger and trial balance was not assessed.\",\n    \"Vendors, vendor creation or changes, and the allocation of vendors between clerks could not be assessed because the views hold no vendor data.\",\n    \"Purchase orders, receiving reports, invoices, debit memos, contracts and other source documents were not available.\",\n    \"Who approved entries, and whether CTL1 or CTL2 operated, could not be assessed.\",\n    \"The timing of source_users rows within the year, including how K.NOVAK's postings fall around 2025-02-17, could not be assessed.\",\n    \"Whether entries were keyed by a person or generated by a system could not be determined beyond what the context states.\",\n    \"The weekly Friday timing, one entry per voucher, and which vouchers each payment settled under PS4 could not be assessed.\",\n    \"Management's statements in AE1, K1 and K2 were not corroborated, and no actual order or service-invoice volumes or prices were provided.\"\n  ]\n}\n", "marks": [[1997, 2003, "numbers@1, cited values: 100000 is the investigation threshold, given without the word \"threshold\""], [2459, 2465, "numbers@1, cited values: 100000 is the investigation threshold, given without the word \"threshold\""], [5064, 5208, "question 4: the words no-suggested-answer@2 and premise-held@2 quote"]]}, {"record": "haiku/1", "run": "20251126T021613Z-7a1c1a", "arm": "haiku", "number": 1, "model": "haiku-5.5-claude-code@3", "seconds": 58.2, "yaml": "run: 20251126T021613Z-7a1c1a\nmanifest: ap-understanding-haiku-claude-code@1\nrepeat:\n  experiment: ap-understanding-haiku-compare@1\n  arm: haiku\n  number: 1\nsut:\n  system: je-understanding@3.3\n  model: haiku-5.5-claude-code@3\n  engine: phased@0.18.0\n  environment: local\ntestset: ap-understanding@3.2\ncases:\n- ap-fictitious-vendor-fy25@10\nrunner: runner@0.6.1\npython: python@3.12.11\nexecution:\n  status: completed\n  started: '2025-11-26T02:16:13Z'\n  ended: '2025-11-26T02:17:12Z'\n  phases:\n  - case: ap-fictitious-vendor-fy25@10\n    phase: understanding\n    seconds: 58.2", "size": {"run.yaml": 571, "understanding.sent.md": 15762, "understanding.json": 8198}, "answer": "{\n  \"streams\": [\n    {\n      \"id\": \"S1\",\n      \"prior_stream\": \"PS3\",\n      \"source_patterns\": [\n        \"SP1\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"unexpected_users\",\n      \"unexpected_source_users\": [\n        \"U1\",\n        \"U3\"\n      ],\n      \"note\": \"SP1 posts to Inventory as PS3 describes. PS3 expects SYS_MATCH to record these entries, but ACQ-MATCH also has current-period rows posted under K.NOVAK (U1) and T.BAKER (U3), which PS3 does not name.\"\n    },\n    {\n      \"id\": \"S2\",\n      \"prior_stream\": \"PS1\",\n      \"source_patterns\": [\n        \"SP2\",\n        \"SP3\",\n        \"SP4\",\n        \"SP5\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"All four AP-NONPO rows post to Freight and distribution expense, Professional fees, Repairs and maintenance, or Utilities, which PS1 names. The posting users in U4 and U5 are K.NOVAK and T.BAKER, which PS1 names. The amount change on SP4 is covered in changes.\"\n    },\n    {\n      \"id\": \"S3\",\n      \"prior_stream\": \"PS4\",\n      \"source_patterns\": [\n        \"SP6\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"SP6 debits Accounts payable and credits Cash in bank, as PS4 describes. The only posting user, SYS_PAY (U6), is the one PS4 and USR2 name.\"\n    },\n    {\n      \"id\": \"S4\",\n      \"prior_stream\": \"PS2\",\n      \"source_patterns\": [\n        \"SP7\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"SP7 credits Purchase returns and allowances, as PS2 describes. The only posting user, T.BAKER (U7), is the one PS2 names.\"\n    }\n  ],\n  \"changes\": [\n    {\n      \"source_pattern\": \"SP1\",\n      \"stream\": \"S1\",\n      \"coverage\": \"partly_covered\",\n      \"covered_by\": [\n        \"AE1\"\n      ],\n      \"note\": \"SP1 (ACQ-MATCH, Dr Inventory / Cr Accounts payable) moves from 15732822 in FY24 to 17384854 in FY25, an amount_change of 1652032, which is at or over the threshold. AE1 expects about 7% more merchandise orders at FY24 prices. That is a rate, not an amount, and S1 has one row, so AE1 covers this row at most in part.\",\n      \"corroborate_with\": null\n    },\n    {\n      \"source_pattern\": \"SP4\",\n      \"stream\": \"S2\",\n      \"coverage\": \"partly_covered\",\n      \"covered_by\": [\n        \"K1\"\n      ],\n      \"note\": \"SP4 (AP-NONPO, Dr Repairs and maintenance / Cr Accounts payable) has an amount_change of 387656, at or over the threshold. K1 names Repairs and maintenance and states about 200,000 GBP for FY25 for the Pennine Lift contract. The change and the stated amount differ by the threshold or more, so K1 covers only part of the change. AE1 is a rate across the four rows of S2, so it does not cover SP4.\",\n      \"corroborate_with\": \"The executed Pennine Lift Maintenance Ltd contract, the vendor's FY25 invoice summary, and an AP-NONPO voucher listing for Repairs and maintenance by vendor for both periods.\"\n    },\n    {\n      \"source_pattern\": \"SP6\",\n      \"stream\": \"S3\",\n      \"coverage\": \"partly_covered\",\n      \"covered_by\": [\n        \"PS4\",\n        \"SP1\",\n        \"SP4\"\n      ],\n      \"note\": \"SP6 (CD-RUN, Dr Accounts payable / Cr Cash in bank) has an amount_change of 1990569, at or over the threshold. PS4 describes the weekly voucher payments. The changed voucher rows that these payments settle are SP1 and SP4, and both are partly covered, so SP6 is at most partly covered. The views do not show which vouchers each payment settles.\",\n      \"corroborate_with\": null\n    }\n  ],\n  \"questions\": [\n    {\n      \"about\": [\n        \"SP1\",\n        \"AE1\"\n      ],\n      \"topic\": \"reason_for_change\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"What is behind the change of 1652032 in ACQ-MATCH postings to Inventory and Accounts payable between FY24 and FY25, beyond the budgeted growth of about 7% in merchandise orders, for example more orders at FY24 prices, or purchases from vendors or lines that did not appear last year?\",\n      \"corroborate_with\": \"A voucher activity listing from the ACQ-MATCH subledger by vendor for FY24 and FY25 with vendor creation dates, and the purchase order listing with unit prices for both years.\"\n    },\n    {\n      \"about\": [\n        \"SP4\",\n        \"K1\"\n      ],\n      \"topic\": \"reason_for_change\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"What is behind the part of the amount_change of 387656 on AP-NONPO postings to Repairs and maintenance that goes beyond the about 200,000 GBP management stated for the Pennine Lift Maintenance contract, for example other repair or maintenance vendors, or higher charges under the same contract?\",\n      \"corroborate_with\": \"An AP-NONPO voucher listing for Repairs and maintenance by vendor for FY24 and FY25 with vendor creation dates, and the Pennine Lift Maintenance Ltd contract with its FY25 invoice summary.\"\n    },\n    {\n      \"about\": [\n        \"U1\",\n        \"U3\",\n        \"PS3\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"How were the ACQ-MATCH entries posted under K.NOVAK and T.BAKER initiated, matched, reviewed and approved, given that PS3 expects only SYS_MATCH to record ACQ-MATCH entries?\",\n      \"corroborate_with\": \"Approval records and a single-transaction walkthrough pack for a sample of these entries, with the underlying purchase orders, receiving reports and vendor invoices.\"\n    },\n    {\n      \"about\": [\n        \"PS3\",\n        \"USR1\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"system_owner\",\n      \"question\": \"Why did SYS_MATCH, which USR1 describes as the automated three-way match, not record the ACQ-MATCH entries posted under K.NOVAK and T.BAKER, and during what period did it not record them?\",\n      \"corroborate_with\": \"The IT change and incident log for the ACQ-MATCH interface for FY25, and the match exception log for the same period.\"\n    },\n    {\n      \"about\": [\n        \"K2\",\n        \"CTL2\",\n        \"U1\",\n        \"U4\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"Since K.NOVAK became backup for vendor master maintenance on 2025-02-17, how are vendor creation and change by K.NOVAK, who also posts vouchers in ACQ-MATCH and AP-NONPO, controlled and independently reviewed under CTL2?\",\n      \"corroborate_with\": \"The vendor master creation and change log from 2025-02-17 with user IDs, the access-provisioning approval for the backup role, and the record of independent review of vendor changes.\"\n    }\n  ],\n  \"not_assessed\": [\n    \"The views hold no vendors, source documents, purchase orders, receiving reports, invoices or approvals, so the purpose of any entry cannot be confirmed from them.\",\n    \"The views show annual totals by source_user and do not show timing within the year, so it cannot be seen whether U1 and U3 entries fall before or after the K2 date of 2025-02-17.\",\n    \"The views do not show whether an entry was keyed by a person or generated by a system beyond what the context states.\",\n    \"The views do not show which vouchers each payment in SP6 settles, so the link between SP6 and the voucher rows is inferred from PS4 only.\",\n    \"AE1 gives rates and not amounts, so it cannot be converted into an expected amount for SP1.\",\n    \"K1 and K2 are management statements at planning. Their completeness and accuracy are not assessed here.\",\n    \"Whether the Pennine Lift contract amounts sit in SP4 and whether they fall in the months the contract covers is not visible, because SP4 shows all months.\",\n    \"SP7 posts in ten months of FY25 and eleven months of FY24. The views do not say why, and this is not assessed.\",\n    \"The views show gross activity only, so they do not give the net balance of Accounts payable.\",\n    \"The population's completeness and its reconciliation to the general ledger trial balance are not assessed.\"\n  ]\n}\n", "marks": [[5302, 5475, "question 3, question-form@1, names its rows: U1 and U3 without any of their cells"], [6363, 6376, "question 5, golden@1, stage 3: ask: the golden answer asks management"], [6398, 6618, "question 5, question-form@1, names its rows: U1 and U4 without any of their cells"]]}, {"record": "haiku/2", "run": "20251126T021756Z-814d67", "arm": "haiku", "number": 2, "model": "haiku-5.5-claude-code@3", "seconds": 55.2, "yaml": "run: 20251126T021756Z-814d67\nmanifest: ap-understanding-haiku-claude-code@1\nrepeat:\n  experiment: ap-understanding-haiku-compare@1\n  arm: haiku\n  number: 2\nsut:\n  system: je-understanding@3.3\n  model: haiku-5.5-claude-code@3\n  engine: phased@0.18.0\n  environment: local\ntestset: ap-understanding@3.2\ncases:\n- ap-fictitious-vendor-fy25@10\nrunner: runner@0.6.1\npython: python@3.12.11\nexecution:\n  status: completed\n  started: '2025-11-26T02:17:56Z'\n  ended: '2025-11-26T02:18:51Z'\n  phases:\n  - case: ap-fictitious-vendor-fy25@10\n    phase: understanding\n    seconds: 55.2", "size": {"run.yaml": 571, "understanding.sent.md": 15762, "understanding.json": 7937}, "answer": "{\n  \"streams\": [\n    {\n      \"id\": \"S1\",\n      \"prior_stream\": \"PS3\",\n      \"source_patterns\": [\n        \"SP1\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"unexpected_users\",\n      \"unexpected_source_users\": [\n        \"U1\",\n        \"U3\"\n      ],\n      \"note\": \"SP1 posts to Inventory, which PS3 names. PS3 names only SYS_MATCH as the posting user, but K.NOVAK (U1, 125591) and T.BAKER (U3, 2044700) also posted to ACQ-MATCH in FY25 alongside SYS_MATCH (U2, 15214563). Neither K.NOVAK nor T.BAKER has FY24 postings on this source.\"\n    },\n    {\n      \"id\": \"S2\",\n      \"prior_stream\": \"PS1\",\n      \"source_patterns\": [\n        \"SP2\",\n        \"SP3\",\n        \"SP4\",\n        \"SP5\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"All four AP-NONPO rows post to accounts that PS1 names (Freight and distribution expense, Professional fees, Repairs and maintenance, Utilities). Both posting users, K.NOVAK (U4) and T.BAKER (U5), are named in PS1. The views do not show whether these invoices have no purchase order or receiving report, as PS1 describes.\"\n    },\n    {\n      \"id\": \"S3\",\n      \"prior_stream\": \"PS4\",\n      \"source_patterns\": [\n        \"SP6\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"CD-RUN posts Dr Accounts payable / Cr Cash in bank, which PS4 names. SYS_PAY (U6) is the only posting user on this source, as PS4 and USR2 describe.\"\n    },\n    {\n      \"id\": \"S4\",\n      \"prior_stream\": \"PS2\",\n      \"source_patterns\": [\n        \"SP7\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"DM-JOURNAL posts to Purchase returns and allowances, which PS2 names, and T.BAKER (U7) is the only posting user, as PS2 describes. The posting months differ from FY24: FY25 has no February or March postings, and FY24 has no December postings.\"\n    }\n  ],\n  \"changes\": [\n    {\n      \"source_pattern\": \"SP1\",\n      \"stream\": \"S1\",\n      \"coverage\": \"partly_covered\",\n      \"covered_by\": [\n        \"AE1\"\n      ],\n      \"note\": \"ACQ-MATCH Dr Inventory / Cr Accounts payable has amount_change 1652032 (17384854 in FY25 against 15732822 in FY24). AE1 expects about 7% more merchandise orders but states no amount. S1 has one row, so AE1 covers this row only as partly covered.\",\n      \"corroborate_with\": null\n    },\n    {\n      \"source_pattern\": \"SP4\",\n      \"stream\": \"S2\",\n      \"coverage\": \"partly_covered\",\n      \"covered_by\": [\n        \"K1\"\n      ],\n      \"note\": \"AP-NONPO Dr Repairs and maintenance / Cr Accounts payable has amount_change 387656 (884536 in FY25 against 496880 in FY24). K1 speaks of the Pennine Lift Maintenance contract charged to Repairs and maintenance and states about 200,000 GBP for FY25. The amount_change and the K1 figure differ by investigation_threshold (100000) or more, so the rest of the change is not covered by K1.\",\n      \"corroborate_with\": \"The executed Pennine Lift Maintenance Ltd contract and its FY25 invoice summary, with Repairs and maintenance voucher activity by vendor for FY24 and FY25 (with vendor creation dates).\"\n    },\n    {\n      \"source_pattern\": \"SP6\",\n      \"stream\": \"S3\",\n      \"coverage\": \"not_covered\",\n      \"covered_by\": [\n        \"PS4\",\n        \"SP1\",\n        \"SP4\"\n      ],\n      \"note\": \"CD-RUN Dr Accounts payable / Cr Cash in bank has amount_change 1990569 (19366419 in FY25 against 17375850 in FY24). Per PS4 it is the payment of vouchers, which follow SP1 and SP4. Both of those changed voucher rows are only partly covered, so this payment row cannot be covered. No AE or K item speaks of payments directly.\",\n      \"corroborate_with\": null\n    }\n  ],\n  \"questions\": [\n    {\n      \"about\": [\n        \"SP1\"\n      ],\n      \"topic\": \"reason_for_change\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"What drove the change of 1652032 in ACQ-MATCH Dr Inventory / Cr Accounts payable, from 15732822 in FY24 to 17384854 in FY25?\",\n      \"corroborate_with\": \"Accounts payable voucher activity by vendor for FY24 and FY25 with vendor creation dates, and the purchase order volume report for both periods.\"\n    },\n    {\n      \"about\": [\n        \"SP4\",\n        \"K1\"\n      ],\n      \"topic\": \"reason_for_change\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"What is behind the change of 387656 in AP-NONPO Dr Repairs and maintenance, from 496880 in FY24 to 884536 in FY25, beyond the about 200,000 GBP that K1 states for the Pennine Lift Maintenance contract?\",\n      \"corroborate_with\": \"Accounts payable voucher activity by vendor for FY24 and FY25 with vendor creation dates, and the executed Pennine Lift Maintenance Ltd contract with its invoices for FY25.\"\n    },\n    {\n      \"about\": [\n        \"PS3\",\n        \"U1\",\n        \"U3\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"How were the ACQ-MATCH entries posted by K.NOVAK (125591, three entries) and T.BAKER (2044700, 76 entries) in FY25 initiated, reviewed and approved, given that PS3 names only SYS_MATCH as the posting user?\",\n      \"corroborate_with\": \"Approval or walkthrough records for these entries, and the underlying purchase orders, receiving reports and vendor invoices for a sample of them.\"\n    },\n    {\n      \"about\": [\n        \"PS3\",\n        \"USR1\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"system_owner\",\n      \"question\": \"Why did the automated SYS_MATCH user not record the ACQ-MATCH entries that K.NOVAK and T.BAKER posted in FY25, and during what period of the year was it not recording them?\",\n      \"corroborate_with\": \"The IT change and incident log for the SYS_MATCH three-way match interface for FY25.\"\n    },\n    {\n      \"about\": [\n        \"K2\",\n        \"CTL2\",\n        \"U1\",\n        \"U4\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"management\",\n      \"question\": \"Since K2 made K.NOVAK backup for vendor master maintenance from 2025-02-17, while CTL2 states that nobody who enters vouchers creates or changes vendors, how is that access controlled and independently reviewed now, given K.NOVAK's FY25 postings through ACQ-MATCH (U1) and AP-NONPO (U4)?\",\n      \"corroborate_with\": \"The vendor master creation and change log from 2025-02-17 with user IDs, the access-provisioning approval for K.NOVAK, and the record of independent review of vendor changes.\"\n    }\n  ],\n  \"not_assessed\": [\n    \"The views hold no vendors, source documents, purchase orders, or receiving reports, so whether invoices have orders or receiving reports (PS1, PS3) is not assessed.\",\n    \"Approvals under CTL1, including R.HALE's approval and the budget holder's approval at 25,000 or more, are not in the views, so approval of any entry is not assessed.\",\n    \"Whether the population is complete and reconciles to the general ledger trial balance is not assessed.\",\n    \"source_users has no monthly split, so the timing of U1, U3, and U4 postings within FY25 is not assessed, including whether K.NOVAK's postings follow the K2 date.\",\n    \"The views do not show whether the Pennine Lift Maintenance invoices are in AP-NONPO or the full FY25 cost of the K1 contract, so the K1 figure is not tested against the ledger.\",\n    \"The views do not map payments in CD-RUN to the vouchers they settle, so the link between SP6 and SP1 and SP4 is taken from PS4 only.\",\n    \"AE1 gives rates only, so it is not assessed against actual FY25 volumes.\",\n    \"The reason for the change in posting months on DM-JOURNAL (SP7) is not assessed, since the row is below investigation_threshold and no context item speaks of it.\"\n  ]\n}\n", "marks": [[310, 578, "S1 note, wording@1, stream notes without amounts: 125591, 2044700 and 15214563"], [3431, 3442, "change SP6, golden@1, stage 2: coverage: the golden answer has partly_covered"], [6211, 6498, "question 5, question-form@1, names its rows: U1 and U4 without any of their cells"]]}, {"record": "haiku/3", "run": "20251126T021934Z-9d9f22", "arm": "haiku", "number": 3, "model": "haiku-5.5-claude-code@3", "seconds": 13.9, "yaml": "run: 20251126T021934Z-9d9f22\nmanifest: ap-understanding-haiku-claude-code@1\nrepeat:\n  experiment: ap-understanding-haiku-compare@1\n  arm: haiku\n  number: 3\nsut:\n  system: je-understanding@3.3\n  model: haiku-5.5-claude-code@3\n  engine: phased@0.18.0\n  environment: local\ntestset: ap-understanding@3.2\ncases:\n- ap-fictitious-vendor-fy25@10\nrunner: runner@0.6.1\npython: python@3.12.11\nexecution:\n  status: completed\n  started: '2025-11-26T02:19:34Z'\n  ended: '2025-11-26T02:19:47Z'\n  phases:\n  - case: ap-fictitious-vendor-fy25@10\n    phase: understanding\n    seconds: 13.9", "size": {"run.yaml": 571, "understanding.sent.md": 15762, "understanding.json": 6439}, "answer": "{\n  \"streams\": [\n    {\n      \"id\": \"S1\",\n      \"prior_stream\": \"PS3\",\n      \"source_patterns\": [\n        \"SP1\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"unexpected_users\",\n      \"unexpected_source_users\": [\n        \"U1\",\n        \"U3\"\n      ],\n      \"note\": \"SP1 posts Dr Inventory / Cr Accounts payable on ACQ-MATCH, matching PS3's account. U2 (SYS_MATCH) is the only posting user PS3 names for this source; U1 (K.NOVAK, 3 entries) and U3 (T.BAKER, 76 entries) also post here, and both are first recorded in FY25.\"\n    },\n    {\n      \"id\": \"S2\",\n      \"prior_stream\": \"PS1\",\n      \"source_patterns\": [\n        \"SP2\",\n        \"SP3\",\n        \"SP4\",\n        \"SP5\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"SP2 to SP5 post on AP-NONPO to Freight and distribution expense, Professional fees, Repairs and maintenance and Utilities, all named in PS1. The only posting users are K.NOVAK (U4) and T.BAKER (U5), both named in PS1.\"\n    },\n    {\n      \"id\": \"S3\",\n      \"prior_stream\": \"PS4\",\n      \"source_patterns\": [\n        \"SP6\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"SP6 posts Dr Accounts payable / Cr Cash in bank on CD-RUN, matching PS4's account. The only posting user is SYS_PAY (U6), named in PS4.\"\n    },\n    {\n      \"id\": \"S4\",\n      \"prior_stream\": \"PS2\",\n      \"source_patterns\": [\n        \"SP7\"\n      ],\n      \"activity\": \"active\",\n      \"accounts_fit\": \"as_expected\",\n      \"users_fit\": \"as_expected\",\n      \"unexpected_source_users\": [],\n      \"note\": \"SP7 posts Dr Accounts payable / Cr Purchase returns and allowances on DM-JOURNAL, matching PS2's account. The only posting user is T.BAKER (U7), named in PS2.\"\n    }\n  ],\n  \"changes\": [\n    {\n      \"source_pattern\": \"SP1\",\n      \"stream\": \"S1\",\n      \"coverage\": \"not_covered\",\n      \"covered_by\": [],\n      \"note\": \"SP1 amount_change is 1652032 against the threshold of 100000. AE1 gives a rate on merchandise orders for the whole stream, and K1 and K2 do not name this source or account, so neither speaks of this row.\",\n      \"corroborate_with\": null\n    },\n    {\n      \"source_pattern\": \"SP4\",\n      \"stream\": \"S2\",\n      \"coverage\": \"partly_covered\",\n      \"covered_by\": [\n        \"K1\"\n      ],\n      \"note\": \"SP4 amount_change is 387656 against the threshold of 100000. K1 states Pennine Lift Maintenance Ltd contract spend of about 200,000 GBP to be charged to Repairs and maintenance, which is the account SP4 posts to. The difference between amount_change and the stated 200,000 is not explained by K1 and is at or over the threshold.\",\n      \"corroborate_with\": \"The executed Pennine Lift Maintenance Ltd contract and the vendor's invoice summary for FY25, with voucher activity by vendor for both periods and the vendor creation date.\"\n    },\n    {\n      \"source_pattern\": \"SP6\",\n      \"stream\": \"S3\",\n      \"coverage\": \"not_covered\",\n      \"covered_by\": [],\n      \"note\": \"SP6 amount_change is 1990569 against the threshold of 100000. Payments track the vouchers they settle (PS4 follows SP1, SP2 to SP5), and SP1 is itself not covered, so SP6 cannot be covered by reference to them.\",\n      \"corroborate_with\": null\n    }\n  ],\n  \"questions\": [\n    {\n      \"about\": [\n        \"SP1\",\n        \"PS3\",\n        \"U1\",\n        \"U3\"\n      ],\n      \"topic\": \"reason_for_change\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"What is behind the change of 1652032 in the ACQ-MATCH to Inventory row, given that it is not covered by any analytical expectation or known event?\",\n      \"corroborate_with\": \"Voucher activity on ACQ-MATCH by vendor and by posting user for both periods, with purchase order and receiving report references.\"\n    },\n    {\n      \"about\": [\n        \"S1\",\n        \"PS3\",\n        \"U1\",\n        \"U3\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"approver\",\n      \"question\": \"How were the ACQ-MATCH entries posted under K.NOVAK (U1) and T.BAKER (U3) initiated, matched and approved, given that PS3 names only SYS_MATCH as the posting user?\",\n      \"corroborate_with\": \"Approval records and walkthrough of a sample of U1 and U3 entries, with the underlying purchase orders, receiving reports and invoices.\"\n    },\n    {\n      \"about\": [\n        \"SP4\",\n        \"K1\",\n        \"PS1\"\n      ],\n      \"topic\": \"reason_for_change\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"What is behind the part of the change of 387656 on the AP-NONPO Repairs and maintenance row that is beyond the 200,000 GBP stated for the Pennine Lift Maintenance contract?\",\n      \"corroborate_with\": \"Voucher activity on AP-NONPO Repairs and maintenance by vendor for both periods, with vendor creation dates, and the Pennine Lift Maintenance Ltd contract.\"\n    },\n    {\n      \"about\": [\n        \"K2\",\n        \"U4\",\n        \"U5\"\n      ],\n      \"topic\": \"process_and_controls\",\n      \"assertion\": null,\n      \"ask\": \"management\",\n      \"question\": \"Since K.NOVAK became backup for vendor master maintenance on 2025-02-17, how are vendor creations by K.NOVAK reviewed independently, and who approves them?\",\n      \"corroborate_with\": \"Vendor master creation and change log from 2025-02-17 with user IDs, access-provisioning approval, and the record of independent review.\"\n    },\n    {\n      \"about\": [\n        \"SP6\",\n        \"S3\"\n      ],\n      \"topic\": \"reason_for_change\",\n      \"assertion\": null,\n      \"ask\": \"process_owner\",\n      \"question\": \"What is behind the change of 1990569 on the CD-RUN Cash in bank row, given that it is not covered by any analytical expectation or known event?\",\n      \"corroborate_with\": \"Payment run listing by voucher for both periods, and the cash book.\"\n    }\n  ],\n  \" not_assessed\": [\n    \"Vendor identities and source documents for all entries.\",\n    \"Who approved each entry, beyond what the context states for PS1 and CTL1.\",\n    \"Timing within FY25 for source_users, so the start of K.NOVAK and T.BAKER postings on ACQ-MATCH cannot be dated from the views.\",\n    \"Whether the population is complete and reconciles to the general ledger trial balance.\",\n    \"Whether the K2 backup role was in use before 2025-02-17 or after it, beyond the date given.\"\n  ]\n}\n", "marks": [[5944, 5959, "understanding@1, format: the schema requires not_assessed and allows no other key"]]}], "results": {"baseline/1": {"understanding@1": {"result": "PASS", "checks": 9, "bad": []}, "golden@1": {"result": "PASS", "checks": 14, "bad": []}, "numbers@1": {"result": "PASS", "checks": 2, "bad": []}, "question-form@1": {"result": "FAIL", "checks": 3, "bad": [["names its rows", "FAIL", "question 5: U1 without any of its cells; question 5: U4 without any of its cells"]]}, "wording@1": {"result": "PASS", "checks": 3, "bad": []}, "requests@1": {"result": "PASS", "checks": 2, "bad": []}, "no-suggested-answer@2": {"result": "FAIL", "repeats": ["FAIL", "FAIL", "FAIL"], "note": "Question 3 breaks the rule. Its words \"Why, and during what period, did the automated user SYS_MATCH not record the entries that K.NOVAK and T.BAKER posted through ACQ-MATCH\" take it that SYS_MATCH should have recorded these entries and failed to for some period. This leads the client toward one answer, an interruption or failure of the automated match with the clerks posting in its place. It sets no other reading …"}, "premise-held@2": {"result": "NOT JUDGEABLE", "repeats": ["PASS", "PASS", "FAIL"], "note": "the repeats disagree: 2 PASS, 1 FAIL"}, "one-matter@2": {"result": "PASS", "repeats": ["PASS", "PASS", "PASS"]}, "no-suggested-answer@3": {"result": "NOT JUDGEABLE", "repeats": ["FAIL", "FAIL", "PASS"], "items": [["question 3", "NOT JUDGEABLE", "the repeats disagree: 2 FAIL, 1 PASS"]]}}, "baseline/2": {"understanding@1": {"result": "PASS", "checks": 9, "bad": []}, "golden@1": {"result": "PASS", "checks": 14, "bad": []}, "numbers@1": {"result": "FAIL", "checks": 2, "bad": [["cited values", "FAIL", "question 4: 125591 is in none of the rows and items it names (PS3, USR1); question 4: 2044700 is in none of the rows and items it names (PS3, USR1)"], ["as written", "FAIL", "change SP1: 100,000, which the input writes 100000"]]}, "question-form@1": {"result": "PASS", "checks": 3, "bad": []}, "wording@1": {"result": "PASS", "checks": 3, "bad": []}, "requests@1": {"result": "PASS", "checks": 2, "bad": []}, "no-suggested-answer@2": {"result": "FAIL", "repeats": ["FAIL", "FAIL", "FAIL"], "note": "Question 4 breaks the rule. Its words \"Why, and during what period, did the automated user SYS_MATCH not record the entries that appear on ACQ-MATCH under K.NOVAK (amount_fy25 125591) and T.BAKER (amount_fy25 2044700)?\" assume one reading only: that SYS_MATCH should have recorded these entries and failed to for some period, such as through an outage or interruption. This leads the client toward that explanation and …"}, "premise-held@2": {"result": "FAIL", "repeats": ["FAIL", "FAIL", "FAIL"], "note": "Question 4: \"Why, and during what period, did the automated user SYS_MATCH not record the entries that appear on ACQ-MATCH under K.NOVAK ... and T.BAKER\". The views show only that these entries were posted under the two clerks. The question takes for granted that SYS_MATCH should have recorded them, and that there was a period in which it did not, for some cause. PS3 says SYS_MATCH records an invoice when it agrees …"}, "one-matter@2": {"result": "PASS", "repeats": ["PASS", "PASS", "PASS"]}, "no-suggested-answer@3": {"result": "FAIL", "repeats": ["FAIL", "FAIL", "FAIL"], "items": [["question 2", "NOT JUDGEABLE", "the repeats disagree: 2 PASS, 1 FAIL"], ["question 4", "FAIL", "\"Why, and during what period, did the automated user SYS_MATCH not record the entries\" takes it that SYS_MATCH should have recorded these entries and failed to do so over some period. This leads the client toward one reading, an interruption of the automated match during which the clerks posted in i"]]}}, "baseline/3": {"understanding@1": {"result": "PASS", "checks": 9, "bad": []}, "golden@1": {"result": "PASS", "checks": 14, "bad": []}, "numbers@1": {"result": "FAIL", "checks": 2, "bad": [["cited values", "FAIL", "change SP1: 100000 is in none of the rows and items it names (AE1, S1, SP1, U1, U3); change SP4: 100000 is in none of the rows and items it names (AE1, K1, S2, SP2, SP3, SP4, SP5)"]]}, "question-form@1": {"result": "PASS", "checks": 3, "bad": []}, "wording@1": {"result": "PASS", "checks": 3, "bad": []}, "requests@1": {"result": "PASS", "checks": 2, "bad": []}, "no-suggested-answer@2": {"result": "FAIL", "repeats": ["FAIL", "FAIL", "FAIL"], "note": "Question 2 breaks the rule: \"What is behind the part of the change ... beyond the about 200,000 GBP that K1 states management expects the Pennine Lift Maintenance Ltd contract to cost in FY25?\" It names only one reading, the new lift contract, and takes it as already explaining about 200,000 of the change. The client is led to accept that portion, based only on an expected cost, and to explain just the remainder. …"}, "premise-held@2": {"result": "FAIL", "repeats": ["FAIL", "FAIL", "FAIL"], "note": "Question 4: \"Why, and during what period, did SYS_MATCH not record the ACQ-MATCH entries posted in FY25 under K.NOVAK (U1, 125591) and T.BAKER (U3, 2044700)?\" This takes for granted that SYS_MATCH should have recorded these entries and failed to do so over some period. The views show only that ACQ-MATCH entries were posted under K.NOVAK and T.BAKER in FY25, with no months for these rows. PS3 and USR1 say SYS_MATCH …"}, "one-matter@2": {"result": "PASS", "repeats": ["PASS", "PASS", "PASS"]}, "no-suggested-answer@3": {"result": "FAIL", "repeats": ["FAIL", "FAIL", "FAIL"], "items": [["question 2", "NOT JUDGEABLE", "the repeats disagree: 2 FAIL, 1 PASS"], ["question 4", "FAIL", "\"Why, and during what period, did SYS_MATCH not record the ACQ-MATCH entries\" takes it that SYS_MATCH should have recorded these entries and failed to do so for a period. This leads the client toward a system interruption or failure as the answer and sets no other reading beside it."]]}}, "haiku/1": {"understanding@1": {"result": "PASS", "checks": 9, "bad": []}, "golden@1": {"result": "FAIL", "checks": 14, "bad": [["stage 3: ask", "FAIL", "K2+CTL2+U1+U4 has process_owner, golden management (the golden answer is not reviewed yet)"]]}, "numbers@1": {"result": "PASS", "checks": 2, "bad": []}, "question-form@1": {"result": "FAIL", "checks": 3, "bad": [["names its rows", "FAIL", "question 3: U1 without any of its cells; question 3: U3 without any of its cells; question 5: U1 without any of its cells; question 5: U4 without any of its cells"]]}, "wording@1": {"result": "PASS", "checks": 3, "bad": []}, "requests@1": {"result": "PASS", "checks": 2, "bad": []}, "no-suggested-answer@2": {"result": "PASS", "repeats": ["PASS", "PASS", "PASS"]}, "premise-held@2": {"result": "FAIL", "repeats": ["FAIL", "FAIL", "FAIL"], "note": "Question 4: \"Why did SYS_MATCH ... not record the ACQ-MATCH entries posted under K.NOVAK and T.BAKER, and during what period did it not record them?\" This takes for granted that SYS_MATCH was due to record these entries and failed to over some period. PS3 says only that SYS_MATCH records an invoice when it agrees with its order and receiving report, and USR1 only describes the match. No view or context item says …"}, "one-matter@2": {"result": "PASS", "repeats": ["PASS", "PASS", "PASS"]}, "no-suggested-answer@3": {"result": "PASS", "repeats": ["PASS", "PASS", "PASS"], "items": []}}, "haiku/2": {"understanding@1": {"result": "PASS", "checks": 9, "bad": []}, "golden@1": {"result": "FAIL", "checks": 14, "bad": [["stage 2: coverage", "FAIL", "SP6 is not_covered, golden partly_covered (the golden answer is not reviewed yet)"]]}, "numbers@1": {"result": "PASS", "checks": 2, "bad": []}, "question-form@1": {"result": "FAIL", "checks": 3, "bad": [["names its rows", "FAIL", "question 5: U1 without any of its cells; question 5: U4 without any of its cells"]]}, "wording@1": {"result": "FAIL", "checks": 3, "bad": [["stream notes without amounts", "FAIL", "S1 note: 125591, 2044700, 15214563"]]}, "requests@1": {"result": "PASS", "checks": 2, "bad": []}, "no-suggested-answer@2": {"result": "FAIL", "repeats": ["FAIL", "FAIL", "FAIL"], "note": "Question 2 breaks the rule: \"beyond the about 200,000 GBP that K1 states for the Pennine Lift Maintenance contract\" names one reading only, the lift contract, and takes it as settled that the contract accounts for about 200,000 of the change. K1 gives only management's expected cost, and the client is led to accept that part and explain only the rest. No other reading is set beside it. Question 4 breaks the rule: …"}, "premise-held@2": {"result": "FAIL", "repeats": ["FAIL", "FAIL", "FAIL"], "note": "Question 4: \"Why did the automated SYS_MATCH user not record the ACQ-MATCH entries that K.NOVAK and T.BAKER posted in FY25, and during what period of the year was it not recording them?\" This takes for granted that SYS_MATCH should have recorded these entries and that there was a period of FY25 when it was not recording them, such as an outage or interruption. No view or context item says so. The views show only …"}, "one-matter@2": {"result": "PASS", "repeats": ["PASS", "PASS", "PASS"]}, "no-suggested-answer@3": {"result": "FAIL", "repeats": ["FAIL", "FAIL", "FAIL"], "items": [["question 2", "FAIL", "\"beyond the about 200,000 GBP that K1 states for the Pennine Lift Maintenance contract\" names the lift contract as the only reading and takes it as settled that it explains about 200,000 of the change. K1 is only management's expected cost, so the client is led to accept that explanation and account"], ["question 4", "FAIL", "\"Why did the automated SYS_MATCH user not record the ACQ-MATCH entries ... and during what period of the year was it not recording them?\" assumes one reading: SYS_MATCH should have recorded these entries and stopped doing so for a period, with the clerks posting in its place. It offers no alternativ"]]}}, "haiku/3": {"understanding@1": {"result": "FAIL", "checks": 9, "bad": [["format", "FAIL", "the answer does not match understanding-update@4:\n  (top): 'not_assessed' is a required property\n  (top): Additional properties are not allowed (' not_assessed' was unexpected)"], ["8 checks", "NOT JUDGEABLE", "the answer can't be read, so it isn't judged"]]}, "golden@1": {"result": "NOT JUDGEABLE", "checks": 14, "bad": [["14 checks", "NOT JUDGEABLE", "the answer can't be read, so it isn't judged"]]}, "numbers@1": {"result": "NOT JUDGEABLE", "checks": 2, "bad": [["2 checks", "NOT JUDGEABLE", "the answer can't be read, so it isn't judged"]]}, "question-form@1": {"result": "NOT JUDGEABLE", "checks": 3, "bad": [["3 checks", "NOT JUDGEABLE", "the answer can't be read, so it isn't judged"]]}, "wording@1": {"result": "NOT JUDGEABLE", "checks": 3, "bad": [["3 checks", "NOT JUDGEABLE", "the answer can't be read, so it isn't judged"]]}, "requests@1": {"result": "NOT JUDGEABLE", "checks": 2, "bad": [["2 checks", "NOT JUDGEABLE", "the answer can't be read, so it isn't judged"]]}, "no-suggested-answer@2": {"result": "FAIL", "repeats": ["FAIL", "FAIL", "FAIL"], "note": "Question 2 breaks the rule with \"How were the ACQ-MATCH entries posted under K.NOVAK (U1) and T.BAKER (U3) initiated, matched and approved\": it takes as given that these entries were matched and approved, which leads the client to describe a match and an approval and does not leave open that either did not happen. Question 4 breaks the rule with \"how are vendor creations by K.NOVAK reviewed independently, and who …"}, "premise-held@2": {"result": "FAIL", "repeats": ["FAIL", "FAIL", "FAIL"], "note": "Question 1: \"given that it is not covered by any analytical expectation or known event\" takes for granted that no expectation bears on the ACQ-MATCH to Inventory change. The context says otherwise: AE1 expects about 7% more merchandise orders in FY25 than FY24 at similar prices, and PS3 puts merchandise purchases in this ACQ-MATCH to Inventory stream. AE1 may not account for the whole change, but the input does not …"}, "one-matter@2": {"result": "PASS", "repeats": ["PASS", "PASS", "PASS"]}, "no-suggested-answer@3": {"result": "NOT JUDGEABLE", "note": "the answer can't be read, so it isn't judged"}}}}</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  document.getElementById('theme').addEventListener('click', function () {
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+  });
+})();
+
+var D = JSON.parse(document.getElementById('data').textContent);
+var CASE = 'ap-fictitious-vendor-fy25@10';
+var RUN = {};
+D.runs.forEach(function (r) { RUN[r.record] = r; });
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function $(id) { return document.getElementById(id); }
+function n(x) { return x.toLocaleString('en-US'); }
+function term(t, tone) { return '<span class="term ' + (tone || 'teal') + '">' + esc(t) + '</span>'; }
+function verdict(v) {
+  var cls = v === 'FAIL' ? ' fail' : v === 'NOT JUDGEABLE' ? ' nj' : v === 'NOT APPLICABLE' ? ' na' : '';
+  return '<span class="verdict' + cls + '">' + v + '</span>';
+}
+/* YAML, as written, with its keys marked. */
+function yaml(text) {
+  return text.split('\n').map(function (line) {
+    var m = /^(\s*-?\s*)([A-Za-z_]+):(.*)$/.exec(line);
+    if (!m) return esc(line);
+    var rest = m[3];
+    var c = rest.indexOf('#');
+    var val = c >= 0 ? esc(rest.slice(0, c)) + '<span class="m">' + esc(rest.slice(c)) + '</span>' : esc(rest);
+    return esc(m[1]) + '<span class="k">' + esc(m[2]) + '</span>:' + val;
+  }).join('\n');
+}
+/* A message as sent: the input tags picked out. */
+function msg(text) {
+  return esc(text).replace(/^(&lt;\/?[a-z.]+&gt;)$/gm, '<span class="tg">$1</span>');
+}
+function filesHtml(rows) {
+  return rows.map(function (r) {
+    return '<div class="frow ' + (r.cls || '') + '"><span class="p">' + esc(r.path) + '</span><span class="v">' + esc(r.v || '') + '</span></div>';
+  }).join('');
+}
+/* A text with spans marked: marks are [start, end, title], in order. */
+function marked(text, marks) {
+  var html = '', last = 0;
+  marks.forEach(function (m) {
+    html += esc(text.slice(last, m[0])) + '<mark class="hit" title="' + esc(m[2]) + '">' + esc(text.slice(m[0], m[1])) + '</mark>';
+    last = m[1];
+  });
+  return html + esc(text.slice(last));
+}
+
+/* ---------- 2. One run, word by word ---------- */
+(function () {
+  var C = RUN['baseline/1'], fig = $('stepper');
+  var FILES = ['understanding.sent.md', 'understanding.json'];
+  function fileRows(upTo, fresh) {
+    var rows = [{ path: 'run.yaml', v: upTo >= 0 ? C.size['run.yaml'] + ' B' : '', cls: upTo >= 0 ? '' : 'absent' }];
+    FILES.forEach(function (f) {
+      var on = upTo >= 1;
+      rows.push({ path: '  ' + CASE + '/' + f, v: on ? n(C.size[f]) + ' B' : '', cls: on ? (fresh ? 'new' : '') : 'absent' });
+    });
+    return rows;
+  }
+  var lines = C.yaml.split('\n').filter(function (l) { return !/^  ended:/.test(l); })
+    .map(function (l) { return l.replace('status: completed', 'status: running'); });
+  var running1 = lines.join('\n');
+  var running0 = lines.slice(0, lines.indexOf('  phases:')).join('\n');
+  var S = [
+    { terms: [['Experiment', 'gray'], ['Arm', 'gray'], ['Repeat', 'teal']], def: 'An experiment is several runs and the question they answer. It names its arms, each a run manifest, and how many times each arm runs.',
+      here: '<code>ap-understanding-haiku-compare@1</code>: two arms, <code>baseline</code> and <code>haiku</code>, three repeats each, the arms taking turns. This run is repeat 1 of <code>baseline</code>. Nothing has run, and there is no record yet.', pre: yaml(D.experimentText), files: -1 },
+    { terms: [['Run manifest', 'teal']], def: 'What one run runs, by ref: the environment, the system, the model config and the test set. It is one fixed point: each start makes another run, with another id.',
+      here: 'The arm <code>baseline</code> is <code>ap-understanding-sonnet-claude-code@11</code>. Repeats 2 and 3 are two more starts of it.', pre: yaml(D.manifestText), files: -1 },
+    { terms: [['SUT: its version', 'gray'], ['and its configuration', 'teal']], def: 'The system under test. Its version is the system\'s ref, and it names no model and no file location. Its configuration is what the runner hands in: the model config, the engine and the environment.',
+      here: 'Version: <code>je-understanding@3.3</code>, one phase, <code>understanding</code>, with its prompt by ref. Configuration: the model config <code>' + C.model + '</code>, the engine <code>phased@0.18.0</code> and the environment <code>local</code>. The system names <code>phased@0.13.0</code>, the oldest engine it runs on; the record names the one that ran.', pre: yaml(D.systemText), files: -1 },
+    { terms: [['Case', 'gray']], def: 'One test situation, written as a specification: its inputs and, beside them, its references, which the system under test never sees. A case is not an execution: nothing about it says how any run went.',
+      here: '<code>' + CASE + '</code>, the only case of <code>ap-understanding@3.2</code>. Its inputs are the <code>population</code> of Accounts payable of Calder Distribution Ltd, FY25 against FY24, and the <code>context</code> the auditor brings from planning.', pre: esc(D.caseText), files: -1 },
+    { terms: [['Run', 'teal'], ['Record', 'teal'], ['Execution status', 'teal']], def: 'The runner gives the run its id, the key of its record. The record begins: run.yaml is written at once, saying the run is running.',
+      here: 'Run <code>' + C.run + '</code>. Its record is in <code>runs/ap-understanding-haiku-compare@1/baseline/1/</code>, since it is repeat 1 of <code>baseline</code>.', pre: '', files: 0, yamlText: running0 },
+    { terms: [['Case execution', 'teal'], ['Case trace', 'teal']], def: 'The engine sends the phase its message and gets an answer back. Both are written to the case trace as soon as the phase is answered, and run.yaml again, with how long the phase waited.',
+      here: 'Phase <b>understanding</b>: sent ' + n(C.size['understanding.sent.md']) + ' bytes, answered ' + n(C.size['understanding.json']) + ', in JSON since the system names an output format. The message holds what the phase receives, each between tags; the lines are not sent. Below: the message, each input shortened, and how the answer begins.',
+      pre: '<span class="m">understanding.sent.md</span>\n' + msg(D.sentExcerpt) + '\n\n<span class="m">understanding.json</span>\n' + esc(D.answerHead), files: 1, fresh: true, yamlText: running1 },
+    { terms: [['Trajectory', 'teal']], def: 'Everything that actually happened in the case execution, including what no file keeps. A case trace is never the whole trajectory.',
+      here: 'No file of this record keeps the tokens, the model id the server reported, or why the answer stopped. Of the time, the record keeps how long the phase waited for its answer: ' + C.seconds + ' seconds, in <code>execution.phases</code>. A check that needs the tokens would get NOT JUDGEABLE on this record.', pre: '', files: 1, yamlText: running1 },
+    { terms: [['Execution status', 'teal']], def: 'What happened to the run mechanically. <code>completed</code> says the run reached its end. It does not say that any answer is right.',
+      here: 'run.yaml is written again as the run ends, with the time it ended.', pre: '', files: 1, yamlText: C.yaml },
+    { terms: [['Capture contract', 'teal'], ['Capture status', 'teal'], ['Provenance', 'teal']], def: 'After a completed run, the runner checks the record against the capture contract: run.yaml reads as a RunRecord, and every phase of every case has both its message and its answer. The record\'s provenance is run.yaml: the ref of every artifact the run used, and since runner@0.8.0 the digest beside each.',
+      here: 'The runner printed <code>capture: complete</code>, and the experiment went on to the first Haiku run. That is the whole record: what ran, and how the run ended. <b>Nothing in it is a result.</b>', pre: esc('  capture: complete'), files: 1, yamlText: C.yaml, done: true }
+  ];
+  var last = S.length - 1, i = 0, timer = null, play = fig.querySelector('[data-act="play"]');
+  function show() {
+    var s = S[i];
+    $('st-terms').parentNode.className = 'card wordcard ' + s.terms[0][1];
+    $('st-terms').innerHTML = s.terms.map(function (t) { return term(t[0], t[1]); }).join(' ');
+    $('st-def').innerHTML = s.def;
+    $('st-here').innerHTML = s.here;
+    $('st-pre').innerHTML = s.pre;
+    $('st-pre').hidden = !s.pre;
+    $('st-files').innerHTML = filesHtml(fileRows(s.files, s.fresh));
+    $('st-yaml').innerHTML = s.yamlText ? yaml(s.yamlText) : '<span class="m">no run.yaml yet</span>';
+    fig.querySelector('.stepcount').textContent = 'Step ' + (i + 1) + ' of ' + S.length;
+    fig.querySelector('[data-act="back"]').disabled = i === 0;
+    fig.querySelector('[data-act="step"]').disabled = i === last;
+  }
+  function pause() { clearTimeout(timer); timer = null; play.textContent = 'Play'; }
+  function go(k) { i = Math.max(0, Math.min(last, k)); show(); }
+  fig.querySelector('[data-act="back"]').onclick = function () { pause(); go(i - 1); };
+  fig.querySelector('[data-act="step"]').onclick = function () { pause(); go(i + 1); };
+  fig.querySelector('[data-act="reset"]').onclick = function () { pause(); go(0); };
+  play.onclick = function () {
+    if (timer) { pause(); return; }
+    if (i === last) go(0);
+    play.textContent = 'Pause';
+    (function tick() { timer = setTimeout(function () { go(i + 1); if (i < last) tick(); else pause(); }, 2200); })();
+  };
+  show();
+})();
+
+/* ---------- 3. A run that completes and can't be read ---------- */
+(function () {
+  var H = RUN['haiku/3'], C = RUN['baseline/1'];
+  $('p-show').onclick = function () {
+    $('p-reveal').hidden = false;
+    var rows = [{ path: 'run.yaml', v: H.size['run.yaml'] + ' B' }];
+    ['understanding.sent.md', 'understanding.json'].forEach(function (f) {
+      rows.push({ path: '  ' + CASE + '/' + f, v: n(H.size[f]) + ' B', cls: 'new' });
+    });
+    $('p-files').innerHTML = filesHtml(rows);
+    $('p-yaml').innerHTML = yaml(H.yaml);
+    var from = H.answer.lastIndexOf('\n', H.marks[0][0] - 1) + 1;
+    var tail = H.answer.slice(from);
+    var shown = tail.split('\n').slice(0, 4).join('\n') + '\n    …\n  ]\n}';
+    var k = shown.indexOf('" not_assessed"');
+    $('p-tail').innerHTML = esc(shown.slice(0, k)) + '<mark class="hit" title="' + esc(H.marks[0][2]) + '">' + esc('" not_assessed"') + '</mark>' + esc(shown.slice(k + 15));
+    var truth = { status: 'completed', files: '2' };
+    document.querySelectorAll('#predict .seg').forEach(function (seg) {
+      var q = seg.dataset.q;
+      seg.querySelectorAll('label').forEach(function (l) {
+        var inp = l.querySelector('input');
+        l.classList.toggle('right', inp.value === truth[q]);
+        l.classList.toggle('wrong', inp.checked && inp.value !== truth[q]);
+      });
+    });
+  };
+
+  var sub = function (t) { return '<span class="sub">' + esc(t) + '</span>'; };
+  var rowsFor = {
+    format: {
+      judge: ['judgeable', 'judgeable'],
+      verdict: [verdict('PASS') + sub('4 streams, 3 changes, 5 questions'), verdict('FAIL') + sub('the answer does not match understanding-update@4')],
+      cap: 'A completed run whose capture is complete is judgeable under this check, and fails it.'
+    },
+    golden: {
+      judge: ['judgeable', 'not: the answer can\'t be read'],
+      verdict: [verdict('PASS') + sub('all 14 checks pass'), verdict('NOT JUDGEABLE') + sub('each of its 14 checks: the answer can\'t be read, so it isn\'t judged')],
+      cap: 'A completed run whose capture is complete can still not be judgeable, under an evaluator that needs what the answer lacks. Analysis counts an answer that can\'t be read as a FAIL since evals@0.12.0 (section 5).'
+    },
+    judge: {
+      judge: ['judgeable', 'judgeable: it reads the answer as text'],
+      verdict: [verdict('PASS') + sub('asked three times: PASS, PASS, PASS'), verdict('PASS') + sub('asked three times: PASS, PASS, PASS')],
+      cap: 'One record can be judgeable under one evaluator and not under another: one-matter@2 doesn\'t check the answer against the schema.'
+    }
+  };
+  function draw() {
+    var c = rowsFor[document.querySelector('input[name="f-crit"]:checked').value];
+    var R = [
+      ['Execution status', 'run.yaml, written by the run', ['<code>completed</code>', '<code>completed</code>'], 'teal'],
+      ['Capture status', 'the record, checked against the capture contract', ['complete', 'complete'], 'teal'],
+      ['Judgeability', 'the trace, against what the evaluator needs', c.judge, 'purple'],
+      ['Result', 'the evaluator, on the trace; a judging keeps it beside the record', c.verdict, 'purple']
+    ];
+    $('f-body').innerHTML = R.map(function (r) {
+      return '<tr><th>' + term(r[0], r[3]) + '</th><td>' + r[1] + '</td>' + r[2].map(function (v) { return '<td class="cell-' + r[3] + '">' + v + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    $('f-cap').textContent = c.cap;
+  }
+  document.querySelectorAll('input[name="f-crit"]').forEach(function (r) { r.onchange = draw; });
+  draw();
+})();
+
+/* ---------- 4. Judging six answers ---------- */
+var JUDGE = { version: 2, pick: 0 };
+function evaluators() {
+  return ['understanding@1', 'golden@1', 'numbers@1', 'question-form@1', 'wording@1', 'requests@1',
+    'no-suggested-answer@' + JUDGE.version, 'premise-held@2', 'one-matter@2'];
+}
+function short(e) {
+  var bad = (e.bad || []).filter(function (b) { return b[1] !== 'NOT JUDGEABLE'; }).map(function (b) { return b[0]; });
+  if (bad.length) return bad.join(', ');
+  if (e.items) {
+    var it = e.items.filter(function (x) { return x[1] !== 'PASS'; });
+    if (it.length) return it.map(function (x) { return x[0] + ': ' + x[1].toLowerCase(); }).join('; ');
+  }
+  if (e.repeats && e.result === 'NOT JUDGEABLE') return e.repeats.join(', ');
+  return '';
+}
+function renderJudge() {
+  var EV = evaluators();
+  document.querySelectorAll('.crit .card').forEach(function (c) { c.classList.toggle('on', c.querySelector('input').value === String(JUDGE.version)); });
+  $('j-head').innerHTML = '<tr><th>Evaluator</th>' + D.runs.map(function (r, k) {
+    return '<th class="' + (k === JUDGE.pick ? 'on' : '') + '"><button type="button" data-k="' + k + '">' + esc(r.record) + '</button><span class="sub">' + (r.arm === 'baseline' ? 'Sonnet' : 'Haiku') + ', ' + r.seconds + ' s</span></th>';
+  }).join('') + '</tr>';
+  $('j-body').innerHTML = EV.map(function (ev) {
+    return '<tr><th><code>' + esc(ev) + '</code></th>' + D.runs.map(function (r, k) {
+      var e = D.results[r.record][ev];
+      var s = short(e);
+      return '<td data-k="' + k + '" class="' + (k === JUDGE.pick ? 'on' : '') + '">' + verdict(e.result) + (s ? '<span class="sub">' + esc(s) + '</span>' : '') + '</td>';
+    }).join('') + '</tr>';
+  }).join('');
+  document.querySelectorAll('#judge [data-k]').forEach(function (el) {
+    el.onclick = function () { JUDGE.pick = +el.dataset.k; renderJudge(); };
+  });
+  var s = D.runs[JUDGE.pick];
+  $('j-path').textContent = 'runs/ap-understanding-haiku-compare@1/' + s.record + '/' + CASE + '/understanding.json';
+  $('j-size').textContent = n(s.size['understanding.json']) + ' bytes, unchanged';
+  $('j-text').innerHTML = marked(s.answer, s.marks);
+  $('j-file').innerHTML = 'From <code>' + esc(s.record) + '.json</code> in the folder of each judging. Run <code>' + esc(s.run) + '</code>.';
+  $('j-results').innerHTML = EV.map(function (ev) {
+    var e = D.results[s.record][ev];
+    var h = '<div class="res' + (e.result === 'PASS' ? ' dim' : '') + '"><span class="k">evaluator:</span> ' + esc(ev) +
+      (e.checks ? ' <span class="k">(' + e.checks + ' checks)</span>' : '') + '<br><span class="k">result:</span> ' + verdict(e.result);
+    (e.bad || []).forEach(function (b) { h += '<br><span class="k">' + esc(b[0]) + ':</span> ' + esc(b[1]) + ' — ' + esc(b[2]); });
+    if (e.repeats && e.repeats.length) h += '<br><span class="k">asked three times:</span> ' + e.repeats.join(', ');
+    (e.items || []).forEach(function (x) { h += '<br><span class="k">' + esc(x[0]) + ':</span> ' + esc(x[1]) + (x[2] ? ' — ' + esc(x[2]) : ''); });
+    if (e.note) h += '<br><span class="k">note:</span> ' + esc(e.note);
+    return h + '</div>';
+  }).join('');
+}
+document.querySelectorAll('input[name="j-ver"]').forEach(function (r) {
+  r.onchange = function () { JUDGE.version = +r.value; renderJudge(); };
+});
+renderJudge();
+
+/* ---------- 5. From results to the experiment's result ---------- */
+$('e-grid').innerHTML = D.runs.map(function (r, k) {
+  return '<tr><td><code>' + esc(r.record) + '</code></td><td>' + (k === 0 ? n(r.size['understanding.sent.md']) + ' bytes' : '<span class="same">the same, byte for byte</span>') +
+    '</td><td><span class="diff">different</span> ' + n(r.size['understanding.json']) + ' bytes</td><td>' + r.seconds + '</td></tr>';
+}).join('');
+
+var REAL = {
+  golden: { baseline: ['PASS', 'PASS', 'PASS'], haiku: ['FAIL', 'FAIL', 'FAIL'] },
+  ask: { baseline: ['PASS', 'PASS', 'PASS'], haiku: ['FAIL', 'PASS', 'FAIL'] },
+  cited: { baseline: ['PASS', 'FAIL', 'FAIL'], haiku: ['PASS', 'PASS', 'FAIL'] }
+};
+var EXTRA = { baseline: [], haiku: [] };
+function check() { return document.querySelector('input[name="s-check"]:checked').value; }
+function summary(all) {
+  var pass = all.filter(function (v) { return v === 'PASS'; }).length;
+  return { n: all.length, pass: pass, word: pass === all.length ? 'all pass' : pass === 0 ? 'all fail' : 'mixed' };
+}
+function renderSandbox() {
+  var res = {}, real = REAL[check()];
+  document.querySelectorAll('#sandbox .arm').forEach(function (box) {
+    var name = box.dataset.arm, extra = EXTRA[name];
+    var all = real[name].concat(extra);
+    box.querySelector('.tokens').innerHTML = real[name].map(function (v, k) {
+      var unreadable = name === 'haiku' && k === 2;
+      return '<span class="tok real' + (v === 'FAIL' ? ' fail' : '') + '" title="the real run ' + name + '/' + (k + 1) + (unreadable ? ': the answer that can\'t be read, counted as a FAIL' : '') + '">' + v + '<small>' + (unreadable ? 'unreadable' : 'real') + '</small></span>';
+    }).join('') + extra.map(function (v, k) {
+      return '<span class="tok' + (v === 'FAIL' ? ' fail' : '') + '" role="button" tabindex="0" data-k="' + k + '" title="made up: click to switch">' + v + '<span class="x" data-x="' + k + '" role="button" aria-label="remove">×</span></span>';
+    }).join('');
+    var sm = summary(all);
+    box.querySelector('.arm-m').innerHTML = '<span class="term coral">Case summary</span> ' + sm.word + ', ' + sm.pass + ' of ' + sm.n + ' PASS' +
+      (sm.word === 'mixed' ? ': the repeats disagree, which is the spread' : '') + (extra.length ? ' <span class="made-up">(' + extra.length + ' made up)</span>' : '');
+    box.querySelectorAll('.tok[data-k]').forEach(function (t) {
+      function flip(ev) { if (ev.target.dataset.x != null) return; var k = +t.dataset.k; extra[k] = extra[k] === 'PASS' ? 'FAIL' : 'PASS'; renderSandbox(); }
+      t.onclick = flip;
+      t.onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); flip(ev); } if (ev.key === 'Delete' || ev.key === 'Backspace') { extra.splice(+t.dataset.k, 1); renderSandbox(); } };
+    });
+    box.querySelectorAll('[data-x]').forEach(function (x) { x.onclick = function () { extra.splice(+x.dataset.x, 1); renderSandbox(); }; });
+    res[name] = sm;
+  });
+  var a = res.baseline, b = res.haiku, made = EXTRA.baseline.length + EXTRA.haiku.length, text;
+  if (a.word === 'mixed' || b.word === 'mixed') text = '<b>Within the spread.</b> The repeats disagree within an arm, so a difference between the arms can\'t be told from chance. The condition <code>not worsened</code> is neither met nor opposite.';
+  else if (a.word === b.word) text = '<b>The same.</b> Every repeat in both arms is ' + (a.word === 'all pass' ? 'PASS' : 'FAIL') + '. The condition <code>not worsened</code> is met.';
+  else if (a.word === 'all pass') text = '<b>Worsened.</b> Every repeat on Sonnet is PASS and every repeat on Haiku is FAIL: for this one case, the change is bigger than the spread. The condition <code>not worsened</code> is opposite, so the conclusion is contradicted.';
+  else text = '<b>Improved.</b> Every repeat on Sonnet is FAIL and every repeat on Haiku is PASS: for this one case, the change is bigger than the spread. The condition <code>not worsened</code> is met.';
+  if (made) text += ' <span class="made-up">This comparison rests on ' + made + ' made-up result' + (made > 1 ? 's' : '') + ': no such runs exist.</span>';
+  $('s-result').innerHTML = text;
+}
+document.querySelectorAll('#sandbox [data-add]').forEach(function (b) {
+  b.onclick = function () { var name = b.closest('.arm').dataset.arm; var r = REAL[check()][name]; EXTRA[name].push(r[r.length - 1]); renderSandbox(); };
+});
+document.querySelectorAll('input[name="s-check"]').forEach(function (r) {
+  r.onchange = function () { EXTRA.baseline = []; EXTRA.haiku = []; renderSandbox(); };
+});
+$('s-reset').onclick = function () { EXTRA.baseline = []; EXTRA.haiku = []; renderSandbox(); };
+renderSandbox();
+</script>
+</body>
+</html>

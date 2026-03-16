@@ -1,0 +1,10 @@
+# Evaluator set: judges that measure je-understanding@3.3's answers and apply no rule.
+# Each reads the answer alone and sets no pass mark: a number evaluator and a category
+# judge (docs/evaluation/evaluators/scales.md). No model call.
+kind: evaluator-set
+id: understanding-measures
+version: "1"
+
+evaluators:
+  - evaluator: question-load@1     # questions, words, longest question
+  - evaluator: question-opening@1  # the word each question's ask opens with

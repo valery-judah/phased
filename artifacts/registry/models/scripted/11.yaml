@@ -1,0 +1,9 @@
+# Model config: no model call; each phase answers with 11/<case>@<version>/<phase>.json.
+# 11 holds the reference answer of je-understanding@2.1 for ap-understanding@2.1
+# (version 7 of the case), in understanding-update@2: the answer of 10 with the stream
+# notes naming the rows of source_users of version 7, and one more question: on U1 and
+# U3, the clerks who posted through ACQ-MATCH while the automated match was stopped.
+kind: model
+id: scripted
+version: "11"
+api: scripted

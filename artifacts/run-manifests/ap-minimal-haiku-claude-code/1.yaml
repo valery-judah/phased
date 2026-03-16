@@ -1,0 +1,10 @@
+# Run manifest: the first model run of the transaction streams system; check its record
+# with evaluation/evals/streams.py.
+kind: run
+id: ap-minimal-haiku-claude-code
+version: "1"
+
+environment: local
+system: je-streams@1.0
+model: haiku-5.5-claude-code@1      # isolated Claude Code calls
+testset: ap-minimal@1.0

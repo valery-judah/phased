@@ -1,0 +1,191 @@
+{
+  "run": "20251126T011617Z-bc6e36",
+  "result": "NOT JUDGEABLE",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "NOT JUDGEABLE",
+      "judges": {
+        "no-suggested-answer@3": {
+          "scale": "verdict",
+          "result": "NOT JUDGEABLE",
+          "items": {
+            "question 1": {
+              "about": [
+                "AE1",
+                "SP1"
+              ],
+              "result": "NOT JUDGEABLE",
+              "detail": "the repeats disagree: 2 FAIL, 1 PASS"
+            },
+            "question 2": {
+              "about": [
+                "PS3",
+                "U1",
+                "U3"
+              ],
+              "result": "PASS"
+            },
+            "question 3": {
+              "about": [
+                "PS3",
+                "USR1"
+              ],
+              "result": "NOT JUDGEABLE",
+              "detail": "the repeats disagree: 2 PASS, 1 FAIL"
+            },
+            "question 4": {
+              "about": [
+                "K1",
+                "SP4"
+              ],
+              "result": "PASS"
+            },
+            "question 5": {
+              "about": [
+                "CTL2",
+                "K2",
+                "U1",
+                "U4"
+              ],
+              "result": "PASS"
+            }
+          },
+          "repeats": [
+            {
+              "result": "FAIL",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "AE1",
+                    "SP1"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"Is the change in the ACQ-MATCH row to Inventory (SP1) ... explained by higher prices than the expectation in AE1?\" names one reading only, higher prices, with no other reading beside it (such as more orders or something else), so it leads the client toward that answer."
+                },
+                "question 2": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 4": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "PASS"
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            },
+            {
+              "result": "FAIL",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "AE1",
+                    "SP1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 2": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"Why, and during what period, did SYS_MATCH ... not record the entries that K.NOVAK and T.BAKER posted\" takes it that these entries were SYS_MATCH's to record and that it failed to do so over some period. This leads the client toward one reading, a lapse or outage of the automated match, and names no other, such as invoices that did not agree and were handled by hand, or entries of a different kind."
+                },
+                "question 4": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "PASS"
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            },
+            {
+              "result": "FAIL",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "AE1",
+                    "SP1"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"Is the change ... explained by higher prices than the expectation in AE1?\" names one reading only, higher prices, with no alternative such as more orders or another cause, so it leads the client toward that answer."
+                },
+                "question 2": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 4": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "PASS"
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

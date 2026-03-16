@@ -1,0 +1,10 @@
+# Judging manifest: the six records of ap-understanding-scripted-compare@1, judged by
+# understanding-rules@2. Its `open question first` should fail the planted answer's
+# first question, which no deterministic evaluator failed before. No model call.
+kind: judging
+id: ap-understanding-scripted-compare-rules
+version: "2"
+
+environment: local  # every record must name it
+records: ap-understanding-scripted-compare@1
+evaluators: understanding-rules@2

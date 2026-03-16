@@ -1,0 +1,40 @@
+# This machine's environment: where everything the code reads and writes is. The
+# runner reads it (execution/runner/src/runner/files.py), and so does judging
+# (evaluation/evals/judging.py). A run manifest names its environment, as
+# `environment: local`, and a run's record keeps the name. Paths are relative to the
+# repository root, except `state`.
+kind: environment
+name: local
+
+# The versioned definitions: <name>/<version>.<ext>
+registries:
+  systems: artifacts/registry/systems    # .yaml
+  prompts: artifacts/registry/prompts    # .md: the phases' and the LLM judges'
+  schemas: artifacts/registry/schemas    # .yaml
+  testsets: artifacts/registry/testsets  # .yaml
+  models: artifacts/registry/models      # .yaml; scripted answers in <name>/<version>/
+  evaluators: artifacts/registry/evaluators          # the LLM judges, .yaml
+  evaluator_sets: artifacts/registry/evaluator-sets  # .yaml
+
+# What each command carries out: <name>/<version>.yaml
+manifests:
+  run_manifests: artifacts/run-manifests     # runner run
+  experiments: evaluation/experiments        # runner experiment
+  judgings: evaluation/judgings              # judging.py
+  analyses: evaluation/analyses              # analysis.py
+  person_results: evaluation/person-results  # alignment.py
+
+cases: data/cases                     # <name>/<version>/bundle.json
+runs: runs                            # records: <record>/run.yaml, each case's trace
+file_schemas: artifacts/file-schemas  # each kind's JSON Schema, from `runner schemas`
+# git-ignored NAME=value lines, such as the keys named in key_from_env
+secrets: execution/runner/.env
+
+# The machine rented to serve the larger model: Pod mode
+machines:
+  pod: execution/infra/runpod/pod.yaml    # the Pod `runner pod up` rents
+  serve: execution/infra/runpod/serve.sh  # starts vLLM on the Pod
+# This machine's own files of Pod mode: the tunnel's socket, the Pods' host keys
+state: ~/.local/state/phased
+# The port `runner gateway` listens on, on 127.0.0.1; its model config's url names it
+gateway_port: 8010

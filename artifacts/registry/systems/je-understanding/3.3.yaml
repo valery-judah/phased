@@ -1,0 +1,20 @@
+# System: updates the understanding of the flows of transactions in one account.
+# 3.3 is 3.2 with the view `combinations` named `source_patterns`, its rows SP1, SP2 and
+# so on, in the prompt understanding@3.2 and the output understanding-update@4.
+# Cases: ap-understanding@3.2.
+kind: pipeline
+id: je-understanding
+version: "3.3"
+engine: phased@0.13.0
+
+inputs:
+  population: je-population@5  # needs the views `source_patterns` and `source_users`
+  context: audit-context@3
+
+output_format: understanding-update@4   # evaluation/evals/understanding.py checks it
+
+phases:
+  - id: understanding
+    prompt: understanding@3.2
+    receives: [population.scope, population.views, context]
+    max_output_tokens: 40000

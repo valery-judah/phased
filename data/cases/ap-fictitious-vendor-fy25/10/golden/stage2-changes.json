@@ -1,0 +1,57 @@
+{
+  "prompt": "understanding@3.2, Stage 2: changes",
+  "made_by": "code",
+  "investigation_threshold": 100000,
+  "threshold_test": [
+    {"source_pattern": "SP1", "amount_change": 1652032, "at_or_over_threshold": true},
+    {"source_pattern": "SP2", "amount_change": -5411, "at_or_over_threshold": false},
+    {"source_pattern": "SP3", "amount_change": -19805, "at_or_over_threshold": false},
+    {"source_pattern": "SP4", "amount_change": 387656, "at_or_over_threshold": true},
+    {"source_pattern": "SP5", "amount_change": -4638, "at_or_over_threshold": false},
+    {"source_pattern": "SP6", "amount_change": 1990569, "at_or_over_threshold": true},
+    {"source_pattern": "SP7", "amount_change": 20257, "at_or_over_threshold": false}
+  ],
+  "coverage": [
+    {
+      "source_pattern": "SP1",
+      "stream": "S1",
+      "amount_change": 1652032,
+      "known_events": [],
+      "analytical_expectations": [
+        {"id": "AE1", "rows_in_stream": 1, "covers": "at most partly: a rate on a stream of one row"}
+      ],
+      "coverage": "partly_covered",
+      "covered_by": ["AE1"],
+      "corroborate_with_needed": false
+    },
+    {
+      "source_pattern": "SP4",
+      "stream": "S2",
+      "amount_change": 387656,
+      "known_events": [
+        {"id": "K1", "stated_amount": 200000}
+      ],
+      "difference": 187656,
+      "differs_by_threshold_or_more": true,
+      "analytical_expectations": [
+        {"id": "AE1", "rows_in_stream": 4, "covers": "no: a rate does not say which rows of the stream grow"}
+      ],
+      "coverage": "partly_covered",
+      "covered_by": ["K1"],
+      "corroborate_with_needed": true
+    },
+    {
+      "source_pattern": "SP6",
+      "stream": "S3",
+      "amount_change": 1990569,
+      "follows": {
+        "prior_stream": "PS4",
+        "voucher_rows": ["SP1", "SP4"],
+        "all_covered": false
+      },
+      "coverage": "partly_covered",
+      "covered_by": ["PS4", "SP1", "SP4"],
+      "corroborate_with_needed": false
+    }
+  ]
+}

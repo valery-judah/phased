@@ -1,0 +1,14 @@
+# Test set: a progression of Acquisition and payment cycle cases on Accounts payable,
+# keyed by events, for je-streams@2.0.
+kind: testset
+id: ap-streams
+version: "1.0"
+designed_by: copilot
+
+cases:
+  # Four streams: two unchanged, EDI-INVOICE started, DM-JOURNAL stopped.
+  - ap-minimal-fy25@1
+  # Recurring streams whose run-rate or volume + size change; two shared preparers.
+  - ap-changed-fy25@1
+  # One general journal source (MANUAL-JE) with three streams split by posting pattern.
+  - ap-multi-stream-fy25@1

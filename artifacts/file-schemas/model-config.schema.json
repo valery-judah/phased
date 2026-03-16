@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Generated from the type runner.domain.ModelConfig by `runner schemas`; do not edit.",
+  "title": "ModelConfig",
+  "$defs": {
+    "ChatConfig": {
+      "additionalProperties": false,
+      "description": "A model behind an OpenAI-compatible chat endpoint (Ollama, vLLM, RunPod, LiteLLM): each\nphase is one POST to {url}/chat/completions.",
+      "properties": {
+        "id": {
+          "description": "lowercase letters, digits, '.' and '-', starting with a letter or digit",
+          "pattern": "^[a-z0-9][a-z0-9.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "description": "whole numbers separated by dots, such as 1, 1.2 or 0.11.0",
+          "pattern": "^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+          "title": "Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "model",
+          "title": "Kind",
+          "type": "string"
+        },
+        "api": {
+          "const": "openai-chat",
+          "title": "Api",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "model": {
+          "description": "The model's name at the endpoint.",
+          "title": "Model",
+          "type": "string"
+        },
+        "key_from_env": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The variable that holds the key; the key itself is never in the file.",
+          "title": "Key From Env"
+        },
+        "temperature": {
+          "default": 0,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "extra": {
+          "additionalProperties": true,
+          "description": "Merged into every request, e.g. the switch that turns thinking off.",
+          "title": "Extra",
+          "type": "object"
+        },
+        "timeout_seconds": {
+          "default": 600,
+          "description": "For each request.",
+          "title": "Timeout Seconds",
+          "type": "number"
+        },
+        "serve": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Serve"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "kind",
+        "api",
+        "url",
+        "model"
+      ],
+      "title": "ChatConfig",
+      "type": "object"
+    },
+    "ClaudeCodeConfig": {
+      "additionalProperties": false,
+      "description": "A Claude model through one isolated, headless Claude Code call (`claude -p`) per phase.",
+      "properties": {
+        "id": {
+          "description": "lowercase letters, digits, '.' and '-', starting with a letter or digit",
+          "pattern": "^[a-z0-9][a-z0-9.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "description": "whole numbers separated by dots, such as 1, 1.2 or 0.11.0",
+          "pattern": "^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+          "title": "Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "model",
+          "title": "Kind",
+          "type": "string"
+        },
+        "api": {
+          "const": "claude-code",
+          "title": "Api",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "command": {
+          "default": "claude",
+          "title": "Command",
+          "type": "string"
+        },
+        "effort": {
+          "anyOf": [
+            {
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effort"
+        },
+        "thinking": {
+          "anyOf": [
+            {
+              "const": "disabled",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "`disabled` sets MAX_THINKING_TOKENS=0, which turns thinking off on a model that allows it\n(Haiku 4.5; not Haiku 5.5, which always thinks). None leaves Claude Code's default.",
+          "title": "Thinking"
+        },
+        "timeout_seconds": {
+          "default": 600,
+          "title": "Timeout Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "kind",
+        "api",
+        "model"
+      ],
+      "title": "ClaudeCodeConfig",
+      "type": "object"
+    },
+    "ScriptedConfig": {
+      "additionalProperties": false,
+      "description": "No model: each phase answers with a file written in advance,\nartifacts/registry/models/<name>/<version>/<case>@<version>/<phase>.md (or .json).",
+      "properties": {
+        "id": {
+          "description": "lowercase letters, digits, '.' and '-', starting with a letter or digit",
+          "pattern": "^[a-z0-9][a-z0-9.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "description": "whole numbers separated by dots, such as 1, 1.2 or 0.11.0",
+          "pattern": "^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+          "title": "Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "model",
+          "title": "Kind",
+          "type": "string"
+        },
+        "api": {
+          "const": "scripted",
+          "title": "Api",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "kind",
+        "api"
+      ],
+      "title": "ScriptedConfig",
+      "type": "object"
+    },
+    "Serve": {
+      "additionalProperties": false,
+      "description": "Pod mode: how `runner pod up` starts vLLM on the Pod.",
+      "properties": {
+        "vllm": {
+          "description": "vLLM's version.",
+          "title": "Vllm",
+          "type": "string"
+        },
+        "max_model_len": {
+          "title": "Max Model Len",
+          "type": "integer"
+        },
+        "gpu_memory_utilization": {
+          "title": "Gpu Memory Utilization",
+          "type": "number"
+        },
+        "enforce_eager": {
+          "default": false,
+          "title": "Enforce Eager",
+          "type": "boolean"
+        },
+        "reasoning_parser": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoning Parser"
+        }
+      },
+      "required": [
+        "vllm",
+        "max_model_len",
+        "gpu_memory_utilization"
+      ],
+      "title": "Serve",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "claude-code": "#/$defs/ClaudeCodeConfig",
+      "openai-chat": "#/$defs/ChatConfig",
+      "scripted": "#/$defs/ScriptedConfig"
+    },
+    "propertyName": "api"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ChatConfig"
+    },
+    {
+      "$ref": "#/$defs/ClaudeCodeConfig"
+    },
+    {
+      "$ref": "#/$defs/ScriptedConfig"
+    }
+  ]
+}

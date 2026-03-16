@@ -1,0 +1,34 @@
+# Editor and OS noise
+.DS_Store
+
+# Python caches
+__pycache__/
+.pytest_cache/
+
+# Experiment output: kept out of Git, so the experiments of every branch stay side by side,
+# except the records published as examples of this phase of the project. A new run stays
+# untracked until its folder is listed here.
+/runs/*
+!/runs/ap-streams-scripted-repeat@1/
+!/runs/ap-understanding-scripted-compare@1/
+!/runs/ap-understanding-sonnet-repeat@1/
+!/runs/ap-understanding-haiku-compare@1/
+!/runs/ap-understanding-planted-faults/
+!/runs/ap-understanding-planted-assurance/
+!/runs/judgings/
+!/runs/charts.html
+
+# Local settings and keys
+.claude/settings.local.json
+.env
+
+# Editor project files and Python build output
+.idea/
+*.egg-info/
+
+# Downloaded datasets: large and not ours, kept out of Git (see data/external/README.md)
+/data/external/*
+!/data/external/README.md
+
+# Local reading: standards, guides and books, not ours to publish
+/var/

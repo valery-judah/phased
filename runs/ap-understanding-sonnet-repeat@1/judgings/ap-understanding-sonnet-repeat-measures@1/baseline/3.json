@@ -1,0 +1,68 @@
+{
+  "run": "20251125T175732Z-eb772b",
+  "result": "NOT APPLICABLE",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "NOT APPLICABLE",
+      "judges": {
+        "question-load@1": {
+          "scale": "number",
+          "values": {
+            "questions": 5,
+            "words": 162,
+            "longest question": 43
+          },
+          "note": "words in each question: 33, 27, 25, 43, 34"
+        },
+        "question-opening@1": {
+          "scale": "category",
+          "items": {
+            "question 1": {
+              "about": [
+                "AE1",
+                "SP1"
+              ],
+              "category": "what",
+              "detail": "What is behind the amount_change of 1652032 on the ACQ-MATCH"
+            },
+            "question 2": {
+              "about": [
+                "PS3",
+                "U1",
+                "U3"
+              ],
+              "category": "how",
+              "detail": "How were the FY25 entries on ACQ-MATCH posted by K.NOVAK (U1"
+            },
+            "question 3": {
+              "about": [
+                "PS3",
+                "USR1"
+              ],
+              "category": "why",
+              "detail": "Why"
+            },
+            "question 4": {
+              "about": [
+                "K1",
+                "SP4"
+              ],
+              "category": "what",
+              "detail": "What is behind the part of the amount_change of 387656 on th"
+            },
+            "question 5": {
+              "about": [
+                "CTL2",
+                "K2",
+                "U1",
+                "U4"
+              ],
+              "category": "how",
+              "detail": "How is K.NOVAK's ability to create vendors from 2025-02-17"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+judging: ap-understanding-scripted-compare-rules@1
+environment: local
+records: ap-understanding-scripted-compare@1
+evaluator_set: understanding-rules@1
+evaluators:
+- evaluator: numbers@1
+- evaluator: question-form@1
+- evaluator: wording@1
+- evaluator: requests@1
+runs:
+- run: 20251126T021459Z-aacca3
+  record: planted/1
+  system: je-understanding@3.3
+  repeat:
+    experiment: ap-understanding-scripted-compare@1
+    arm: planted
+    number: 1
+- run: 20251126T021459Z-72092a
+  record: planted/2
+  system: je-understanding@3.3
+  repeat:
+    experiment: ap-understanding-scripted-compare@1
+    arm: planted
+    number: 2
+- run: 20251126T021459Z-016e28
+  record: planted/3
+  system: je-understanding@3.3
+  repeat:
+    experiment: ap-understanding-scripted-compare@1
+    arm: planted
+    number: 3
+- run: 20251126T021459Z-ee648a
+  record: reference/1
+  system: je-understanding@3.3
+  repeat:
+    experiment: ap-understanding-scripted-compare@1
+    arm: reference
+    number: 1
+- run: 20251126T021459Z-a0a871
+  record: reference/2
+  system: je-understanding@3.3
+  repeat:
+    experiment: ap-understanding-scripted-compare@1
+    arm: reference
+    number: 2
+- run: 20251126T021459Z-1e7d88
+  record: reference/3
+  system: je-understanding@3.3
+  repeat:
+    experiment: ap-understanding-scripted-compare@1
+    arm: reference
+    number: 3
+evals: evals@0.10.0
+python: python@3.12.11
+execution:
+  status: completed
+  started: '2025-11-26T02:15:02Z'
+  ended: '2025-11-26T02:15:02Z'

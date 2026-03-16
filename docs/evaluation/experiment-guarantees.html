@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment guarantees, drawn</title>
+<style>
+:root {
+  --sans: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bg: #f7f6f2; --surface: #ffffff; --fg: #22211e; --muted: #6b6a64; --line: #d6d4cb; --line-strong: #8a8880;
+  --gray-fill: #f1efe8; --gray-stroke: #888780; --gray-text: #2c2c2a; --gray-sub: #5f5e5a;
+  --teal-fill: #e1f5ee; --teal-stroke: #0f6e56; --teal-text: #04342c; --teal-sub: #0f6e56;
+  --purple-fill: #eeedfe; --purple-stroke: #534ab7; --purple-text: #26215c; --purple-sub: #534ab7;
+  --coral-fill: #faece7; --coral-stroke: #993c1d; --coral-text: #4a1b0c; --coral-sub: #993c1d;
+  --amber-fill: #faeeda; --amber-stroke: #854f0b; --amber-text: #412402; --amber-sub: #854f0b;
+  --blue-fill: #e6f1fb; --blue-stroke: #185fa5; --blue-text: #042c53; --blue-sub: #185fa5;
+  --code-bg: #f1efe8; --hi: #0f6e56;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1a18; --surface: #232320; --fg: #e8e6df; --muted: #a3a198; --line: #44443f; --line-strong: #8a8880;
+    --gray-fill: #2c2c2a; --gray-stroke: #888780; --gray-text: #f1efe8; --gray-sub: #b4b2a9;
+    --teal-fill: #085041; --teal-stroke: #5dcaa5; --teal-text: #e1f5ee; --teal-sub: #9fe1cb;
+    --purple-fill: #3c3489; --purple-stroke: #afa9ec; --purple-text: #eeedfe; --purple-sub: #cecbf6;
+    --coral-fill: #712b13; --coral-stroke: #f0997b; --coral-text: #faece7; --coral-sub: #f5c4b3;
+    --amber-fill: #633806; --amber-stroke: #ef9f27; --amber-text: #faeeda; --amber-sub: #fac775;
+    --blue-fill: #0c447c; --blue-stroke: #85b7eb; --blue-text: #e6f1fb; --blue-sub: #b5d4f4;
+    --code-bg: #2c2c2a; --hi: #5dcaa5;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1a1a18; --surface: #232320; --fg: #e8e6df; --muted: #a3a198; --line: #44443f; --line-strong: #8a8880;
+  --gray-fill: #2c2c2a; --gray-stroke: #888780; --gray-text: #f1efe8; --gray-sub: #b4b2a9;
+  --teal-fill: #085041; --teal-stroke: #5dcaa5; --teal-text: #e1f5ee; --teal-sub: #9fe1cb;
+  --purple-fill: #3c3489; --purple-stroke: #afa9ec; --purple-text: #eeedfe; --purple-sub: #cecbf6;
+  --coral-fill: #712b13; --coral-stroke: #f0997b; --coral-text: #faece7; --coral-sub: #f5c4b3;
+  --amber-fill: #633806; --amber-stroke: #ef9f27; --amber-text: #faeeda; --amber-sub: #fac775;
+  --blue-fill: #0c447c; --blue-stroke: #85b7eb; --blue-text: #e6f1fb; --blue-sub: #b5d4f4;
+  --code-bg: #2c2c2a; --hi: #5dcaa5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 16px/1.65 var(--sans); }
+main { max-width: 860px; margin: 0 auto; padding: 40px 16px 80px; }
+h1 { font-size: 28px; font-weight: 600; margin: 0 0 6px; }
+h2 { font-size: 20px; font-weight: 600; margin: 56px 0 8px; }
+p { margin: 0 0 12px; }
+a { color: var(--teal-sub); }
+code { font: 0.88em var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.lede { color: var(--muted); margin-bottom: 20px; }
+.toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+button, select { font: 500 13px var(--sans); color: var(--fg); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button:hover, select:hover { border-color: var(--fg); }
+button[aria-pressed="true"] { background: var(--teal-fill); color: var(--teal-text); border-color: var(--teal-stroke); }
+nav ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+nav li { margin: 2px 0; }
+@media (max-width: 600px) { nav ol { columns: 1; } }
+figure { margin: 16px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 16px 14px; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { color: var(--muted); font-size: 13.5px; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+.status { font-size: 14px; min-height: 1.6em; margin: 10px 0 0; padding: 8px 12px; background: var(--code-bg); border-radius: 8px; }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 14px; border-radius: 3px; border: 1px solid; display: inline-block; }
+.sw.gray { background: var(--gray-fill); border-color: var(--gray-stroke); }
+.sw.teal { background: var(--teal-fill); border-color: var(--teal-stroke); }
+.sw.purple { background: var(--purple-fill); border-color: var(--purple-stroke); }
+.sw.coral { background: var(--coral-fill); border-color: var(--coral-stroke); }
+.sw.dashed { border-style: dashed; }
+.sw.round { width: 12px; height: 12px; border-radius: 50%; }
+.sw.round.ref { background: var(--purple-stroke); border-color: var(--purple-stroke); }
+.sw.round.name { background: var(--coral-stroke); border-color: var(--coral-stroke); }
+footer { margin-top: 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+svg text { font-family: var(--sans); }
+svg .t { font-size: 14px; font-weight: 600; }
+svg .s { font-size: 12px; }
+svg .c { font-family: var(--mono); font-size: 11.5px; }
+svg .lbl { font-size: 12px; fill: var(--muted); }
+svg .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+svg .arr { stroke: var(--line-strong); stroke-width: 1.2; fill: none; }
+svg .mk { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+svg .mk-on { fill: none; stroke: var(--hi); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+svg .n rect, svg .n ellipse, svg .n polygon { stroke-width: 1; }
+svg .dashed rect, svg .dashed ellipse { stroke-dasharray: 4 3; }
+svg .gray > rect { fill: var(--gray-fill); stroke: var(--gray-stroke); } svg .gray .t { fill: var(--gray-text); } svg .gray .s, svg .gray .c { fill: var(--gray-sub); }
+svg .teal > rect { fill: var(--teal-fill); stroke: var(--teal-stroke); } svg .teal .t { fill: var(--teal-text); } svg .teal .s, svg .teal .c { fill: var(--teal-sub); }
+svg .purple > rect { fill: var(--purple-fill); stroke: var(--purple-stroke); } svg .purple .t { fill: var(--purple-text); } svg .purple .s, svg .purple .c { fill: var(--purple-sub); }
+svg .coral > rect { fill: var(--coral-fill); stroke: var(--coral-stroke); } svg .coral .t { fill: var(--coral-text); } svg .coral .s, svg .coral .c { fill: var(--coral-sub); }
+svg .amber > ellipse { fill: var(--amber-fill); stroke: var(--amber-stroke); } svg .amber .t { fill: var(--amber-text); } svg .amber .s { fill: var(--amber-sub); }
+svg .blue > rect { fill: var(--blue-fill); stroke: var(--blue-stroke); } svg .blue .t { fill: var(--blue-text); } svg .blue .s { fill: var(--blue-sub); }
+svg .agent > polygon { fill: var(--coral-fill); stroke: var(--coral-stroke); } svg .agent .t { fill: var(--coral-text); } svg .agent .s { fill: var(--coral-sub); }
+
+#graph .node { cursor: pointer; transition: opacity .2s; }
+#graph .dg { fill: var(--gray-sub); }
+.sw.round.dg { background: var(--gray-sub); border-color: var(--gray-sub); }
+#graph .node:focus { outline: none; }
+#graph .node:focus-visible > rect, #graph .node.sel > rect { stroke-width: 2.5; }
+#graph.walking .node:not(.on) { opacity: .25; }
+#graph .edge { stroke: var(--line-strong); stroke-width: 1.2; fill: none; transition: opacity .2s; }
+#graph.walking .edge:not(.on) { opacity: .25; }
+#graph .edge.on { stroke: var(--hi); stroke-width: 1.8; }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+thead th { font-weight: 600; }
+.mono { font-family: var(--mono); font-size: 12.5px; }
+.kind { display: block; color: var(--muted); font-size: 11.5px; }
+.matrix td.dot { text-align: center; }
+.matrix td.dot span { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--purple-stroke); }
+.matrix td.dot span.bad { background: var(--coral-stroke); }
+.matrix th button, .matrix thead button { padding: 3px 8px; font: 500 12px var(--mono); text-align: left; }
+.matrix.walking tbody tr:not(.on) td, .matrix.walking tbody tr:not(.on) th { opacity: .3; }
+.matrix.walking td.dot:not(.on) span { opacity: .2; }
+.matrix.walking thead th.col:not(.on) { opacity: .3; }
+.matrix tr.on th button, .matrix th.col.on button { background: var(--teal-fill); color: var(--teal-text); border-color: var(--teal-stroke); }
+.chip { display: inline-block; font: 600 11.5px var(--sans); border-radius: 4px; padding: 1px 7px; border: 1px solid; white-space: nowrap; }
+.chip.same { background: var(--gray-fill); color: var(--gray-sub); border-color: var(--gray-stroke); }
+.chip.diff { background: var(--coral-fill); color: var(--coral-text); border-color: var(--coral-stroke); }
+.chip.ok { background: var(--teal-fill); color: var(--teal-text); border-color: var(--teal-stroke); }
+.chip.part { background: var(--amber-fill); color: var(--amber-text); border-color: var(--amber-stroke); }
+.chip.no { background: var(--gray-fill); color: var(--gray-sub); border-color: var(--gray-stroke); }
+.chip.warn { background: var(--coral-fill); color: var(--coral-text); border-color: var(--coral-stroke); }
+.compare tr.differs td { background: color-mix(in srgb, var(--coral-fill) 45%, transparent); }
+
+.ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.rung { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--bg); }
+.rung h3 { font-size: 13px; font-weight: 600; margin: 0 0 8px; color: var(--muted); }
+.rung .g { display: block; border: 1px solid; border-radius: 8px; padding: 6px 8px; margin-bottom: 6px; font-size: 13px; line-height: 1.35; }
+.rung .g b { font-family: var(--mono); font-weight: 600; margin-right: 4px; }
+.rung.r0 .g { background: var(--gray-fill); border-color: var(--gray-stroke); color: var(--gray-text); }
+.rung.r1 .g { background: var(--coral-fill); border-color: var(--coral-stroke); color: var(--coral-text); }
+.rung.r2 .g { background: var(--amber-fill); border-color: var(--amber-stroke); color: var(--amber-text); }
+.rung.r3 .g { background: var(--teal-fill); border-color: var(--teal-stroke); color: var(--teal-text); }
+.axis { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; margin-top: 10px; }
+.axis::before { content: ""; flex: 1; height: 1px; background: var(--line-strong); }
+@media (max-width: 640px) { .ladder { grid-template-columns: 1fr 1fr; } }
+.toolbar .h { font-size: 13px; color: var(--muted); margin-right: 2px; }
+.seg { gap: 6px 8px; margin-bottom: 8px; }
+.seg label { font-size: 13px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 12px; cursor: pointer; background: var(--surface); }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.seg label:has(input:checked) { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--teal-stroke); outline-offset: 2px; }
+.climb { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 12px; }
+.outcome h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+.outcome .scroll { margin-bottom: 14px; }
+.outcome table.mini th, .outcome table.mini td { padding: 4px 6px; font-size: 12.5px; }
+.outcome p { font-size: 14px; }
+#cl-verdict .chip { white-space: normal; font-size: 13px; padding: 4px 10px; line-height: 1.4; }
+#cl-svg .lv { transition: opacity .3s; }
+#cl-svg .lv > rect { transition: fill .3s, stroke .3s; }
+#cl-svg .lv.faded { opacity: .3; }
+#cl-svg .dot { fill: var(--hi); stroke: var(--surface); stroke-width: 2; transition: transform .6s ease, opacity .3s; }
+#cl-svg .bypass, #cl-svg .chain { transition: opacity .3s; }
+#cl-svg .bypass { opacity: 0; }
+#cl-svg.engine .bypass { opacity: 1; }
+#cl-svg.engine .chain { opacity: .15; }
+@media (max-width: 640px) { .climb { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M2 1L8 5L2 9"/></marker>
+    <marker id="a-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk-on" d="M2 1L8 5L2 9"/></marker>
+  </defs>
+</svg>
+<main>
+  <h1>Experiment guarantees, drawn</h1>
+  <p class="lede">A companion to <a href="experiment-guarantees.md">experiment-guarantees.md</a>, which holds the words and is the source of truth; this page draws them. Drawn on 2025-11-26 from the registry, <code>artifacts/run-manifests/</code> and eight of the records in <code>runs/</code>, so the refs drawn are those of that day. Each record keeps the versions that ran it, and a record from <code>runner@0.8.0</code> on also keeps a digest beside its refs. When one changes, change the other.</p>
+  <div class="toolbar"><button id="theme" type="button">Switch light / dark</button></div>
+  <nav aria-label="Diagrams">
+    <ol>
+      <li><a href="#graph-s">The provenance graph</a> (walk it)</li>
+      <li><a href="#impact">Impact across records</a> (matrix)</li>
+      <li><a href="#compare">Compare two records</a> (diff)</li>
+      <li><a href="#climb">How a change climbs the refs</a> (play it)</li>
+      <li><a href="#ladder">Where each guarantee stands</a></li>
+      <li><a href="#prov">The same graph in W3C PROV</a></li>
+    </ol>
+  </nav>
+
+  <section id="graph-s">
+    <h2>1. The provenance graph of one run</h2>
+    <p>The record of one run of <code>ap-streams-scripted@4</code>, <code>runs/digests-smoke/</code>, as a graph. The run <em>used</em> every artifact its <code>run.yaml</code> names; some of those <em>name</em> others by ref, and pin them, since a version never changes. The run <em>produced</em> its record. Click any node: <strong>Restore</strong> walks down to everything it pins, <strong>Impact</strong> walks up to everything that depends on it.</p>
+    <figure>
+      <div class="toolbar" role="group" aria-label="Walk">
+        <button type="button" id="m-restore" aria-pressed="true">Restore: walk down</button>
+        <button type="button" id="m-impact" aria-pressed="false">Impact: walk up</button>
+        <button type="button" id="m-clear">Clear</button>
+      </div>
+      <svg id="graph" viewBox="0 0 760 560" role="img" aria-labelledby="g1t g1d">
+        <title id="g1t">Provenance graph of a run of ap-streams-scripted@4</title>
+        <desc id="g1d">The run used the run manifest, the system, the environment, the engine, the test set, the model config, the runner, Python and the artifacts library. The system names its prompt, the schema of its input and the schema of its answer. The test set names its three cases, the model config its scripted answers, the runner its locked libraries. The run produced its record. A dot marks each artifact whose digest the record keeps.</desc>
+        <text class="lbl" x="212" y="18" text-anchor="middle">used</text>
+        <text class="lbl" x="440" y="18" text-anchor="middle">names</text>
+        <g id="edges"></g>
+
+        <g class="node n gray" data-id="run" tabindex="0" role="button" aria-label="The run"><rect x="20" y="200" width="172" height="60" rx="8"/><text class="t" x="106" y="221" text-anchor="middle" dominant-baseline="central">Run</text><text class="c" x="106" y="241" text-anchor="middle" dominant-baseline="central">20251126T164714Z-456102</text></g>
+        <g class="node n gray" data-id="record" tabindex="0" role="button" aria-label="The record"><rect x="20" y="380" width="172" height="60" rx="8"/><text class="t" x="106" y="401" text-anchor="middle" dominant-baseline="central">Record</text><text class="s" x="106" y="421" text-anchor="middle" dominant-baseline="central">run.yaml, 6 trace files</text></g>
+        <text class="lbl" x="114" y="322">produced</text>
+
+        <g class="node n purple" data-id="manifest" tabindex="0" role="button"><rect x="240" y="30" width="165" height="44" rx="8"/><text class="t" x="322" y="45" text-anchor="middle" dominant-baseline="central">Run manifest</text><text class="c" x="322" y="62" text-anchor="middle" dominant-baseline="central">ap-streams-scripted@4</text></g>
+        <g class="node n purple" data-id="system" tabindex="0" role="button"><rect x="240" y="88" width="165" height="44" rx="8"/><text class="t" x="322" y="103" text-anchor="middle" dominant-baseline="central">System</text><text class="c" x="322" y="120" text-anchor="middle" dominant-baseline="central">je-streams@3.4</text><circle class="dg" cx="393" cy="100" r="3.5"/></g>
+        <g class="node n gray dashed" data-id="environment" tabindex="0" role="button"><rect x="240" y="146" width="165" height="44" rx="8"/><text class="t" x="322" y="161" text-anchor="middle" dominant-baseline="central">Environment</text><text class="s" x="322" y="178" text-anchor="middle" dominant-baseline="central">local, by name only</text></g>
+        <g class="node n teal" data-id="engine" tabindex="0" role="button"><rect x="240" y="204" width="165" height="44" rx="8"/><text class="t" x="322" y="219" text-anchor="middle" dominant-baseline="central">Engine</text><text class="c" x="322" y="236" text-anchor="middle" dominant-baseline="central">phased@0.20.0</text><circle class="dg" cx="393" cy="216" r="3.5"/></g>
+        <g class="node n purple" data-id="testset" tabindex="0" role="button"><rect x="240" y="262" width="165" height="44" rx="8"/><text class="t" x="322" y="277" text-anchor="middle" dominant-baseline="central">Test set</text><text class="c" x="322" y="294" text-anchor="middle" dominant-baseline="central">ap-streams@1.1</text></g>
+        <g class="node n purple" data-id="model" tabindex="0" role="button"><rect x="240" y="320" width="165" height="44" rx="8"/><text class="t" x="322" y="335" text-anchor="middle" dominant-baseline="central">Model config</text><text class="c" x="322" y="352" text-anchor="middle" dominant-baseline="central">scripted@8</text><circle class="dg" cx="393" cy="332" r="3.5"/></g>
+        <g class="node n teal" data-id="runner" tabindex="0" role="button"><rect x="240" y="378" width="165" height="44" rx="8"/><text class="t" x="322" y="393" text-anchor="middle" dominant-baseline="central">Runner</text><text class="c" x="322" y="410" text-anchor="middle" dominant-baseline="central">runner@0.8.0</text><circle class="dg" cx="393" cy="390" r="3.5"/></g>
+        <g class="node n teal" data-id="python" tabindex="0" role="button"><rect x="240" y="436" width="165" height="44" rx="8"/><text class="t" x="322" y="451" text-anchor="middle" dominant-baseline="central">Python</text><text class="c" x="322" y="468" text-anchor="middle" dominant-baseline="central">python@3.12.11</text></g>
+        <g class="node n teal" data-id="artifacts" tabindex="0" role="button"><rect x="240" y="494" width="165" height="44" rx="8"/><text class="t" x="322" y="509" text-anchor="middle" dominant-baseline="central">Artifacts library</text><text class="c" x="322" y="526" text-anchor="middle" dominant-baseline="central">artifacts@0.8.0</text><circle class="dg" cx="393" cy="506" r="3.5"/></g>
+
+        <g class="node n purple" data-id="prompt" tabindex="0" role="button"><rect x="480" y="30" width="260" height="44" rx="8"/><text class="t" x="610" y="45" text-anchor="middle" dominant-baseline="central">Prompt</text><text class="c" x="610" y="62" text-anchor="middle" dominant-baseline="central">streams@3.3</text><circle class="dg" cx="728" cy="42" r="3.5"/></g>
+        <g class="node n purple" data-id="inschema" tabindex="0" role="button"><rect x="480" y="88" width="260" height="44" rx="8"/><text class="t" x="610" y="103" text-anchor="middle" dominant-baseline="central">Input schema</text><text class="c" x="610" y="120" text-anchor="middle" dominant-baseline="central">je-population@3</text><circle class="dg" cx="728" cy="100" r="3.5"/></g>
+        <g class="node n purple" data-id="outschema" tabindex="0" role="button"><rect x="480" y="146" width="260" height="44" rx="8"/><text class="t" x="610" y="161" text-anchor="middle" dominant-baseline="central">Output schema</text><text class="c" x="610" y="178" text-anchor="middle" dominant-baseline="central">transaction-streams@4</text><circle class="dg" cx="728" cy="158" r="3.5"/></g>
+        <g class="node n purple" data-id="case" tabindex="0" role="button"><rect x="480" y="212" width="260" height="94" rx="8"/><text class="t" x="610" y="232" text-anchor="middle" dominant-baseline="central">3 cases</text><text class="c" x="610" y="252" text-anchor="middle" dominant-baseline="central">ap-minimal-fy25@2</text><text class="c" x="610" y="270" text-anchor="middle" dominant-baseline="central">ap-changed-fy25@2</text><text class="c" x="610" y="288" text-anchor="middle" dominant-baseline="central">ap-multi-stream-fy25@2</text><circle class="dg" cx="728" cy="224" r="3.5"/></g>
+        <g class="node n purple" data-id="answers" tabindex="0" role="button"><rect x="480" y="320" width="260" height="44" rx="8"/><text class="t" x="610" y="335" text-anchor="middle" dominant-baseline="central">Scripted answers</text><text class="c" x="610" y="352" text-anchor="middle" dominant-baseline="central">artifacts/registry/models/scripted/8/</text><circle class="dg" cx="728" cy="332" r="3.5"/></g>
+        <g class="node n teal" data-id="libraries" tabindex="0" role="button"><rect x="480" y="378" width="260" height="44" rx="8"/><text class="t" x="610" y="393" text-anchor="middle" dominant-baseline="central">Locked libraries</text><text class="c" x="610" y="410" text-anchor="middle" dominant-baseline="central">execution/runner/uv.lock</text><circle class="dg" cx="728" cy="390" r="3.5"/></g>
+      </svg>
+      <p class="status" id="g-status" aria-live="polite"></p>
+      <figcaption>
+        <span class="key"><span class="sw purple"></span>in the registry</span>
+        <span class="key"><span class="sw teal"></span>what ran it</span>
+        <span class="key"><span class="sw gray"></span>the run and its record</span>
+        <span class="key"><span class="sw gray dashed"></span>not versioned</span>
+        <span class="key"><span class="sw round dg"></span><code>run.yaml</code> keeps its digest</span>
+        <span>The run manifest also names the environment, system, model config and test set; <code>run.yaml</code> records them again, so each is drawn once. The run manifest and the test set have no digest, since <code>run.yaml</code> holds all they say; the runner's digest covers <code>execution/runner/uv.lock</code>. The system names the oldest engine it runs on (<code>phased@0.13.0</code>); the record says which one did.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="impact">
+    <h2>2. Impact across records</h2>
+    <p>One run's graph always walks up to that run. Across runs it answers another question: which records used a given artifact? These are eight of the records in <code>runs/</code> on 2025-11-26: three scripted runs of <code>je-streams</code> started by hand, a scripted record of <code>je-understanding</code> with planted faults, and four runs of <code>je-understanding</code> on a live model, from two experiments. Click a ref to see every record that used it (impact), or a record to see every ref it used (restore).</p>
+    <figure>
+      <div class="scroll"><table class="matrix" id="matrix"></table></div>
+      <p class="status" id="m-status" aria-live="polite">Click a ref or a record.</p>
+      <figcaption>
+        <span class="key"><span class="sw round ref"></span>used, by its ref</span>
+        <span class="key"><span class="sw round name"></span>used, recorded by name only</span>
+        <span>The prompt and the cases are not in <code>run.yaml</code> as refs of their own: they are reached through the system and the test set that name them. The records, in <code>runs/</code>: <code>smoke</code> is <code>yaml-88-smoke</code>, <code>typed</code> is <code>refs-typed-streams</code>, <code>digests</code> is <code>digests-smoke</code>, <code>planted</code> is <code>ap-understanding-planted-faults</code>, <code>repeat 1</code> is <code>ap-understanding-sonnet-repeat@1/baseline/1</code>, and <code>Sonnet 1</code>, <code>Sonnet 2</code> and <code>Haiku 1</code> are <code>baseline/1</code>, <code>baseline/2</code> and <code>haiku/1</code> of <code>ap-understanding-haiku-compare@1</code>.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="compare">
+    <h2>3. Compare two records</h2>
+    <p>With E4, the difference between two records is exactly what differed in what ran. Pick two records. The first pair shown differs in nothing at all, so any difference between their answers came from the live model, which is not promised to answer the same twice.</p>
+    <figure>
+      <div class="toolbar">
+        <label>A <select id="cmp-a"></select></label>
+        <label>B <select id="cmp-b"></select></label>
+      </div>
+      <div class="scroll"><table class="compare" id="cmp"></table></div>
+      <p class="status" id="c-status" aria-live="polite"></p>
+    </figure>
+  </section>
+
+  <section id="climb">
+    <h2>4. How a change climbs the refs</h2>
+    <p>A ref pins the refs inside it, so a change at the bottom reaches the record only if every level above gets a new version too. Pick what changes, how, and what a ref pins by, then play the change up the chain. Does it show in <code>run.yaml</code>, only in the trace, or nowhere?</p>
+    <figure id="climbfig">
+      <div class="toolbar seg" role="radiogroup" aria-label="What changes">
+        <span class="h">What changes</span>
+        <label><input type="radio" name="cl-t" value="prompt" checked>a prompt</label>
+        <label><input type="radio" name="cl-t" value="case">a case</label>
+        <label><input type="radio" name="cl-t" value="answers">scripted answers</label>
+        <label><input type="radio" name="cl-t" value="engine">the engine</label>
+      </div>
+      <div class="toolbar seg" role="radiogroup" aria-label="How it changes">
+        <span class="h">How</span>
+        <label><input type="radio" name="cl-h" value="new" checked>a new version</label>
+        <label><input type="radio" name="cl-h" value="edit">edited in place</label>
+      </div>
+      <div class="toolbar seg" role="radiogroup" aria-label="What a ref pins by">
+        <span class="h">A ref pins by</span>
+        <label><input type="radio" name="cl-p" value="version" checked>a version people set, with its digest in the record (today)</label>
+        <label><input type="radio" name="cl-p" value="digest">a digest of the content (not built)</label>
+      </div>
+      <div class="toolbar player">
+        <button type="button" data-act="play">Play</button>
+        <button type="button" data-act="step">Step</button>
+        <button type="button" data-act="reset">Reset</button>
+      </div>
+      <p class="status" aria-live="polite"></p>
+      <div class="climb">
+        <svg id="cl-svg" viewBox="0 0 380 350" role="img" aria-labelledby="c1t c1d">
+          <title id="c1t">A change climbing the refs, from what changed up to the record</title>
+          <desc id="c1d">Four levels, from the bottom: what changed, what names it, the run manifest, and run.yaml. A dot climbs from level to level; each level gets a new ref, keeps the same one, refuses the change, or does not pin what changed.</desc>
+          <path class="arr bypass" d="M320 306 H350 V42 H324" marker-end="url(#a)"/>
+          <text class="lbl bypass" x="364" y="174" text-anchor="middle" transform="rotate(-90 364 174)">pinned only in run.yaml</text>
+          <line class="arr chain" x1="170" y1="276" x2="170" y2="251" marker-end="url(#a)"/>
+          <line class="arr chain" x1="170" y1="188" x2="170" y2="163" marker-end="url(#a)"/>
+          <line class="arr chain" x1="170" y1="100" x2="170" y2="75" marker-end="url(#a)"/>
+          <text class="lbl chain" x="180" y="266">named by</text>
+          <text class="lbl chain" x="180" y="178">named by</text>
+          <text class="lbl chain" x="180" y="90">recorded in</text>
+          <g id="cl-levels"></g>
+          <circle class="dot" cx="0" cy="0" r="6"/>
+        </svg>
+        <div class="outcome">
+          <h3><code>run.yaml</code>, against today's</h3>
+          <div class="scroll"><table class="compare mini" id="cl-rec"></table></div>
+          <h3>The trace, which E6 would compare</h3>
+          <p id="cl-trace"></p>
+          <p id="cl-verdict"></p>
+        </div>
+      </div>
+      <figcaption>
+        <span class="key"><span class="sw teal"></span>a new ref</span>
+        <span class="key"><span class="sw coral"></span>changed with the same ref, or refused</span>
+        <span class="key"><span class="sw gray dashed"></span>does not pin it</span>
+        <span>A new version below changes nothing until a level above names it: the test set <code>ap-minimal@1.1</code> is in the registry, and no run manifest names it. The digests are made up for the picture.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="ladder">
+    <h2>5. Where each guarantee stands</h2>
+    <p>A promise is a guarantee only once code enforces it, and a small test shows that the code does. Each promise sits on the furthest rung it has reached today. Together, E1 to E4 make restore possible; E4 alone makes compare possible.</p>
+    <figure>
+      <div class="ladder">
+        <div class="rung r0"><h3>Promised, not enforced</h3>
+          <span class="g"><b>E1</b>Every artifact has a version</span>
+          <span class="g"><b>E2</b>A version never changes; kept by hand, and a break shows in the record's digests</span>
+          <span class="g"><b>E7</b>The system never sees expected answers</span>
+        </div>
+        <div class="rung r1"><h3>Not built</h3>
+          <span class="g"><b>E6</b>A replay sends the same messages; the first test to add</span>
+        </div>
+        <div class="rung r2"><h3>Enforced, partly tested</h3>
+          <span class="g"><b>E3</b>What a version names is kept; a test checks the registry and the manifests, and only git keeps the engine and the runner</span>
+          <span class="g"><b>E4</b>A record has the ref of every artifact it used, and the digest beside each; the environment by name only</span>
+        </div>
+        <div class="rung r3"><h3>Enforced and tested</h3>
+          <span class="g"><b>E5</b>A record is never overwritten</span>
+          <span class="g"><b>E8</b>A completed run's record is complete</span>
+        </div>
+      </div>
+      <div class="axis">toward a guarantee</div>
+      <div class="scroll" style="margin-top:14px">
+        <table>
+          <thead><tr><th></th><th>Kept by</th><th>Today</th><th>Test</th></tr></thead>
+          <tbody>
+            <tr><th>E1</th><td>the data model</td><td><span class="chip no">assumed</span></td><td><span class="chip no">none: a convention</span></td></tr>
+            <tr><th>E2</th><td>the data model</td><td><span class="chip no">kept by hand; a break shows</span></td><td><span class="chip part">a break shows</span> <code>test_files.py</code>, <code>test_judging.py</code></td></tr>
+            <tr><th>E3</th><td>the data model, and a test</td><td><span class="chip part">checked in part</span></td><td><span class="chip part">partly</span> <code>evaluation/evals/tests/test_refs.py</code></td></tr>
+            <tr><th>E4</th><td>the runner</td><td><span class="chip ok">enforced</span></td><td><span class="chip part">partly</span> <code>test_files.py</code></td></tr>
+            <tr><th>E5</th><td>the runner</td><td><span class="chip ok">enforced</span></td><td><span class="chip ok">yes</span> <code>test_files.py</code>, <code>test_experiment.py</code></td></tr>
+            <tr><th>E6</th><td>the runner and the engine</td><td><span class="chip warn">not yet</span></td><td><span class="chip no">none</span></td></tr>
+            <tr><th>E7</th><td>the runner</td><td><span class="chip no">convention</span></td><td><span class="chip no">none</span></td></tr>
+            <tr><th>E8</th><td>the runner</td><td><span class="chip ok">enforced</span></td><td><span class="chip ok">yes</span> <code>test_files.py</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>
+        <span>E3's test, <code>evaluation/evals/tests/test_refs.py</code>, reads every file of the registry and every manifest as its kind, and finds the file of every ref in it. It skips the refs of the engine, the runner and Python: the engine and the runner are kept only in git history, and nothing checks that the code of a version is there.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="prov">
+    <h2>6. The same graph in W3C PROV</h2>
+    <p>W3C PROV is the formal model for provenance. Its words map onto ours: our artifacts are its entities, a run is an activity and the runner is an agent. Our <em>used</em> and <em>produced</em> are its <code>used</code> and <code>wasGeneratedBy</code>. Drawn in PROV's own notation, entities are ovals, activities rectangles and agents house shapes, and every edge points back in time, from what came later to what it depends on.</p>
+    <figure>
+      <svg viewBox="0 0 760 310" role="img" aria-labelledby="p1t p1d">
+        <title id="p1t">The run in W3C PROV notation</title>
+        <desc id="p1d">The run activity used three entities: system, test set and model config. The record entity wasGeneratedBy the run. The run wasAssociatedWith the runner agent.</desc>
+        <g class="n amber"><ellipse cx="110" cy="60" rx="88" ry="28"/><text class="t" x="110" y="52" text-anchor="middle" dominant-baseline="central">System</text><text class="s" x="110" y="70" text-anchor="middle" dominant-baseline="central">entity</text></g>
+        <g class="n amber"><ellipse cx="110" cy="145" rx="88" ry="28"/><text class="t" x="110" y="137" text-anchor="middle" dominant-baseline="central">Test set</text><text class="s" x="110" y="155" text-anchor="middle" dominant-baseline="central">entity</text></g>
+        <g class="n amber"><ellipse cx="110" cy="230" rx="88" ry="28"/><text class="t" x="110" y="222" text-anchor="middle" dominant-baseline="central">Model config</text><text class="s" x="110" y="240" text-anchor="middle" dominant-baseline="central">entity</text></g>
+        <g class="n blue"><rect x="320" y="117" width="160" height="56" rx="2"/><text class="t" x="400" y="137" text-anchor="middle" dominant-baseline="central">Run</text><text class="s" x="400" y="155" text-anchor="middle" dominant-baseline="central">activity</text></g>
+        <g class="n amber"><ellipse cx="652" cy="145" rx="88" ry="28"/><text class="t" x="652" y="137" text-anchor="middle" dominant-baseline="central">Record</text><text class="s" x="652" y="155" text-anchor="middle" dominant-baseline="central">entity</text></g>
+        <g class="n agent"><polygon points="340,248 400,226 460,248 460,294 340,294"/><text class="t" x="400" y="262" text-anchor="middle" dominant-baseline="central">Runner</text><text class="s" x="400" y="280" text-anchor="middle" dominant-baseline="central">agent</text></g>
+
+        <path class="arr" d="M320 135 C260 120 240 70 201 63" marker-end="url(#a)"/>
+        <line class="arr" x1="320" y1="145" x2="201" y2="145" marker-end="url(#a)"/>
+        <path class="arr" d="M320 155 C260 170 240 222 201 228" marker-end="url(#a)"/>
+        <text class="lbl c halo" x="262" y="137" text-anchor="middle">used</text>
+        <line class="arr" x1="564" y1="145" x2="483" y2="145" marker-end="url(#a)"/>
+        <text class="lbl c halo" x="522" y="108" text-anchor="middle">wasGeneratedBy</text>
+        <line class="arr" x1="400" y1="173" x2="400" y2="223" marker-end="url(#a)"/>
+        <text class="lbl c halo" x="410" y="202">wasAssociatedWith</text>
+      </svg>
+      <figcaption>
+        <span>Only a few of the run's entities are drawn. In SLSA's words, the closest relative: the system and test set are what was asked for, the prompts, cases and engine are the pinned inputs, and the runner is the builder.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <footer>The words, the tables and what is not promised are in <a href="experiment-guarantees.md">experiment-guarantees.md</a>; the capture contract is in <a href="run-model.md">run-model.md</a>, drawn in <a href="run-model.html">run-model.html</a>. This page only draws them; if they disagree, the Markdown and the code win.</footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  document.getElementById('theme').addEventListener('click', function () {
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+  });
+
+  /* 1. The provenance graph */
+  var NS = 'http://www.w3.org/2000/svg';
+  var labels = {
+    run: 'the run', record: 'the record', manifest: 'run manifest ap-streams-scripted@4', system: 'system je-streams@3.4',
+    environment: 'environment local', engine: 'engine phased@0.20.0', testset: 'test set ap-streams@1.1', model: 'model config scripted@8',
+    runner: 'runner@0.8.0', python: 'python@3.12.11', prompt: 'prompt streams@3.3', inschema: 'input schema je-population@3',
+    outschema: 'output schema transaction-streams@4', case: 'the 3 cases', answers: 'the scripted answers', libraries: 'the locked libraries',
+    artifacts: 'artifacts library artifacts@0.8.0'
+  };
+  var col2 = { manifest: 52, system: 110, environment: 168, engine: 226, testset: 284, model: 342, runner: 400, python: 458, artifacts: 516 };
+  var col3 = { prompt: 52, inschema: 110, outschema: 168, case: 284, answers: 342, libraries: 400 };
+  var edges = [];
+  Object.keys(col2).forEach(function (k) { edges.push({ from: 'run', to: k, kind: 'used', d: 'M192 230 H212 V' + col2[k] + ' H237' }); });
+  ['prompt', 'inschema', 'outschema'].forEach(function (k) { edges.push({ from: 'system', to: k, kind: 'names', d: 'M405 110 H440 V' + col3[k] + ' H477' }); });
+  edges.push({ from: 'testset', to: 'case', kind: 'names', d: 'M405 284 H477' });
+  edges.push({ from: 'model', to: 'answers', kind: 'names', d: 'M405 342 H477' });
+  edges.push({ from: 'runner', to: 'libraries', kind: 'names', d: 'M405 400 H477' });
+  edges.push({ from: 'run', to: 'record', kind: 'produced', d: 'M106 260 V377' });
+  ['environment', 'system', 'testset', 'model'].forEach(function (k) { edges.push({ from: 'manifest', to: k, kind: 'names', d: null }); });
+
+  var g = document.getElementById('graph');
+  var eg = document.getElementById('edges');
+  edges.forEach(function (e) {
+    if (!e.d) return;
+    var p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', e.d); p.setAttribute('class', 'edge'); p.setAttribute('marker-end', 'url(#a)');
+    e.el = p; eg.appendChild(p);
+  });
+
+  var mode = 'restore', selected = null;
+  var status = document.getElementById('g-status');
+  function walk(start, down) {
+    var seen = {}; var stack = [start]; seen[start] = true;
+    while (stack.length) {
+      var n = stack.pop();
+      edges.forEach(function (e) {
+        if (e.kind === 'produced') return;
+        var next = down ? (e.from === n ? e.to : null) : (e.to === n ? e.from : null);
+        if (next && !seen[next]) { seen[next] = true; stack.push(next); }
+      });
+    }
+    return seen;
+  }
+  function render() {
+    var nodes = g.querySelectorAll('.node');
+    if (!selected) {
+      g.classList.remove('walking');
+      nodes.forEach(function (n) { n.classList.remove('on', 'sel'); });
+      edges.forEach(function (e) { if (!e.el) return; e.el.classList.remove('on'); e.el.setAttribute('marker-end', 'url(#a)'); });
+      status.textContent = 'Click a node to walk the graph from it.';
+      return;
+    }
+    var down = mode === 'restore';
+    var set = walk(selected, down);
+    g.classList.add('walking');
+    nodes.forEach(function (n) { var id = n.dataset.id; n.classList.toggle('on', !!set[id]); n.classList.toggle('sel', id === selected); });
+    edges.forEach(function (e) {
+      if (!e.el) return;
+      var on = e.kind !== 'produced' && set[e.from] && set[e.to];
+      e.el.classList.toggle('on', !!on);
+      e.el.setAttribute('marker-end', on ? 'url(#a-on)' : 'url(#a)');
+      if (on) eg.appendChild(e.el);
+    });
+    var others = Object.keys(set).filter(function (k) { return k !== selected; });
+    var arts = others.filter(function (k) { return k !== 'run'; }).map(function (k) { return labels[k]; });
+    if (down) {
+      if (selected === 'record') status.textContent = 'The record is what the run produced; restoring it means running again from what the run used. Click the run.';
+      else if (selected === 'manifest') status.textContent = 'Restore from the run manifest: ' + others.length + ' artifacts, but not the engine, the runner, Python or the artifacts library, which it does not name. Only the record pins those.';
+      else status.textContent = others.length
+        ? 'Restore from ' + labels[selected] + ': ' + others.length + ' artifact' + (others.length > 1 ? 's' : '') + ' below it, each fetched again by its ref (E1–E4).'
+        : 'Restore from ' + labels[selected] + ': it names nothing else; fetching its own ref is enough.';
+    } else if (selected === 'run' || selected === 'record') {
+      status.textContent = 'Nothing in this graph depends on ' + labels[selected] + '; walk up from an artifact.';
+    } else if (selected === 'environment') {
+      status.textContent = 'Impact of environment local: it has no version, so an edit to execution/deploy/local.yaml gives nothing a new version. The run manifest names it by name only; the run depended on it.';
+    } else {
+      status.textContent = 'Impact of ' + labels[selected] + ': ' +
+        (arts.length ? 'a change there needs a new version of ' + arts.join(', then ') + '; ' : '') + 'the run depended on it.';
+    }
+  }
+  g.querySelectorAll('.node').forEach(function (n) {
+    function pick() { selected = n.dataset.id; render(); }
+    n.addEventListener('click', pick);
+    n.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+  });
+  function setMode(m) {
+    mode = m;
+    document.getElementById('m-restore').setAttribute('aria-pressed', String(m === 'restore'));
+    document.getElementById('m-impact').setAttribute('aria-pressed', String(m === 'impact'));
+    if (m === 'impact' && (!selected || selected === 'run')) selected = 'prompt';
+    if (m === 'restore' && !selected) selected = 'run';
+    render();
+  }
+  document.getElementById('m-restore').addEventListener('click', function () { setMode('restore'); });
+  document.getElementById('m-impact').addEventListener('click', function () { setMode('impact'); });
+  document.getElementById('m-clear').addEventListener('click', function () { selected = null; render(); });
+  selected = 'run'; render();
+
+  /* 2 and 3. Eight of the records in runs/ (2025-11-26) */
+  var STREAMS = { environment: 'local', system: 'je-streams@3.4', testset: 'ap-streams@1.1', model: 'scripted@8', python: 'python@3.12.11', manifest: 'ap-streams-scripted@4', cases: 'ap-minimal-fy25@2 and 2 more' };
+  var UNDERSTANDING = { environment: 'local', system: 'je-understanding@3.3', testset: 'ap-understanding@3.2', python: 'python@3.12.11', cases: 'ap-fictitious-vendor-fy25@10' };
+  function rec(base, more) { var r = {}; [base, more].forEach(function (o) { for (var k in o) r[k] = o[k]; }); return r; }
+  var records = [
+    rec(STREAMS, { id: 'yaml-88-smoke', short: 'smoke', engine: 'phased@0.17.0', runner: 'runner@0.4.0' }),
+    rec(STREAMS, { id: 'refs-typed-streams', short: 'typed', engine: 'phased@0.19.0', runner: 'runner@0.6.1' }),
+    rec(STREAMS, { id: 'digests-smoke', short: 'digests', engine: 'phased@0.20.0', runner: 'runner@0.8.0' }),
+    rec(UNDERSTANDING, { id: 'ap-understanding-planted-faults', short: 'planted', manifest: 'ap-understanding-scripted@11', model: 'scripted@17', engine: 'phased@0.17.0', runner: 'runner@0.5.0' }),
+    rec(UNDERSTANDING, { id: 'ap-understanding-sonnet-repeat@1/baseline/1', short: 'repeat 1', manifest: 'ap-understanding-sonnet-claude-code@11', model: 'sonnet-5.5-claude-code@2', engine: 'phased@0.17.0', runner: 'runner@0.2.0' }),
+    rec(UNDERSTANDING, { id: 'ap-understanding-haiku-compare@1/baseline/1', short: 'Sonnet 1', manifest: 'ap-understanding-sonnet-claude-code@11', model: 'sonnet-5.5-claude-code@2', engine: 'phased@0.18.0', runner: 'runner@0.6.1' }),
+    rec(UNDERSTANDING, { id: 'ap-understanding-haiku-compare@1/baseline/2', short: 'Sonnet 2', manifest: 'ap-understanding-sonnet-claude-code@11', model: 'sonnet-5.5-claude-code@2', engine: 'phased@0.18.0', runner: 'runner@0.6.1' }),
+    rec(UNDERSTANDING, { id: 'ap-understanding-haiku-compare@1/haiku/1', short: 'Haiku 1', manifest: 'ap-understanding-haiku-claude-code@1', model: 'haiku-5.5-claude-code@3', engine: 'phased@0.18.0', runner: 'runner@0.6.1' })
+  ];
+  var promptsOf = { 'je-streams@3.4': 'streams@3.3', 'je-understanding@3.3': 'understanding@3.2' };
+  records.forEach(function (r) { r.prompts = promptsOf[r.system]; });
+  var kinds = [
+    ['manifest', 'run manifest'], ['environment', 'environment'], ['system', 'system'], ['prompts', 'prompt, named by the system'],
+    ['testset', 'test set'], ['cases', 'cases, named by the test set'], ['model', 'model config'], ['engine', 'engine'], ['runner', 'runner'], ['python', 'Python']
+  ];
+  var notARef = function (v) { return v.indexOf('@') < 0; };
+
+  var rows = [];
+  kinds.forEach(function (k) {
+    var seen = [];
+    records.forEach(function (r) { if (seen.indexOf(r[k[0]]) < 0) seen.push(r[k[0]]); });
+    seen.forEach(function (v) { rows.push({ kind: k[0], kindLabel: k[1], value: v }); });
+  });
+
+  var m = document.getElementById('matrix');
+  var html = '<thead><tr><th>Ref</th>' + records.map(function (r, i) {
+    return '<th class="col" data-col="' + i + '"><button type="button" data-col="' + i + '" title="' + r.id + '">' + r.short + '</button></th>';
+  }).join('') + '</tr></thead><tbody>';
+  rows.forEach(function (row, ri) {
+    html += '<tr data-row="' + ri + '"><th><span class="kind">' + row.kindLabel + '</span><button type="button" class="mono" data-row="' + ri + '">' + row.value + '</button></th>';
+    records.forEach(function (r, ci) {
+      var used = r[row.kind] === row.value;
+      html += '<td class="dot" data-row="' + ri + '" data-col="' + ci + '">' + (used ? '<span class="' + (notARef(row.value) ? 'bad' : '') + '" title="' + r.id + ' used ' + row.value + '"></span>' : '') + '</td>';
+    });
+    html += '</tr>';
+  });
+  m.innerHTML = html + '</tbody>';
+  var mstatus = document.getElementById('m-status');
+  function clearMatrix() {
+    m.classList.add('walking');
+    m.querySelectorAll('.on').forEach(function (el) { el.classList.remove('on'); });
+  }
+  m.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    clearMatrix();
+    if (b.dataset.row !== undefined) {
+      var ri = +b.dataset.row, row = rows[ri];
+      m.querySelector('tr[data-row="' + ri + '"]').classList.add('on');
+      var users = [];
+      records.forEach(function (r, ci) {
+        if (r[row.kind] === row.value) {
+          users.push(r.id);
+          m.querySelector('th.col[data-col="' + ci + '"]').classList.add('on');
+          m.querySelector('td[data-row="' + ri + '"][data-col="' + ci + '"]').classList.add('on');
+        }
+      });
+      mstatus.textContent = 'Impact of ' + row.value + ': used by ' + users.length + ' of ' + records.length + ' records (' + users.join(', ') + ').' + (notARef(row.value) ? ' It has no version, so a later change to it could not be told apart.' : '');
+    } else {
+      var ci = +b.dataset.col, r = records[ci];
+      m.querySelector('th.col[data-col="' + ci + '"]').classList.add('on');
+      var count = 0;
+      rows.forEach(function (row, ri) {
+        if (r[row.kind] === row.value) {
+          count++;
+          m.querySelector('tr[data-row="' + ri + '"]').classList.add('on');
+          m.querySelector('td[data-row="' + ri + '"][data-col="' + ci + '"]').classList.add('on');
+        }
+      });
+      mstatus.textContent = 'Restore ' + r.id + ': ' + count + ' refs to fetch again, one of each kind.';
+    }
+  });
+
+  var notes = { 'haiku-5.5-claude-code@3|sonnet-5.5-claude-code@2': 'Both through Claude Code, at effort medium; Claude Code has no temperature.' };
+  var sa = document.getElementById('cmp-a'), sb = document.getElementById('cmp-b');
+  records.forEach(function (r, i) {
+    sa.add(new Option(r.id, i)); sb.add(new Option(r.id, i));
+  });
+  sa.value = '5'; sb.value = '6';
+  var ct = document.getElementById('cmp'), cs = document.getElementById('c-status');
+  function compare() {
+    var a = records[+sa.value], b = records[+sb.value];
+    var diffs = [];
+    var html = '<thead><tr><th>Kind</th><th>A: ' + a.id + '</th><th>B: ' + b.id + '</th><th></th></tr></thead><tbody>';
+    kinds.forEach(function (k) {
+      var va = a[k[0]], vb = b[k[0]], same = va === vb;
+      if (!same) diffs.push(k[1].split(',')[0]);
+      var note = notes[[va, vb].sort().join('|')];
+      html += '<tr class="' + (same ? '' : 'differs') + '"><th>' + k[1] + '</th><td class="mono">' + va + '</td><td class="mono">' + vb + '</td><td>' +
+        '<span class="chip ' + (same ? 'same' : 'diff') + '">' + (same ? 'same' : 'differs') + '</span>' + (note ? '<br><span class="kind">' + note + '</span>' : '') + '</td></tr>';
+    });
+    ct.innerHTML = html + '</tbody>';
+    var live = [a, b].some(function (r) { return r.model.indexOf('scripted@') !== 0; });
+    if (a === b) cs.textContent = 'Pick two different records.';
+    else if (!diffs.length) cs.textContent = live
+      ? 'Nothing differs in what ran. Any difference between their answers came from the live model: E6 promises the same messages, not the same answers.'
+      : 'Nothing differs in what ran, and with scripted answers their answers are the same too.';
+    else cs.textContent = 'What ran differed in: ' + diffs.join(', ') + '. Any difference between their answers can come from these' + (live ? ', and from the live model.' : '.');
+  }
+  sa.addEventListener('change', compare); sb.addEventListener('change', compare);
+  compare();
+})();
+
+/* 4. How a change climbs the refs. */
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var a in attrs) e.setAttribute(a, attrs[a]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  var fig = document.getElementById('climbfig'), svg = document.getElementById('cl-svg');
+  var status = fig.querySelector('.status'), rec = document.getElementById('cl-rec');
+  var trace = document.getElementById('cl-trace'), verdict = document.getElementById('cl-verdict');
+  var dot = svg.querySelector('.dot');
+  function pick(name) { return fig.querySelector('input[name="' + name + '"]:checked').value; }
+
+  // made-up digests: [today's, after the change]
+  var DIG = { prompt: ['3f9a', 'b71c'], system: ['9c1e', '47ab'], cases: ['8a17', 'c0d9'], testset: ['51be', '9f24'],
+    answers: ['6e03', 'a8c1'], model: ['0b7d', 'd3e6'], manifest: ['2d60', 'e5f3'], engine: ['c4d2', 'e810'] };
+  function dg(k, i) { return 'sha256:' + DIG[k][i] + '…'; }
+  function moved(k) { return 'sha256:' + DIG[k][0] + '… → ' + DIG[k][1] + '…'; }
+
+  var TODAY = { manifest: 'ap-streams-scripted@4', system: 'je-streams@3.4', testset: 'ap-streams@1.1', model: 'scripted@8', engine: 'phased@0.20.0', cases: 'ap-minimal-fy25@2, …', status: 'completed' };
+  var NEXT = { manifest: 'ap-streams-scripted@5', system: 'je-streams@3.5', testset: 'ap-streams@1.2', model: 'scripted@22', engine: 'phased@0.21.0', cases: 'ap-minimal-fy25@3, …' };
+  var KEYS = ['manifest', 'system', 'testset', 'model', 'engine', 'cases', 'status'];
+  // where run.yaml keeps the digest of what changes, since runner@0.8.0
+  var DKEY = { prompt: 'prompts', case: 'cases', answers: 'answers', engine: 'code' };
+
+  // what changes, and what names it
+  var T = {
+    prompt: { title: 'Prompt', key: 'prompt', ref: 'streams@3.3', next: 'streams@3.3 → @3.4', what: 'streams@3.3',
+      up: { title: 'System', key: 'system', ref: 'je-streams@3.4', next: 'je-streams@3.4 → @3.5',
+        why: 'The system names its prompt by version, so naming streams@3.4 takes a new system version, je-streams@3.5.',
+        same: 'The system still names streams@3.3, whose file now holds other text. Its ref can\'t tell.' },
+      rec: ['manifest', 'system'], read: 'the plan',
+      trace: 'The same: with scripted answers nothing answered changes, and a .sent.md holds the message after the prompt, never the prompt.',
+      traceEdit: 'The same as well: a .sent.md holds the message after the prompt, never the prompt, and the scripted answers do not change.' },
+    case: { title: 'Case', key: 'cases', ref: 'ap-minimal-fy25@2', next: 'ap-minimal-fy25@2 → @3', what: 'ap-minimal-fy25@2',
+      up: { title: 'Test set', key: 'testset', ref: 'ap-streams@1.1', next: 'ap-streams@1.1 → @1.2',
+        why: 'The test set names its cases by version, so naming ap-minimal-fy25@3 takes a new test set version, ap-streams@1.2.',
+        same: 'The test set still names ap-minimal-fy25@2, whose bundle now holds other inputs. Its ref can\'t tell.' },
+      rec: ['manifest', 'testset', 'cases'], read: 'the plan',
+      trace: 'A new folder, ap-minimal-fy25@3/, and the message of every phase that receives the edited input differs. A scripted model needs answers for ap-minimal-fy25@3 too, or the run aborts at its first phase.',
+      traceEdit: 'Every message that carries the edited input differs; the scripted answers do not.' },
+    answers: { title: 'Scripted answers', key: 'answers', ref: 'answers of scripted@8', next: 'answers of scripted@8 → @22', what: 'the scripted answers',
+      up: { title: 'Model config', key: 'model', ref: 'scripted@8', next: 'scripted@8 → @22',
+        why: 'The answers are kept under the model config\'s version, scripted/8/, so new answers make a new model config: scripted@22, since a version\'s number is never used again and 21 is the highest so far.',
+        same: 'The model config is still scripted@8, whose answers are now other text. Its ref can\'t tell.' },
+      rec: ['manifest', 'model'], read: 'the run, as it reaches the case',
+      trace: 'The edited answers differ. A system with one phase sends no later message that receives them, so nothing else differs.',
+      traceEdit: 'The edited answers differ. A system with one phase sends no later message that receives them, so nothing else differs.' },
+    engine: { title: 'Engine', key: 'engine', ref: 'phased@0.20.0', next: 'phased@0.20.0 → 0.21.0', what: 'the engine',
+      rec: ['engine'],
+      trace: 'The same, byte for byte, unless the new code changes what is sent or kept: so far the scripted records yaml-88-smoke (0.17.0), ap-streams-scripted-repeat@1/baseline/1 (0.18.0), refs-typed-streams (0.19.0) and digests-smoke (0.20.0) sent and kept the same six files.',
+      traceEdit: 'Different only if the edit changes what is sent or kept.' }
+  };
+
+  var Y = [276, 188, 100, 12], POS = [[170, 306], [170, 218], [170, 130], [170, 42]], BY = [[350, 306], [350, 218], [350, 130], [170, 42]];
+  var levels = Y.map(function (y) {
+    var g = el('g', { 'class': 'lv n gray' }, document.getElementById('cl-levels'));
+    el('rect', { x: 20, y: y, width: 300, height: 60, rx: 8 }, g);
+    var t = el('text', { 'class': 't', x: 36, y: y + 21, 'dominant-baseline': 'central' }, g);
+    var tag = el('text', { 'class': 's', x: 306, y: y + 21, 'dominant-baseline': 'central', 'text-anchor': 'end' }, g);
+    var c = el('text', { 'class': 'c', x: 36, y: y + 41, 'dominant-baseline': 'central' }, g);
+    return { g: g, t: t, tag: tag, c: c };
+  });
+
+  function lv(color, title, line, tag) { return { color: color, title: title, line: line, tag: tag || '' }; }
+
+  /* Every frame of one choice: the four levels, where the dot is, what is said, and, at the end, the record. */
+  function frames(tk, how, pin) {
+    var t = T[tk], up = t.up, dig = pin === 'digest', edit = how === 'edit';
+    function cur(k, ref) { return dig ? dg(k, 0) : ref; }
+    var base = [
+      lv('gray', t.title, cur(t.key, t.ref)),
+      up ? lv('gray', up.title, cur(up.key, up.ref)) : lv('gray dashed', 'System', 'names a floor: phased@0.13.0 or newer'),
+      up ? lv('gray', 'Run manifest', cur('manifest', 'ap-streams-scripted@4')) : lv('gray dashed', 'Run manifest', 'does not name the engine'),
+      lv('gray', 'run.yaml', 'today\'s record')
+    ];
+    var F = [{ lv: base, dot: -1, say: 'Today: a run of ap-streams-scripted@4 and its record, digests-smoke. Press Play or Step to make the change.' }];
+    function next(changes, dot, say) {
+      var l = F[F.length - 1].lv.slice();
+      for (var i in changes) l[i] = changes[i];
+      F.push({ lv: l, dot: dot, say: say });
+    }
+
+    // 1. the change itself
+    if (!edit) next({ 0: lv('teal', t.title, dig ? moved(t.key) : t.next, 'new ref') }, 0,
+      tk === 'engine' ? 'A new engine version, phased@0.21.0: the version in execution/engine/pyproject.toml is raised. The code of 0.20.0 is not kept beside it, only in git history (E3).'
+        : dig ? 'The new text gets a new digest, computed from it; the old text keeps its own.'
+          : 'A new version is written beside the old one, which stays as it was (E2, E3).');
+    else if (dig) next({ 0: lv('coral', t.title, moved(t.key), 'new digest') }, 0,
+      'The edit changes the content, so its digest: with digests, an edit cannot keep its ref.');
+    else next({ 0: lv('coral', t.title, (tk === 'engine' ? 'phased@0.20.0, code edited' : t.ref + ', edited in place'), 'same ref') }, 0,
+      tk === 'engine' ? 'execution/engine/phased.py is edited, and the version in execution/engine/pyproject.toml is not: E2 broken.'
+        : 'The file of ' + t.what + ' is edited where it is: E2 broken. Its ref does not change.');
+
+    // 2. what names it
+    if (!up) next({}, 1, 'The system names only the oldest engine that runs it: a floor, not a pin, so 0.20.0 and 0.21.0 both run it, and it does not change.');
+    else if (!edit) next({ 1: lv('teal', up.title, dig ? moved(up.key) : up.next, 'new ref') }, 1,
+      dig ? 'The ' + up.title.toLowerCase() + ' is rewritten to name the new digest, so its own content, and its digest, change too.' : up.why);
+    else if (dig) {
+      next({ 1: lv('coral', up.title, 'names ' + dg(t.key, 0) + ': no match', 'refused'),
+        2: lv('gray', 'Run manifest', cur('manifest', 'ap-streams-scripted@4')), 3: lv('gray', 'run.yaml', tk === 'answers' ? 'status: aborted' : 'no run, no record') }, 1,
+        tk === 'answers'
+          ? 'The model config still names the old digest. Scripted answers are read only as the run reaches the case, so the mismatch is found there: the run aborts before its first phase.'
+          : 'The ' + up.title.toLowerCase() + ' still names the old digest, and the file no longer matches it: the plan refuses it, before any model wakes. To run the edit, it must name the new digest.');
+      var last = F[F.length - 1];
+      last.fade = [2, 3];
+      last.rec = tk === 'answers' ? { status: 'aborted' } : null;
+      last.noRun = tk !== 'answers';
+      last.trace = tk === 'answers' ? 'Empty: the run aborts before its first phase, so nothing is sent.' : 'None: nothing runs.';
+      last.verdict = ['ok', tk === 'answers' ? 'Caught as the run reaches the case: aborted' : 'Refused before the run: E2 holds by construction'];
+      return F;
+    }
+    else next({ 1: lv('coral', up.title, up.ref + ', the same', 'same ref') }, 1, up.same);
+
+    // 3. the run manifest
+    if (!up) next({}, 2, 'The run manifest does not name the engine either, so restoring from it alone cannot get the engine back.');
+    else if (!edit) next({ 2: lv('teal', 'Run manifest', dig ? moved('manifest') : 'ap-streams-scripted@4 → @5', 'new ref') }, 2,
+      dig ? 'The run manifest names the new digest, so it has a new digest too.'
+        : 'The run manifest names the ' + up.title.toLowerCase() + ' by version, so it needs a new version too, ap-streams-scripted@5. Only a run of it uses the change.');
+    else next({ 2: lv('coral', 'Run manifest', 'ap-streams-scripted@4, the same', 'same ref') }, 2, 'The run manifest is the same, and a run of it is started the same way.');
+
+    // 4. the record
+    var byDigest = edit && !dig;  // the same refs; only the digest beside one differs
+    var after = {};
+    if (!byDigest) t.rec.forEach(function (k) { after[k] = true; });
+    if (!dig) after.digest = true;
+    next({ 3: lv('teal', 'run.yaml', 'differs in ' + (byDigest ? 'digests.' + DKEY[tk] : t.rec.join(', ')), 'shows it') }, 3,
+      byDigest ? 'run.yaml names the same refs as today\'s, and the digest beside ' + t.what + ' differs: the record shows the edit. Nothing refused it, and the old content is gone.'
+        : up ? 'The record names every new ref, with its digest, so restoring it fetches the change through them.'
+          : 'run.yaml pins the engine, so it shows the change: the only place that does.');
+    var end = F[F.length - 1];
+    end.rec = after;
+    end.trace = edit ? t.traceEdit : t.trace;
+    end.verdict = byDigest ? ['part', 'Seen in run.yaml\'s digests, with the same refs; nothing refuses it']
+      : ['ok', 'Seen in run.yaml' + (up ? '' : ', its only place')];
+    return F;
+  }
+
+  function cell(k, after, dig, i) {
+    if (k === 'status') return i ? (after.status || 'completed') : 'completed';
+    if (!dig) return i && after[k] ? NEXT[k] : TODAY[k];
+    return dg(k, i && after[k] ? 1 : 0);
+  }
+
+  var F = [], i = 0, timer = null, play = fig.querySelector('[data-act="play"]');
+  function show() {
+    var f = F[i], tk = pick('cl-t'), dig = pick('cl-p') === 'digest';
+    svg.classList.toggle('engine', tk === 'engine');
+    f.lv.forEach(function (l, k) {
+      var L = levels[k];
+      L.g.setAttribute('class', 'lv n ' + l.color + ((f.fade || []).indexOf(k) >= 0 ? ' faded' : ''));
+      L.t.textContent = l.title; L.c.textContent = l.line; L.tag.textContent = l.tag;
+    });
+    var path = T[tk].up ? POS : BY;
+    if (f.dot < 0) dot.style.opacity = 0;
+    else { dot.style.opacity = 1; dot.style.transform = 'translate(' + path[f.dot][0] + 'px, ' + path[f.dot][1] + 'px)'; }
+    status.textContent = f.say;
+    var reached = !!f.rec || f.noRun;
+    var after = f.rec || {};
+    var keys = dig ? KEYS : KEYS.concat(['digest']);
+    rec.innerHTML = '<thead><tr><th>key</th><th>today</th><th>after</th></tr></thead><tbody>' + keys.map(function (k) {
+      var value = k === 'digest' ? function (j) { return dg(T[tk].key, j && after.digest ? 1 : 0); } : function (j) { return cell(k, after, dig, j); };
+      var a = !reached ? '—' : f.noRun ? 'no record' : value(1), b = value(0);
+      var d = reached && !f.noRun && a !== b;
+      var label = k === 'digest' ? 'digests.' + DKEY[tk] : k;
+      return '<tr' + (d ? ' class="differs"' : '') + '><th class="mono">' + label + '</th><td class="mono">' + b + '</td><td class="mono">' + a + '</td></tr>';
+    }).join('') + '</tbody>';
+    trace.textContent = f.trace || 'Not reached yet.';
+    verdict.innerHTML = f.verdict ? '<span class="chip ' + f.verdict[0] + '">' + f.verdict[1] + '</span>' : '';
+  }
+  function pause() { clearTimeout(timer); timer = null; play.textContent = 'Play'; }
+  function go(j) { pause(); i = Math.max(0, Math.min(F.length - 1, j)); show(); }
+  function tick() { if (i >= F.length - 1) { pause(); return; } i++; show(); timer = i >= F.length - 1 ? (pause(), null) : setTimeout(tick, 1500); }
+  play.addEventListener('click', function () {
+    if (timer) { pause(); return; }
+    if (i >= F.length - 1) go(0);
+    play.textContent = 'Pause';
+    timer = setTimeout(tick, 300);
+  });
+  fig.querySelector('[data-act="step"]').addEventListener('click', function () { go(i + 1); });
+  fig.querySelector('[data-act="reset"]').addEventListener('click', function () { go(0); });
+  function rebuild() { F = frames(pick('cl-t'), pick('cl-h'), pick('cl-p')); go(0); }
+  fig.querySelectorAll('input[type="radio"]').forEach(function (r) { r.addEventListener('change', rebuild); });
+  rebuild();
+})();
+</script>
+</body>
+</html>

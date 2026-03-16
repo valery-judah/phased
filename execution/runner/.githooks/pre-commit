@@ -1,0 +1,17 @@
+#!/bin/sh
+
+set -eu
+
+if ! command -v task >/dev/null 2>&1; then
+  echo "pre-commit requires Go Task v3 (task) on PATH" >&2
+  exit 1
+fi
+
+if ! command -v uv >/dev/null 2>&1; then
+  echo "pre-commit secret scan requires 'uv' on PATH" >&2
+  exit 1
+fi
+
+# git runs a hook from the repository root; the tasks are in execution/runner/
+cd "$(dirname "$0")/.."
+task security:scan:staged

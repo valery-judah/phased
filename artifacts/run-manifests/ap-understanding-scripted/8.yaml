@@ -1,0 +1,9 @@
+# Run manifest: scripted smoke run of je-understanding@3.1.
+kind: run
+id: ap-understanding-scripted
+version: "8"
+
+environment: local
+system: je-understanding@3.1
+model: scripted@13                  # the reference answer, no model call
+testset: ap-understanding@3.0       # ap-fictitious-vendor-fy25@8

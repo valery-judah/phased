@@ -1,0 +1,10 @@
+# Run manifest: 2 is 1 with je-streams@3.3, which has streams@3.2, transaction-streams@3
+# and a limit of 40,000 output tokens.
+kind: run
+id: ap-streams-sonnet-claude-code
+version: "2"
+
+environment: local
+system: je-streams@3.3
+model: sonnet-5.5-claude-code@1     # effort: medium
+testset: ap-streams@1.0

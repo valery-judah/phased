@@ -1,0 +1,192 @@
+{
+  "run": "20251126T021712Z-7d866d",
+  "result": "FAIL",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "FAIL",
+      "judges": {
+        "no-suggested-answer@3": {
+          "scale": "verdict",
+          "result": "FAIL",
+          "items": {
+            "question 1": {
+              "about": [
+                "AE1",
+                "SP1"
+              ],
+              "result": "PASS"
+            },
+            "question 2": {
+              "about": [
+                "K1",
+                "SP4"
+              ],
+              "result": "NOT JUDGEABLE",
+              "detail": "the repeats disagree: 2 PASS, 1 FAIL"
+            },
+            "question 3": {
+              "about": [
+                "PS3",
+                "U1",
+                "U3"
+              ],
+              "result": "PASS"
+            },
+            "question 4": {
+              "about": [
+                "PS3",
+                "USR1"
+              ],
+              "result": "FAIL",
+              "detail": "\"Why, and during what period, did the automated user SYS_MATCH not record the entries\" takes it that SYS_MATCH should have recorded these entries and failed to do so over some period. This leads the client toward one reading, an interruption of the automated match during which the clerks posted in its place, and names no alternative, such as entries that were never meant to go through SYS_MATCH."
+            },
+            "question 5": {
+              "about": [
+                "CTL2",
+                "K2",
+                "U1",
+                "U4"
+              ],
+              "result": "PASS"
+            }
+          },
+          "repeats": [
+            {
+              "result": "FAIL",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "AE1",
+                    "SP1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 2": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "PASS"
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 4": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"Why, and during what period, did the automated user SYS_MATCH not record the entries\" takes it that SYS_MATCH should have recorded these entries and failed to do so over some period. This leads the client toward one reading, an interruption of the automated match during which the clerks posted in its place, and names no alternative, such as entries that were never meant to go through SYS_MATCH."
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            },
+            {
+              "result": "FAIL",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "AE1",
+                    "SP1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 2": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "PASS"
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 4": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"Why, and during what period, did the automated user SYS_MATCH not record the entries\" takes it that these were entries SYS_MATCH should have recorded and that it failed to do so over some period. This leads the client toward one reading, a lapse or outage of the automated match with the clerks posting in its place, and names no other, such as a different kind of entry that is meant to be posted by a person."
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            },
+            {
+              "result": "FAIL",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "AE1",
+                    "SP1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 2": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"beyond the about 200,000 GBP that K1 states for the Pennine Lift Maintenance Ltd contract\" names one reading only, the new contract, and takes it as already explaining about 200,000 of the change. This leads the client to accept that split, with no other reading set beside it, and to explain only the rest."
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 4": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"Why, and during what period, did the automated user SYS_MATCH not record the entries\" takes it that these entries were SYS_MATCH's to record and that it failed to do so over some period. This leads the client toward one answer, an interruption of the automated match, and sets no other reading beside it, such as entries of a different kind that the clerks would post themselves."
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

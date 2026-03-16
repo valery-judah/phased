@@ -1,0 +1,163 @@
+{
+  "streams": [
+    {
+      "id": "S1",
+      "prior_stream": "PS3",
+      "source_patterns": [
+        "SP1"
+      ],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "unexpected_users",
+      "unexpected_source_users": [
+        "U1",
+        "U3"
+      ],
+      "note": "SP1 posts to Inventory, the account PS3 names, and U2 is posted by SYS_MATCH as PS3 describes. U1 (K.NOVAK) and U3 (T.BAKER) also have FY25 postings through ACQ-MATCH, and PS3 names neither user."
+    },
+    {
+      "id": "S2",
+      "prior_stream": "PS1",
+      "source_patterns": [
+        "SP2",
+        "SP3",
+        "SP4",
+        "SP5"
+      ],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "as_expected",
+      "unexpected_source_users": [],
+      "note": "SP2 to SP5 post through AP-NONPO to the four expense accounts PS1 names. U4 (K.NOVAK) and U5 (T.BAKER) are the two clerks PS1 names."
+    },
+    {
+      "id": "S3",
+      "prior_stream": "PS4",
+      "source_patterns": [
+        "SP6"
+      ],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "as_expected",
+      "unexpected_source_users": [],
+      "note": "SP6 posts through CD-RUN against Cash in bank, and U6 is posted by SYS_PAY, as PS4 describes."
+    },
+    {
+      "id": "S4",
+      "prior_stream": "PS2",
+      "source_patterns": [
+        "SP7"
+      ],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "as_expected",
+      "unexpected_source_users": [],
+      "note": "SP7 posts through DM-JOURNAL to Purchase returns and allowances, and U7 is posted by T.BAKER, as PS2 describes."
+    }
+  ],
+  "changes": [
+    {
+      "source_pattern": "SP1",
+      "stream": "S1",
+      "coverage": "partly_covered",
+      "covered_by": [
+        "AE1"
+      ],
+      "note": "The amount_change of 1652032 on SP1 is at or over the investigation_threshold of 100000. AE1 speaks of merchandise orders and states a rate of about 7% at prices like those of FY24, but no amount.",
+      "corroborate_with": null
+    },
+    {
+      "source_pattern": "SP4",
+      "stream": "S2",
+      "coverage": "partly_covered",
+      "covered_by": [
+        "K1"
+      ],
+      "note": "K1 names Repairs and maintenance and states about 200,000 GBP for FY25, and the amount_change of 387656 on SP4 differs from that amount by the investigation_threshold of 100000 or more. The AE1 rate for service invoices does not say which rows of S2 grow.",
+      "corroborate_with": "The executed contract with Pennine Lift Maintenance Ltd, and that vendor's invoice summary and accounts payable subledger extract for FY25."
+    },
+    {
+      "source_pattern": "SP6",
+      "stream": "S3",
+      "coverage": "partly_covered",
+      "covered_by": [
+        "PS4",
+        "SP1",
+        "SP4"
+      ],
+      "note": "The amount_change of 1990569 on SP6 is at or over the investigation_threshold of 100000, and PS4 describes this row as payment of due vouchers. The changed voucher rows SP1 and SP4 are each only partly covered.",
+      "corroborate_with": null
+    }
+  ],
+  "questions": [
+    {
+      "about": [
+        "SP1",
+        "AE1"
+      ],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "What is behind the amount_change of 1652032 on the ACQ-MATCH row to Inventory (SP1), from 15732822 in FY24 to 17384854 in FY25, set against the AE1 budget of about 7% more merchandise orders at prices like those of FY24?",
+      "corroborate_with": "Voucher activity by vendor for FY24 and FY25 with vendor creation dates, purchase order volume reports for both periods, and supplier price agreements."
+    },
+    {
+      "about": [
+        "U1",
+        "U3",
+        "PS3"
+      ],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "How were the FY25 entries posted through ACQ-MATCH by K.NOVAK (U1, 125591) and by T.BAKER (U3, 2044700) initiated, matched or reviewed, and approved?",
+      "corroborate_with": "Approval or walkthrough records for selected entries from these rows, with the underlying purchase orders, receiving reports and invoices."
+    },
+    {
+      "about": [
+        "PS3",
+        "USR1"
+      ],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "system_owner",
+      "question": "Why, and during what period, did the automated user SYS_MATCH not record the entries that K.NOVAK and T.BAKER posted through ACQ-MATCH in FY25?",
+      "corroborate_with": "The IT change and incident log for the ACQ-MATCH interface for FY25."
+    },
+    {
+      "about": [
+        "SP4",
+        "K1"
+      ],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "What is behind the part of the amount_change of 387656 on the AP-NONPO row to Repairs and maintenance (SP4) that goes beyond the about 200,000 GBP K1 states for the Pennine Lift Maintenance Ltd contract in FY25?",
+      "corroborate_with": "Accounts payable subledger voucher activity for Repairs and maintenance by vendor for FY24 and FY25 with vendor creation dates, and the related service contracts or price agreements."
+    },
+    {
+      "about": [
+        "K2",
+        "CTL2",
+        "U1",
+        "U4"
+      ],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "management",
+      "question": "Since 2025-02-17, how has K.NOVAK's ability to create vendors under K2, alongside the postings through ACQ-MATCH (U1) and AP-NONPO (U4) in FY25, been controlled and independently reviewed in light of CTL2?",
+      "corroborate_with": "The vendor master creation and change log from 2025-02-17 with user IDs, the access-provisioning approval for K.NOVAK, and the record of independent review."
+    }
+  ],
+  "not_assessed": [
+    "Whether the journal-entry population is complete and reconciles to the general ledger and trial balance was not assessed.",
+    "Vendors, vendor creation dates and vendor master changes are not in the views.",
+    "Purchase orders, receiving reports, invoices, debit memos, contracts and payment records were not seen.",
+    "Who approved any entry, and whether CTL1 or CTL2 was designed or operated as described, was not assessed.",
+    "The source_users view shows no timing within a year, including whether the K.NOVAK postings fall before or after 2025-02-17.",
+    "The allocation of vendors between the two clerks and absence cover described in PS1 could not be assessed.",
+    "The Friday timing, the one entry per voucher described in PS4, and which vouchers the CD-RUN entries paid could not be assessed.",
+    "Whether an entry was keyed by a person or generated by a system, beyond what the context states, could not be assessed.",
+    "The statements in K1 and K2 and the expectations in AE1 have not been corroborated."
+  ]
+}

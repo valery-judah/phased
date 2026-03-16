@@ -1,0 +1,13 @@
+# Model config: Qwen 3.5 9B through Ollama on this machine.
+# 2 is 1 with its comments corrected; same settings.
+kind: model
+id: qwen3.5-9b-ollama
+version: "2"
+
+api: openai-chat                    # POST {url}/chat/completions
+url: http://localhost:11434/v1      # ollama serve
+model: qwen3.5:9b
+temperature: 0
+extra:                              # merged into every request
+  reasoning_effort: none            # only this turns thinking off on Ollama's Qwen 3.5
+timeout_seconds: 600

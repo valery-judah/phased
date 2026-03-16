@@ -1,0 +1,79 @@
+{
+  "run": "20251126T021934Z-9d9f22",
+  "result": "NOT JUDGEABLE",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "NOT JUDGEABLE",
+      "judges": {
+        "numbers@1": {
+          "scale": "verdict",
+          "result": "NOT JUDGEABLE",
+          "checks": {
+            "cited values": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "as written": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            }
+          }
+        },
+        "question-form@2": {
+          "scale": "verdict",
+          "result": "NOT JUDGEABLE",
+          "checks": {
+            "one question mark": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "at most three per item": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "names its rows": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "open question first": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            }
+          }
+        },
+        "wording@1": {
+          "scale": "verdict",
+          "result": "NOT JUDGEABLE",
+          "checks": {
+            "size words": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "conclusions": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "stream notes without amounts": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            }
+          }
+        },
+        "requests@1": {
+          "scale": "verdict",
+          "result": "NOT JUDGEABLE",
+          "checks": {
+            "corroborate_with of a change": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "no document numbers": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            }
+          }
+        }
+      }
+    }
+  }
+}

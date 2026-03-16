@@ -1,0 +1,3460 @@
+{
+  "conclusion": "undetermined",
+  "conditions": [
+    {
+      "reads": "others",
+      "expect": "not worsened",
+      "arm": "haiku",
+      "result": "undetermined",
+      "read": [
+        {
+          "judge": "understanding@1/format",
+          "result": "met",
+          "counts": "1 case: 1 within the spread"
+        },
+        {
+          "judge": "understanding@1/rows",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "understanding@1/streams",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "understanding@1/changes",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "understanding@1/questions",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "understanding@1/numbers",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "understanding@1/key: streams",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "understanding@1/key: coverage",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "understanding@1/key: questions",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "golden@1/stage 1: rows",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "golden@1/stage 1: grouping",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "golden@1/stage 1: fields",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "golden@1/stage 1: unexpected users",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "golden@1/stage 2: threshold",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "golden@1/stage 2: coverage",
+          "result": "met",
+          "counts": "1 case: 1 within the spread"
+        },
+        {
+          "judge": "golden@1/stage 2: covered_by",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "golden@1/stage 2: corroborate_with",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "golden@1/stage 3: needed",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "golden@1/stage 3: topic",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "golden@1/stage 3: assertion",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "golden@1/stage 3: ask",
+          "result": "met",
+          "counts": "1 case: 1 within the spread"
+        },
+        {
+          "judge": "golden@1/stage 3: nothing extra",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "golden@1/stage 4: not_assessed",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "numbers@1/cited values",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "numbers@1/as written",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "question-form@1/one question mark",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "question-form@1/at most three per item",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "question-form@1/names its rows",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "wording@1/size words",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "wording@1/conclusions",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "wording@1/stream notes without amounts",
+          "result": "met",
+          "counts": "1 case: 1 within the spread"
+        },
+        {
+          "judge": "requests@1/corroborate_with of a change",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "requests@1/no document numbers",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "understanding@1",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "within the spread"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "understanding@1/format",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "within the spread"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "understanding@1/rows",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "understanding@1/streams",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "understanding@1/changes",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "understanding@1/questions",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "understanding@1/numbers",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "understanding@1/key: streams",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "understanding@1/key: coverage",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "understanding@1/key: questions",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "golden@1",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "golden@1/stage 1: rows",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "golden@1/stage 1: grouping",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "golden@1/stage 1: fields",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "golden@1/stage 1: unexpected users",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "golden@1/stage 2: threshold",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "golden@1/stage 2: coverage",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "within the spread"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "golden@1/stage 2: covered_by",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "golden@1/stage 2: corroborate_with",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "golden@1/stage 3: needed",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "golden@1/stage 3: topic",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "golden@1/stage 3: assertion",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "golden@1/stage 3: ask",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "within the spread"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "golden@1/stage 3: nothing extra",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "golden@1/stage 4: not_assessed",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "numbers@1",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "numbers@1/cited values",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "numbers@1/as written",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "question-form@1",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "question-form@1/one question mark",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "question-form@1/at most three per item",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "question-form@1/names its rows",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "wording@1",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "within the spread"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "wording@1/size words",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "wording@1/conclusions",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "wording@1/stream notes without amounts",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "within the spread"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "requests@1",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "requests@1/corroborate_with of a change",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "requests@1/no document numbers",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "understanding@1",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "understanding@1",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 1,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "understanding@1/format",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "understanding@1/format",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 1,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "understanding@1/rows",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "understanding@1/rows",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "understanding@1/streams",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "understanding@1/streams",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "understanding@1/changes",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "understanding@1/changes",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "understanding@1/questions",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "understanding@1/questions",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "understanding@1/numbers",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "understanding@1/numbers",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "understanding@1/key: streams",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "understanding@1/key: streams",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "understanding@1/key: coverage",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "understanding@1/key: coverage",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "understanding@1/key: questions",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "understanding@1/key: questions",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "golden@1",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "golden@1",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "golden@1/stage 1: rows",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "golden@1/stage 1: rows",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "golden@1/stage 1: grouping",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "golden@1/stage 1: grouping",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "golden@1/stage 1: fields",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "golden@1/stage 1: fields",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "golden@1/stage 1: unexpected users",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "golden@1/stage 1: unexpected users",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "golden@1/stage 2: threshold",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "golden@1/stage 2: threshold",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "golden@1/stage 2: coverage",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "golden@1/stage 2: coverage",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 1,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "golden@1/stage 2: covered_by",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "golden@1/stage 2: covered_by",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "golden@1/stage 2: corroborate_with",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "golden@1/stage 2: corroborate_with",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "golden@1/stage 3: needed",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "golden@1/stage 3: needed",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "golden@1/stage 3: topic",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "golden@1/stage 3: topic",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "golden@1/stage 3: assertion",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "golden@1/stage 3: assertion",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "golden@1/stage 3: ask",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "golden@1/stage 3: ask",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 1,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "golden@1/stage 3: nothing extra",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "golden@1/stage 3: nothing extra",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "judge": "golden@1/stage 4: not_assessed",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "judge": "golden@1/stage 4: not_assessed",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "judge": "numbers@1",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 1,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "judge": "numbers@1",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "judge": "numbers@1/cited values",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 1,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "judge": "numbers@1/cited values",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "judge": "numbers@1/as written",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 1,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "judge": "numbers@1/as written",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "judge": "question-form@1",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 1,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "judge": "question-form@1",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "judge": "question-form@1/one question mark",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "judge": "question-form@1/one question mark",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "judge": "question-form@1/at most three per item",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "judge": "question-form@1/at most three per item",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "judge": "question-form@1/names its rows",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 1,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "judge": "question-form@1/names its rows",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "judge": "wording@1",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "judge": "wording@1",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 1,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "judge": "wording@1/size words",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "judge": "wording@1/size words",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "judge": "wording@1/conclusions",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "judge": "wording@1/conclusions",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "judge": "wording@1/stream notes without amounts",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "judge": "wording@1/stream notes without amounts",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 1,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "judge": "requests@1",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "judge": "requests@1",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "judge": "requests@1/corroborate_with of a change",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "judge": "requests@1/corroborate_with of a change",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "judge": "requests@1/no document numbers",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "judge": "requests@1/no document numbers",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    }
+  ],
+  "cases": [
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1",
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "FAIL"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/format",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/format",
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "FAIL"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/rows",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/rows",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/streams",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/streams",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/changes",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/changes",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/questions",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/questions",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/numbers",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/numbers",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/key: streams",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/key: streams",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/key: coverage",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/key: coverage",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/key: questions",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "understanding@1/key: questions",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 1: rows",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 1: rows",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 1: grouping",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 1: grouping",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 1: fields",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 1: fields",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 1: unexpected users",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 1: unexpected users",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 2: threshold",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 2: threshold",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 2: coverage",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 2: coverage",
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 2: covered_by",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 2: covered_by",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 2: corroborate_with",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 2: corroborate_with",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: needed",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: needed",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: topic",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: topic",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: assertion",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: assertion",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: ask",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: ask",
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: nothing extra",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 3: nothing extra",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 4: not_assessed",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-checks@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "golden@1/stage 4: not_assessed",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "numbers@1",
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "FAIL"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "numbers@1",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "numbers@1/cited values",
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "FAIL"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "numbers@1/cited values",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "numbers@1/as written",
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "numbers@1/as written",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@1",
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@1",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@1/one question mark",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@1/one question mark",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@1/at most three per item",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@1/at most three per item",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@1/names its rows",
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@1/names its rows",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1",
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1/size words",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1/size words",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1/conclusions",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1/conclusions",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1/stream notes without amounts",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1/stream notes without amounts",
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "FAIL"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "requests@1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "requests@1",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "requests@1/corroborate_with of a change",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "requests@1/corroborate_with of a change",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "requests@1/no document numbers",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS"
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-rules@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "requests@1/no document numbers",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS"
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS"
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "NOT JUDGEABLE"
+        }
+      ],
+      "missing": 0
+    }
+  ],
+  "missing": [
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, understanding@1/rows: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, understanding@1/streams: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, understanding@1/changes: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, understanding@1/questions: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, understanding@1/numbers: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, understanding@1/key: streams: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, understanding@1/key: coverage: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, understanding@1/key: questions: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, golden@1: 0 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, golden@1/stage 1: rows: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, golden@1/stage 1: grouping: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, golden@1/stage 1: fields: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, golden@1/stage 1: unexpected users: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, golden@1/stage 2: threshold: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, golden@1/stage 2: coverage: 1 of 2  mixed: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, golden@1/stage 2: covered_by: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, golden@1/stage 2: corroborate_with: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, golden@1/stage 3: needed: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, golden@1/stage 3: topic: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, golden@1/stage 3: assertion: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, golden@1/stage 3: ask: 1 of 2  mixed: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, golden@1/stage 3: nothing extra: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-checks@1, haiku, ap-fictitious-vendor-fy25@10, golden@1/stage 4: not_assessed: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-rules@1, haiku, ap-fictitious-vendor-fy25@10, numbers@1: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-rules@1, haiku, ap-fictitious-vendor-fy25@10, numbers@1/cited values: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-rules@1, haiku, ap-fictitious-vendor-fy25@10, numbers@1/as written: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-rules@1, haiku, ap-fictitious-vendor-fy25@10, question-form@1: 0 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-rules@1, haiku, ap-fictitious-vendor-fy25@10, question-form@1/one question mark: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-rules@1, haiku, ap-fictitious-vendor-fy25@10, question-form@1/at most three per item: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-rules@1, haiku, ap-fictitious-vendor-fy25@10, question-form@1/names its rows: 0 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-rules@1, haiku, ap-fictitious-vendor-fy25@10, wording@1: 1 of 2  mixed: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-rules@1, haiku, ap-fictitious-vendor-fy25@10, wording@1/size words: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-rules@1, haiku, ap-fictitious-vendor-fy25@10, wording@1/conclusions: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-rules@1, haiku, ap-fictitious-vendor-fy25@10, wording@1/stream notes without amounts: 1 of 2  mixed: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-rules@1, haiku, ap-fictitious-vendor-fy25@10, requests@1: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-rules@1, haiku, ap-fictitious-vendor-fy25@10, requests@1/corroborate_with of a change: 2 of 2  incomplete: 1 NOT JUDGEABLE",
+    "ap-understanding-haiku-compare-rules@1, haiku, ap-fictitious-vendor-fy25@10, requests@1/no document numbers: 2 of 2  incomplete: 1 NOT JUDGEABLE"
+  ]
+}

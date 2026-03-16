@@ -1,0 +1,24 @@
+run: 20251126T021459Z-72092a
+manifest: ap-understanding-scripted@11
+repeat:
+  experiment: ap-understanding-scripted-compare@1
+  arm: planted
+  number: 2
+sut:
+  system: je-understanding@3.3
+  model: scripted@17
+  engine: phased@0.18.0
+  environment: local
+testset: ap-understanding@3.2
+cases:
+- ap-fictitious-vendor-fy25@10
+runner: runner@0.6.1
+python: python@3.12.11
+execution:
+  status: completed
+  started: '2025-11-26T02:14:59Z'
+  ended: '2025-11-26T02:14:59Z'
+  phases:
+  - case: ap-fictitious-vendor-fy25@10
+    phase: understanding
+    seconds: 0.0

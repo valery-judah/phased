@@ -1,0 +1,15 @@
+# Model config: Haiku 5.5, the smallest current Claude model, through Claude Code.
+# 3 is 2 with its comments corrected; same settings.
+# 2 raised effort to medium, for je-streams@2.0.
+kind: model
+id: haiku-5.5-claude-code
+version: "3"
+
+api: claude-code            # one isolated `claude -p` call per phase, on this machine
+command: claude
+model: claude-haiku-5-5
+# At medium it thought for about 15,700 tokens on je-streams@3.1, whose limit is 16,000,
+# so some answers were cut off (docs/workstreams/ws001_prompt_refactor.md, section 6.8).
+effort: medium              # thinks more than low, for multi-step trend deduction
+timeout_seconds: 600
+# No key: it uses this machine's Claude Code login. Claude Code has no temperature.

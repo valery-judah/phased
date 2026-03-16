@@ -1,0 +1,23 @@
+# Experiment: two scripted answers of je-understanding@3.3 on the same case, to try the
+# comparison of two arms (docs/evaluation/analysis.md, "A comparison").
+# No model call. The arms differ in the model config only, so in the answer each holds.
+kind: experiment
+id: ap-understanding-scripted-compare
+version: "1"
+
+# The question in the five parts of the goal template
+# (docs/evaluation/experiment-model.md, "The basis in empirical research methods"):
+#   object of study: the analysis's comparison of two arms
+#   purpose:         evaluate
+#   quality focus:   it reports the differences known to be between the two answers:
+#                    `as written` kept by the reference only, and no rule lost
+#   perspective:     the builders of the evaluation
+#   context:         two scripted answers of je-understanding@3.3 to
+#                    ap-fictitious-vendor-fy25@10, in 3 runs of each arm, no model call
+question: Does the reference answer keep the rule `as written`, which the first Sonnet answer breaks, and break no rule that answer keeps?
+arms:
+  # scripted@17: the first Sonnet answer, with a fault planted for each LLM judge
+  planted: ap-understanding-scripted@11
+  # scripted@15: the reference answer
+  reference: ap-understanding-scripted@10
+repeat: 3  # a scripted answer never varies; 3 so that each case summary has repeats

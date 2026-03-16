@@ -1,0 +1,13 @@
+# Test set: simulated Acquisition and payment cycle cases with a context and the view
+# `combinations`, for je-understanding.
+# 1.2 has version 3 of the case: its vendors.json puts the vendors in the vendor master
+# file, where version 2 put them in the accounts payable master file. The bundle and the
+# answer key are the same, and no system or check reads vendors.json yet, so a run sends
+# the same message as on 1.1.
+kind: testset
+id: ap-understanding
+version: "1.2"
+designed_by: claude
+
+cases:
+  - ap-fictitious-vendor-fy25@3   # a known new contract, a staff cut, an uncovered rise

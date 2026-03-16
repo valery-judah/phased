@@ -1,0 +1,36 @@
+# Lets the runner install the engine from this folder (execution/runner/pyproject.toml, tool.uv.sources).
+[project]
+name = "phased"
+version = "0.20.0"
+requires-python = ">=3.11"
+dependencies = ["artifacts", "jsonschema>=4", "pydantic>=2,<3"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["phased"]
+
+[dependency-groups]
+# pyyaml for the tests, which read the systems of the registry
+dev = ["pyright>=1.1.408", "pytest>=8.4.0", "pyyaml>=6,<7"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.pyright]
+pythonVersion = "3.11"
+venvPath = "."
+venv = ".venv"
+# standard until phased.py is typed for strict, which takes a new version of the engine
+typeCheckingMode = "standard"
+reportMissingTypeStubs = false
+reportUnnecessaryTypeIgnoreComment = "warning"
+# the toolkit, whose editable install pyright can't follow
+extraPaths = ["../artifacts"]
+
+[tool.uv.sources]
+artifacts = { path = "../artifacts", editable = true }

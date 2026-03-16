@@ -1,0 +1,132 @@
+# Output schema: the JSON answer of je-streams@3.0 (streams@3.0).
+# Adds a debit or credit `direction`, short `inference_notes` in place of the long
+# `linked_by`, and ISA 315 scoping tags on each client question (`related_streams`,
+# `audit_focus`). Inlined without $ref.
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Transaction streams and ISA 315 scoping inquiries (transaction-streams@2)
+type: object
+additionalProperties: false
+required: [streams, questions]
+
+properties:
+  streams:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - source
+        - preparer
+        - other_side_account
+        - posting_pattern
+        - direction
+        - totals_view
+        - months
+        - amount
+        - entries
+        - status
+        - inference_notes
+      properties:
+        id:
+          type: string
+          pattern: "^S[1-9][0-9]*$"
+        source:
+          type: string
+          minLength: 1
+        preparer:
+          type: string
+          minLength: 1
+        other_side_account:
+          type: string
+          minLength: 1
+        posting_pattern:
+          type: string
+          minLength: 1
+        direction:
+          type: string
+          enum: [debit, credit]
+        totals_view:
+          type: string
+          enum: [sources, posting_patterns]
+        months:
+          type: object
+          additionalProperties: false
+          required: [current, prior]
+          properties:
+            current:
+              oneOf:
+                - type: string
+                  const: all
+                - type: array
+                  uniqueItems: true
+                  items:
+                    type: string
+                    enum: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+            prior:
+              oneOf:
+                - type: string
+                  const: all
+                - type: array
+                  uniqueItems: true
+                  items:
+                    type: string
+                    enum: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+        amount:
+          type: object
+          additionalProperties: false
+          required: [current, prior]
+          properties:
+            current:
+              type: [number, "null"]
+            prior:
+              type: [number, "null"]
+        entries:
+          type: object
+          additionalProperties: false
+          required: [current, prior]
+          properties:
+            current:
+              type: [integer, "null"]
+            prior:
+              type: [integer, "null"]
+        status:
+          type: string
+          enum: [unchanged, changed, started, stopped]
+        inference_notes:
+          type: string
+          minLength: 1
+
+  questions:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [stream, related_streams, audit_focus, question]
+      properties:
+        stream:
+          type: string
+          pattern: "^S[1-9][0-9]*$"
+        related_streams:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            pattern: "^S[1-9][0-9]*$"
+        audit_focus:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: string
+            enum:
+              - process_and_controls
+              - period_change
+              - cutoff
+              - classification
+              - completeness
+              - accrual_reversal
+        question:
+          type: string
+          minLength: 1

@@ -1,0 +1,13 @@
+# Judging manifest: building an evaluator. The record with planted faults, listed by its
+# folder in runs/, judged by understanding-rules@2. 3 is 2 with question-form@2, whose
+# `open question first` reads the opening of each change's first question with no
+# model. No model call.
+kind: judging
+id: ap-understanding-planted-faults-rules
+version: "3"
+
+environment: local  # every record must name it
+records:
+  - ap-understanding-planted-faults
+evaluators: understanding-rules@2
+question: Does open question first fail planted fault 1, and no other change?

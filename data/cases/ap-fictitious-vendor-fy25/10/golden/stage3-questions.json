@@ -1,0 +1,49 @@
+{
+  "prompt": "understanding@3.2, Stage 3: questions",
+  "made_by": "code",
+  "needed": [
+    {
+      "reason": "change not covered",
+      "about": ["SP1", "AE1"],
+      "required": ["SP1"],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner"
+    },
+    {
+      "reason": "change not covered",
+      "about": ["SP4", "K1"],
+      "required": ["SP4", "K1"],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner"
+    },
+    {
+      "reason": "unexpected posting users",
+      "about": ["U1", "U3", "PS3"],
+      "required": ["U1", "U3", "PS3"],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "process_owner"
+    },
+    {
+      "reason": "automated posting user did not post",
+      "about": ["PS3", "USR1"],
+      "required": ["PS3", "USR1"],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "system_owner"
+    },
+    {
+      "reason": "access or control changed",
+      "about": ["K2", "CTL2", "U1", "U4"],
+      "required": ["K2", "CTL2", "U1", "U4"],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "management"
+    }
+  ],
+  "not_needed": [
+    {"ref": "SP6", "why": "a row of payments: the questions on SP1, SP4 are enough"}
+  ]
+}

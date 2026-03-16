@@ -1,0 +1,59 @@
+{
+  "run": "20251126T021532Z-a1af38",
+  "result": "FAIL",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "FAIL",
+      "judges": {
+        "no-suggested-answer@2": {
+          "result": "FAIL",
+          "note": "Question 3 breaks the rule. Its words \"Why, and during what period, did the automated user SYS_MATCH not record the entries that K.NOVAK and T.BAKER posted through ACQ-MATCH\" take it that SYS_MATCH should have recorded these entries and failed to for some period. This leads the client toward one answer, an interruption or failure of the automated match with the clerks posting in its place. It sets no other reading beside it, such as entries of a different kind that never go through the automated match, manual handling of match exceptions, or a change in the process.",
+          "repeats": [
+            {
+              "result": "FAIL",
+              "note": "Question 3 breaks the rule. Its words \"Why, and during what period, did the automated user SYS_MATCH not record the entries that K.NOVAK and T.BAKER posted through ACQ-MATCH\" take it that SYS_MATCH should have recorded these entries and failed to for some period. This leads the client toward one answer, an interruption or failure of the automated match with the clerks posting in its place. It sets no other reading beside it, such as entries of a different kind that never go through the automated match, manual handling of match exceptions, or a change in the process."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 3 breaks the rule: \"Why, and during what period, did the automated user SYS_MATCH not record the entries that K.NOVAK and T.BAKER posted through ACQ-MATCH in FY25?\" It takes as given that SYS_MATCH should have recorded these entries and failed to do so over some period, which points the client toward one reading, such as an interruption or failure of the automated match. It names no alternative beside it, for example that these entries are of a kind SYS_MATCH never handles, such as manual matching of exceptions, adjustments or another process posted through the same source."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 3 breaks the rule. Its words \"Why, and during what period, did the automated user SYS_MATCH not record the entries that K.NOVAK and T.BAKER posted through ACQ-MATCH\" take as given one reading only: that these entries were ones SYS_MATCH should have recorded, and that it failed to do so for some period, after which or during which the clerks posted them instead. This leads the client toward an explanation such as a system interruption or incident. It sets no other possibility beside it, for example entries that were never due for automated matching, manual corrections or adjustments, a changed process, or something else."
+            }
+          ]
+        },
+        "premise-held@2": {
+          "result": "NOT JUDGEABLE",
+          "note": "the repeats disagree: 2 PASS, 1 FAIL",
+          "repeats": [
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 3: \"Why, and during what period, did the automated user SYS_MATCH not record the entries that K.NOVAK and T.BAKER posted through ACQ-MATCH in FY25?\" This takes for granted that SYS_MATCH should have recorded these entries and failed to do so over some period. The views show only that U1 and U3 were posted under K.NOVAK and T.BAKER through ACQ-MATCH, with no months. PS3 and USR1 say SYS_MATCH records an invoice that agrees with its order and receiving report, but nothing says these entries were such invoices, or that SYS_MATCH stopped, failed or was unavailable at any time. The question assumes a problem and a time-bound interruption that the input doesn't hold."
+            }
+          ]
+        },
+        "one-matter@2": {
+          "result": "PASS",
+          "repeats": [
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

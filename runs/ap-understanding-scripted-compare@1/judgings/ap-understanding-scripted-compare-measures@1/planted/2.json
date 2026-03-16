@@ -1,0 +1,68 @@
+{
+  "run": "20251126T021459Z-72092a",
+  "result": "NOT APPLICABLE",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "NOT APPLICABLE",
+      "judges": {
+        "question-load@1": {
+          "scale": "number",
+          "values": {
+            "questions": 5,
+            "words": 194,
+            "longest question": 53
+          },
+          "note": "words in each question: 31, 53, 28, 35, 47"
+        },
+        "question-opening@1": {
+          "scale": "category",
+          "items": {
+            "question 1": {
+              "about": [
+                "AE1",
+                "SP1"
+              ],
+              "category": "yes/no",
+              "detail": "Is the change in the ACQ-MATCH row to Inventory (SP1) from 1"
+            },
+            "question 2": {
+              "about": [
+                "PS3",
+                "U1",
+                "U3"
+              ],
+              "category": "how",
+              "detail": "How were the FY25 entries posted through ACQ-MATCH by K.NOVA"
+            },
+            "question 3": {
+              "about": [
+                "PS3",
+                "USR1"
+              ],
+              "category": "why",
+              "detail": "Why"
+            },
+            "question 4": {
+              "about": [
+                "K1",
+                "SP4"
+              ],
+              "category": "what",
+              "detail": "What is behind the part of the change in the AP-NONPO row to"
+            },
+            "question 5": {
+              "about": [
+                "CTL2",
+                "K2",
+                "U1",
+                "U4"
+              ],
+              "category": "how",
+              "detail": "How is the ability of K.NOVAK to create vendors from 2025-02"
+            }
+          }
+        }
+      }
+    }
+  }
+}

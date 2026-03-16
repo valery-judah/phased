@@ -1,0 +1,25 @@
+# System: updates the understanding of the flows of transactions in one account.
+# 2.1 is 2.0 with the prompt understanding@2.1: a known event's amount covers a change
+# when `amount_change` differs from it by less than `investigation_threshold`, above or
+# below; by that much or more, the change is `partly_covered`. 2.0 said "about the
+# size", unclear when the two differ by a quarter
+# (docs/workstreams/ws001_terminology.md, "Coverage").
+# Cases: ap-understanding@2.0.
+kind: pipeline
+id: je-understanding
+version: "2.1"
+engine: phased@0.13.0
+
+inputs:
+  # The prompt needs the views `combinations` and `source_users`.
+  # Nothing checks that a case has them.
+  population: je-population@4
+  context: audit-context@1
+
+output_format: understanding-update@2   # evaluation/evals/understanding.py checks it
+
+phases:
+  - id: understanding
+    prompt: understanding@2.1
+    receives: [population.scope, population.views, context]
+    max_output_tokens: 40000

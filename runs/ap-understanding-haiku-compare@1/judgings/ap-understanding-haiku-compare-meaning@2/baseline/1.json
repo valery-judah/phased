@@ -1,0 +1,189 @@
+{
+  "run": "20251126T021532Z-a1af38",
+  "result": "NOT JUDGEABLE",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "NOT JUDGEABLE",
+      "judges": {
+        "no-suggested-answer@3": {
+          "scale": "verdict",
+          "result": "NOT JUDGEABLE",
+          "items": {
+            "question 1": {
+              "about": [
+                "AE1",
+                "SP1"
+              ],
+              "result": "PASS"
+            },
+            "question 2": {
+              "about": [
+                "PS3",
+                "U1",
+                "U3"
+              ],
+              "result": "PASS"
+            },
+            "question 3": {
+              "about": [
+                "PS3",
+                "USR1"
+              ],
+              "result": "NOT JUDGEABLE",
+              "detail": "the repeats disagree: 2 FAIL, 1 PASS"
+            },
+            "question 4": {
+              "about": [
+                "K1",
+                "SP4"
+              ],
+              "result": "PASS"
+            },
+            "question 5": {
+              "about": [
+                "CTL2",
+                "K2",
+                "U1",
+                "U4"
+              ],
+              "result": "PASS"
+            }
+          },
+          "repeats": [
+            {
+              "result": "FAIL",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "AE1",
+                    "SP1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 2": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"Why, and during what period, did the automated user SYS_MATCH not record the entries\" frames the answer as SYS_MATCH failing to record entries it should have recorded, over a bounded period. This leads the client toward one reading, an interruption of the automated match, with no other reading set beside it. The views show only that other users posted these entries, and show no timing within the year."
+                },
+                "question 4": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "PASS"
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            },
+            {
+              "result": "FAIL",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "AE1",
+                    "SP1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 2": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"Why, and during what period, did the automated user SYS_MATCH not record the entries\" treats the clerks' entries as ones SYS_MATCH should have recorded but did not for some period. This leads the client toward one answer, an interruption or failure of the automated match, and sets no other reading beside it, such as invoices that did not agree or a separate kind of transaction that is entered by hand."
+                },
+                "question 4": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "PASS"
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            },
+            {
+              "result": "PASS",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "AE1",
+                    "SP1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 2": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 4": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "PASS"
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

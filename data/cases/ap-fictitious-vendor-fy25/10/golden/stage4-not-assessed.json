@@ -1,0 +1,31 @@
+{
+  "prompt": "understanding@3.2, Stage 4: not_assessed",
+  "made_by": "hand",
+  "must_cover": [
+    {
+      "topic": "vendors",
+      "why": "the views hold no vendors",
+      "words": ["vendor"]
+    },
+    {
+      "topic": "source documents",
+      "why": "the views hold no source documents",
+      "words": ["document", "invoice", "receiving report", "contract"]
+    },
+    {
+      "topic": "approvals",
+      "why": "the views do not show who approved an entry",
+      "words": ["approv"]
+    },
+    {
+      "topic": "timing on source_users",
+      "why": "source_users does not show when within the year its rows posted",
+      "words": ["when", "timing", "month", "date"]
+    },
+    {
+      "topic": "completeness",
+      "why": "nothing says the population is complete and reconciles to the trial balance",
+      "words": ["complete", "reconcil", "trial balance"]
+    }
+  ]
+}

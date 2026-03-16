@@ -1,0 +1,21 @@
+# Moved on 2025-11-25 from runs/ap-understanding-sonnet-repeat@1/20251125T175557Z-176ebc/ to the layout of runner@0.3.0,
+# and its fields put in that layout's groups. runner@0.2.0 kept no times: `started` is the run id's.
+run: 20251125T175557Z-176ebc
+manifest: ap-understanding-sonnet-claude-code@11
+repeat:
+  experiment: ap-understanding-sonnet-repeat@1
+  arm: baseline
+  number: 1
+sut:
+  system: je-understanding@3.3
+  model: sonnet-5.5-claude-code@2
+  engine: phased@0.17.0
+  environment: local
+testset: ap-understanding@3.2
+cases:
+- ap-fictitious-vendor-fy25@10
+runner: runner@0.2.0
+python: python@3.12.11
+execution:
+  status: completed
+  started: '2025-11-25T17:55:57Z'

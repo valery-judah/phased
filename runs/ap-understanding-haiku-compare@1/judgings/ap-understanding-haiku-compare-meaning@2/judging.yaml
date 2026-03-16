@@ -1,0 +1,60 @@
+judging: ap-understanding-haiku-compare-meaning@2
+environment: local
+records: ap-understanding-haiku-compare@1
+evaluator_set: understanding-meaning@4
+evaluators:
+- evaluator: no-suggested-answer@3
+  model: sonnet-5.5-claude-code@2
+  repeat: 3
+runs:
+- run: 20251126T021532Z-a1af38
+  record: baseline/1
+  system: je-understanding@3.3
+  repeat:
+    experiment: ap-understanding-haiku-compare@1
+    arm: baseline
+    number: 1
+- run: 20251126T021712Z-7d866d
+  record: baseline/2
+  system: je-understanding@3.3
+  repeat:
+    experiment: ap-understanding-haiku-compare@1
+    arm: baseline
+    number: 2
+- run: 20251126T021851Z-49e426
+  record: baseline/3
+  system: je-understanding@3.3
+  repeat:
+    experiment: ap-understanding-haiku-compare@1
+    arm: baseline
+    number: 3
+- run: 20251126T021613Z-7a1c1a
+  record: haiku/1
+  system: je-understanding@3.3
+  repeat:
+    experiment: ap-understanding-haiku-compare@1
+    arm: haiku
+    number: 1
+- run: 20251126T021756Z-814d67
+  record: haiku/2
+  system: je-understanding@3.3
+  repeat:
+    experiment: ap-understanding-haiku-compare@1
+    arm: haiku
+    number: 2
+- run: 20251126T021934Z-9d9f22
+  record: haiku/3
+  system: je-understanding@3.3
+  repeat:
+    experiment: ap-understanding-haiku-compare@1
+    arm: haiku
+    number: 3
+gives:
+  no-suggested-answer@3:
+    scale: verdict
+evals: evals@0.14.0
+python: python@3.12.11
+execution:
+  status: completed
+  started: '2025-11-26T10:03:43Z'
+  ended: '2025-11-26T10:09:02Z'

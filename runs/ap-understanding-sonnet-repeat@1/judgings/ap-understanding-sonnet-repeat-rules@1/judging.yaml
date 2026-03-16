@@ -1,0 +1,37 @@
+judging: ap-understanding-sonnet-repeat-rules@1
+environment: local
+records: ap-understanding-sonnet-repeat@1
+evaluator_set: understanding-rules@1
+evaluators:
+- evaluator: numbers@1
+- evaluator: question-form@1
+- evaluator: wording@1
+- evaluator: requests@1
+runs:
+- run: 20251125T175557Z-176ebc
+  record: baseline/1
+  system: je-understanding@3.3
+  repeat:
+    experiment: ap-understanding-sonnet-repeat@1
+    arm: baseline
+    number: 1
+- run: 20251125T175644Z-b52223
+  record: baseline/2
+  system: je-understanding@3.3
+  repeat:
+    experiment: ap-understanding-sonnet-repeat@1
+    arm: baseline
+    number: 2
+- run: 20251125T175732Z-eb772b
+  record: baseline/3
+  system: je-understanding@3.3
+  repeat:
+    experiment: ap-understanding-sonnet-repeat@1
+    arm: baseline
+    number: 3
+evals: evals@0.7.0
+python: python@3.12.11
+execution:
+  status: completed
+  started: '2025-11-26T01:17:01Z'
+  ended: '2025-11-26T01:17:01Z'

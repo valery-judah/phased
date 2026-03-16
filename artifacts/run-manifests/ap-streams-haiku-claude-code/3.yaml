@@ -1,0 +1,9 @@
+# Run manifest: 3 is 2 with je-streams@2.1 (max_output_tokens: 16000, streams@2.1).
+kind: run
+id: ap-streams-haiku-claude-code
+version: "3"
+
+environment: local
+system: je-streams@2.1
+model: haiku-5.5-claude-code@2      # effort: medium
+testset: ap-streams@1.0

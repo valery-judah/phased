@@ -1,0 +1,8 @@
+# Model config: no model call; each phase answers with 9/<case>@<version>/<phase>.json.
+# 9 holds the reference answer of je-understanding@1.2 for ap-understanding@1.4 (version
+# 5 of the case), in understanding-update@1: the answer of 7 with the numbers of C4 and
+# C8 of version 5. The context and the rows are the same, so no other text changes.
+kind: model
+id: scripted
+version: "9"
+api: scripted

@@ -1,0 +1,262 @@
+{
+  "run": "20251126T021459Z-a0a871",
+  "result": "PASS",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "PASS",
+      "judges": {
+        "numbers@1": {
+          "scale": "verdict",
+          "result": "PASS",
+          "checks": {
+            "cited values": {
+              "result": "PASS",
+              "detail": "every number is a cell or a stated number of what its item names"
+            },
+            "as written": {
+              "result": "PASS",
+              "detail": "every number is written as in its cell or the context"
+            }
+          }
+        },
+        "question-form@2": {
+          "scale": "verdict",
+          "result": "PASS",
+          "checks": {
+            "one question mark": {
+              "result": "PASS",
+              "detail": "each of the 5 questions ends with its only question mark",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "AE1",
+                    "SP1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 2": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "PASS"
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 4": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            },
+            "at most three per item": {
+              "result": "PASS",
+              "detail": "no row or item is in more than three questions",
+              "items": {
+                "SP1": {
+                  "about": [
+                    "SP1"
+                  ],
+                  "result": "PASS",
+                  "detail": "in 1 questions"
+                },
+                "AE1": {
+                  "about": [
+                    "AE1"
+                  ],
+                  "result": "PASS",
+                  "detail": "in 1 questions"
+                },
+                "SP4": {
+                  "about": [
+                    "SP4"
+                  ],
+                  "result": "PASS",
+                  "detail": "in 1 questions"
+                },
+                "K1": {
+                  "about": [
+                    "K1"
+                  ],
+                  "result": "PASS",
+                  "detail": "in 1 questions"
+                },
+                "U3": {
+                  "about": [
+                    "U3"
+                  ],
+                  "result": "PASS",
+                  "detail": "in 1 questions"
+                },
+                "U1": {
+                  "about": [
+                    "U1"
+                  ],
+                  "result": "PASS",
+                  "detail": "in 2 questions"
+                },
+                "PS3": {
+                  "about": [
+                    "PS3"
+                  ],
+                  "result": "PASS",
+                  "detail": "in 2 questions"
+                },
+                "USR1": {
+                  "about": [
+                    "USR1"
+                  ],
+                  "result": "PASS",
+                  "detail": "in 1 questions"
+                },
+                "K2": {
+                  "about": [
+                    "K2"
+                  ],
+                  "result": "PASS",
+                  "detail": "in 1 questions"
+                },
+                "CTL2": {
+                  "about": [
+                    "CTL2"
+                  ],
+                  "result": "PASS",
+                  "detail": "in 1 questions"
+                },
+                "U4": {
+                  "about": [
+                    "U4"
+                  ],
+                  "result": "PASS",
+                  "detail": "in 1 questions"
+                }
+              }
+            },
+            "names its rows": {
+              "result": "PASS",
+              "detail": "each row of an about is named by its source, user and a cell",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "AE1",
+                    "SP1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 2": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "PASS"
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 4": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "NOT APPLICABLE",
+                  "detail": "its about names no row"
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            },
+            "open question first": {
+              "result": "PASS",
+              "detail": "the first question on each change is an open question",
+              "items": {
+                "change SP1": {
+                  "about": [
+                    "SP1"
+                  ],
+                  "result": "PASS",
+                  "detail": "question 1 opens what: 'What is behind the 1652032 rise in ACQ-M'"
+                },
+                "change SP4": {
+                  "about": [
+                    "SP4"
+                  ],
+                  "result": "PASS",
+                  "detail": "question 2 opens what: 'what is behind the 387656 rise in AP-NON'"
+                },
+                "change SP6": {
+                  "about": [
+                    "SP6"
+                  ],
+                  "result": "NOT APPLICABLE",
+                  "detail": "no question is on it"
+                }
+              }
+            }
+          }
+        },
+        "wording@1": {
+          "scale": "verdict",
+          "result": "PASS",
+          "checks": {
+            "size words": {
+              "result": "PASS",
+              "detail": "no amount or change is given a size"
+            },
+            "conclusions": {
+              "result": "PASS",
+              "detail": "no word of an audit conclusion"
+            },
+            "stream notes without amounts": {
+              "result": "PASS",
+              "detail": "no stream note names an amount or amount_change"
+            }
+          }
+        },
+        "requests@1": {
+          "scale": "verdict",
+          "result": "PASS",
+          "checks": {
+            "corroborate_with of a change": {
+              "result": "PASS",
+              "detail": "a corroborate_with exactly where covered_by names a known event"
+            },
+            "no document numbers": {
+              "result": "PASS",
+              "detail": "none of the 6 requests names a document number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

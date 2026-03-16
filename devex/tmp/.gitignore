@@ -1,0 +1,3 @@
+# Track this folder, but none of the files in it
+*
+!.gitignore

@@ -1,0 +1,17 @@
+# Test set: a progression of Acquisition and payment cycle cases on Accounts payable,
+# keyed by events, for je-streams@3.4 and later.
+# 1.1 has version 2 of each case: the view preparers is named posting_users
+# (je-population@3), and the key preparer of events.yaml posting_user. The numbers and
+# the rows are as in version 1.
+kind: testset
+id: ap-streams
+version: "1.1"
+designed_by: copilot
+
+cases:
+  # Four streams: two unchanged, EDI-INVOICE started, DM-JOURNAL stopped.
+  - ap-minimal-fy25@2
+  # Recurring streams whose run-rate or volume + size change; two shared posting users.
+  - ap-changed-fy25@2
+  # One general journal source (MANUAL-JE) with three streams split by posting pattern.
+  - ap-multi-stream-fy25@2

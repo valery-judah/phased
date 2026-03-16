@@ -1,0 +1,100 @@
+{
+  "streams": [
+    {
+      "id": "S1",
+      "source": "CD-BATCH",
+      "preparer": "SYS_PAY",
+      "other_side_account": "Cash in bank",
+      "posting_pattern": "P1",
+      "direction": "debit",
+      "totals_view": "sources",
+      "months": { "current": "all", "prior": "all" },
+      "amount": { "current": 1320000, "prior": 960000 },
+      "entries": { "current": 12, "prior": 12 },
+      "status": "changed",
+      "inference_notes": "Shared preparer SYS_PAY in FY25 (2,220,000 across 14 entries) inferred from exact FY24 match (960,000, 12 entries); monthly cadence assumes equal entry sizes at the 110,000 FY25 and 80,000 FY24 trend baselines."
+    },
+    {
+      "id": "S2",
+      "source": "INS-VOUCHER",
+      "preparer": "M.PATEL",
+      "other_side_account": "Prepaid insurance",
+      "posting_pattern": "P2",
+      "direction": "credit",
+      "totals_view": "sources",
+      "months": { "current": ["Jan"], "prior": ["Jan"] },
+      "amount": { "current": 300000, "prior": 300000 },
+      "entries": { "current": 1, "prior": 1 },
+      "status": "unchanged",
+      "inference_notes": "Preparer M.PATEL is shared with S3 in both periods; Jan posting is inferred from the Jan trend cells (410,000 FY25, 380,000 FY24) sitting above each period's monthly baseline."
+    },
+    {
+      "id": "S3",
+      "source": "ACQ-POST",
+      "preparer": "M.PATEL",
+      "other_side_account": "Inventory",
+      "posting_pattern": "P3",
+      "direction": "credit",
+      "totals_view": "sources",
+      "months": { "current": ["Feb", "Jun", "Oct"], "prior": ["Mar", "Sep"] },
+      "amount": { "current": 1200000, "prior": 500000 },
+      "entries": { "current": 3, "prior": 2 },
+      "status": "changed",
+      "inference_notes": "Preparer M.PATEL is shared with S2 in both periods; Feb, Jun, Oct (510,000 each in FY25) and Mar, Sep (330,000 each in FY24) are inferred from trend assuming equal entry sizes."
+    },
+    {
+      "id": "S4",
+      "source": "EDI-FREIGHT",
+      "preparer": "SYS_PAY",
+      "other_side_account": "Freight and distribution expense",
+      "posting_pattern": "P4",
+      "direction": "credit",
+      "totals_view": "sources",
+      "months": { "current": ["May", "Nov"], "prior": [] },
+      "amount": { "current": 900000, "prior": null },
+      "entries": { "current": 2, "prior": null },
+      "status": "started",
+      "inference_notes": "Preparer SYS_PAY is shared with S1 in FY25; May and Nov months (560,000 each in FY25 trend) are inferred assuming equal entry sizes."
+    },
+    {
+      "id": "S5",
+      "source": "DM-REBATE",
+      "preparer": "L.GOMEZ",
+      "other_side_account": "Purchase returns and allowances",
+      "posting_pattern": "P5",
+      "direction": "debit",
+      "totals_view": "sources",
+      "months": { "current": [], "prior": ["Dec"] },
+      "amount": { "current": null, "prior": 680000 },
+      "entries": { "current": null, "prior": 1 },
+      "status": "stopped",
+      "inference_notes": "Source, preparer, other-side account, and P5 match directly in FY24; Dec posting is inferred from the Dec FY24 trend cell of 760,000 sitting above the 80,000 baseline."
+    }
+  ],
+  "questions": [
+    {
+      "stream": "S1",
+      "related_streams": ["S3"],
+      "audit_focus": ["period_change"],
+      "question": "CD-BATCH debited Accounts payable against Cash in bank for 1,320,000 across 12 entries in FY25 versus 960,000 across 12 entries in FY24. What drove the higher monthly cash disbursements across the same 12 runs, and does it align with the higher FY25 Inventory acquisitions under ACQ-POST (S3)?"
+    },
+    {
+      "stream": "S3",
+      "related_streams": ["S1"],
+      "audit_focus": ["period_change", "process_and_controls"],
+      "question": "ACQ-POST credited Accounts payable against Inventory for 1,200,000 across 3 entries in FY25 compared with 500,000 across 2 entries in FY24. What operational or supplier changes drove both the extra entry and the higher posting totals, and did purchasing or three-way match controls change?"
+    },
+    {
+      "stream": "S4",
+      "related_streams": [],
+      "audit_focus": ["process_and_controls", "period_change"],
+      "question": "EDI-FREIGHT credited Accounts payable against Freight and distribution expense for 900,000 across 2 FY25 entries with no FY24 activity. How is this new carrier EDI feed validated and approved (for example, against master rate agreements or dispatch records), and did it replace an earlier freight billing process?"
+    },
+    {
+      "stream": "S5",
+      "related_streams": [],
+      "audit_focus": ["completeness", "period_change"],
+      "question": "DM-REBATE debited Accounts payable against Purchase returns and allowances for 680,000 in 1 FY24 entry and had no FY25 activity. Did supplier return or rebate arrangements end in FY25, or were credits recorded through another source or netted against vendor invoices?"
+    }
+  ]
+}

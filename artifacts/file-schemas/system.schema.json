@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Generated from the type phased.System by `runner schemas`; do not edit.",
+  "title": "System",
+  "$defs": {
+    "Phase": {
+      "additionalProperties": false,
+      "description": "One model call: the prompt it sends, and what it receives.",
+      "properties": {
+        "id": {
+          "description": "lowercase letters, digits and '-', starting with a letter",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "prompt": {
+          "description": "A prompt, name@version, e.g. understanding@3.2: artifacts/registry/prompts/<name>/<version>.md. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0.",
+          "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+          "title": "Prompt",
+          "type": "string"
+        },
+        "receives": {
+          "description": "Names, in order: an input (`population`), a part of one (`context.objective`), or an\nearlier phase's answer (`streams`).",
+          "items": {
+            "description": "an input or a phase by name, then any parts of an input after '.', such as context.objective",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[A-Za-z0-9_-]+)*$",
+            "type": "string"
+          },
+          "title": "Receives",
+          "type": "array"
+        },
+        "max_output_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The most the model may write in this phase; the runner hands it to the model.",
+          "title": "Max Output Tokens"
+        }
+      },
+      "required": [
+        "id",
+        "prompt",
+        "receives"
+      ],
+      "title": "Phase",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A system's manifest (artifacts/registry/systems/<name>/<version>.yaml): what the pipeline\ndoes.\n\nIt never names the model, its settings, the environment or where files are.",
+  "properties": {
+    "kind": {
+      "const": "pipeline",
+      "title": "Kind",
+      "type": "string"
+    },
+    "id": {
+      "description": "The system's name: its folder in the registry.",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "description": "whole numbers separated by dots, such as 1, 1.2 or 0.11.0",
+      "pattern": "^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+      "title": "Version",
+      "type": "string"
+    },
+    "engine": {
+      "description": "The oldest engine that runs it, e.g. phased@0.13.0: that engine, or a newer version of it,\nruns it. The runner checks this before anything runs.",
+      "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+      "title": "Engine",
+      "type": "string"
+    },
+    "inputs": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "description": "A schema, name@version, e.g. je-population@5: artifacts/registry/schemas/<name>/<version>.yaml. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0.",
+                "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "propertyNames": {
+            "description": "lowercase letters, digits and '-', starting with a letter",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "items": {
+            "description": "lowercase letters, digits and '-', starting with a letter",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      ],
+      "description": "What each case supplies, and the schema each must match. A manifest that lists only names\n(`inputs: [population, context]`) names no schemas: None.",
+      "title": "Inputs"
+    },
+    "phases": {
+      "items": {
+        "$ref": "#/$defs/Phase"
+      },
+      "title": "Phases",
+      "type": "array"
+    },
+    "output_format": {
+      "anyOf": [
+        {
+          "description": "A schema, name@version, e.g. je-population@5: artifacts/registry/schemas/<name>/<version>.yaml. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0.",
+          "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The format of every answer. The engine doesn't check it: with it, the runner writes each\nanswer as .json, and the checks in evaluation/ validate it afterwards.",
+      "title": "Output Format"
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "version",
+    "engine",
+    "inputs",
+    "phases"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The run model, drawn</title>
+<style>
+:root {
+  --sans: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bg: #f7f6f2; --surface: #ffffff; --fg: #22211e; --muted: #6b6a64; --line: #d6d4cb; --line-strong: #8a8880;
+  --gray-fill: #f1efe8; --gray-stroke: #888780; --gray-text: #2c2c2a; --gray-sub: #5f5e5a;
+  --teal-fill: #e1f5ee; --teal-stroke: #0f6e56; --teal-text: #04342c; --teal-sub: #0f6e56;
+  --purple-fill: #eeedfe; --purple-stroke: #534ab7; --purple-text: #26215c; --purple-sub: #534ab7;
+  --coral-fill: #faece7; --coral-stroke: #993c1d; --coral-text: #4a1b0c; --coral-sub: #993c1d;
+  --code-bg: #f1efe8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1a18; --surface: #232320; --fg: #e8e6df; --muted: #a3a198; --line: #44443f; --line-strong: #8a8880;
+    --gray-fill: #2c2c2a; --gray-stroke: #888780; --gray-text: #f1efe8; --gray-sub: #b4b2a9;
+    --teal-fill: #085041; --teal-stroke: #5dcaa5; --teal-text: #e1f5ee; --teal-sub: #9fe1cb;
+    --purple-fill: #3c3489; --purple-stroke: #afa9ec; --purple-text: #eeedfe; --purple-sub: #cecbf6;
+    --coral-fill: #712b13; --coral-stroke: #f0997b; --coral-text: #faece7; --coral-sub: #f5c4b3;
+    --code-bg: #2c2c2a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1a1a18; --surface: #232320; --fg: #e8e6df; --muted: #a3a198; --line: #44443f; --line-strong: #8a8880;
+  --gray-fill: #2c2c2a; --gray-stroke: #888780; --gray-text: #f1efe8; --gray-sub: #b4b2a9;
+  --teal-fill: #085041; --teal-stroke: #5dcaa5; --teal-text: #e1f5ee; --teal-sub: #9fe1cb;
+  --purple-fill: #3c3489; --purple-stroke: #afa9ec; --purple-text: #eeedfe; --purple-sub: #cecbf6;
+  --coral-fill: #712b13; --coral-stroke: #f0997b; --coral-text: #faece7; --coral-sub: #f5c4b3;
+  --code-bg: #2c2c2a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 16px/1.65 var(--sans); }
+main { max-width: 860px; margin: 0 auto; padding: 40px 16px 80px; }
+h1 { font-size: 28px; font-weight: 600; margin: 0 0 6px; }
+h2 { font-size: 20px; font-weight: 600; margin: 48px 0 8px; }
+h3 { font-size: 15px; font-weight: 600; margin: 28px 0 6px; }
+p { margin: 0 0 12px; }
+a { color: var(--teal-sub); }
+code { font: 0.88em var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.lede { color: var(--muted); margin-bottom: 20px; }
+button { font: 500 13px var(--sans); color: var(--fg); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button:hover { border-color: var(--fg); }
+figure { margin: 16px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 16px 14px; }
+.scroll { overflow-x: auto; }
+figure svg { display: block; width: 100%; min-width: 640px; height: auto; }
+figcaption { color: var(--muted); font-size: 13.5px; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 14px; border-radius: 3px; border: 1px solid; display: inline-block; }
+.sw.gray { background: var(--gray-fill); border-color: var(--gray-stroke); }
+.sw.teal { background: var(--teal-fill); border-color: var(--teal-stroke); }
+.sw.purple { background: var(--purple-fill); border-color: var(--purple-stroke); }
+.sw.coral { background: var(--coral-fill); border-color: var(--coral-stroke); }
+.sw.dash { background: none; border-style: dashed; border-color: var(--gray-stroke); }
+.sw.part { background: none; border-color: var(--line-strong); }
+.arrowkey { font-family: var(--mono); color: var(--line-strong); }
+pre.doc { margin: 16px 0 12px; background: var(--code-bg); border-radius: 8px; padding: 12px 14px; font: 12.5px/1.55 var(--mono); overflow-x: auto; }
+pre.doc .cm { color: var(--muted); }
+ol.rules { padding-left: 22px; margin: 8px 0 0; }
+ol.rules li { margin: 4px 0; }
+footer { margin-top: 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+svg text { font-family: var(--sans); }
+svg .t { font-size: 14px; font-weight: 600; }
+svg .s { font-size: 12px; }
+svg .c { font-family: var(--mono); font-size: 12px; }
+svg .kc { font-size: 11px; fill: var(--muted); }
+svg .pl { font-size: 12px; font-weight: 600; fill: var(--muted); }
+svg .lbl { font-size: 12px; fill: var(--muted); }
+svg .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+svg .arr { stroke: var(--line-strong); stroke-width: 1.2; fill: none; }
+svg .rel { stroke: var(--line-strong); stroke-width: 1.4; fill: none; }
+svg .body { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1; }
+svg .part { fill: none; stroke: var(--line-strong); stroke-width: 1; }
+svg .mk { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+svg .gray rect, svg rect.gray { fill: var(--gray-fill); stroke: var(--gray-stroke); }
+svg .gray .t { fill: var(--gray-text); } svg .gray .s { fill: var(--gray-sub); }
+svg .teal rect, svg rect.teal { fill: var(--teal-fill); stroke: var(--teal-stroke); }
+svg .teal .t { fill: var(--teal-text); } svg .teal .s { fill: var(--teal-sub); }
+svg .purple rect, svg rect.purple { fill: var(--purple-fill); stroke: var(--purple-stroke); }
+svg .purple .t { fill: var(--purple-text); } svg .purple .s { fill: var(--purple-sub); }
+svg .coral rect, svg rect.coral { fill: var(--coral-fill); stroke: var(--coral-stroke); }
+svg .coral .t { fill: var(--coral-text); } svg .coral .s { fill: var(--coral-sub); }
+svg .dashed rect { stroke-dasharray: 5 4; }
+svg .col { fill: var(--fg); }
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M2 1L8 5L2 9"/></marker>
+  </defs>
+</svg>
+<main>
+  <h1>The run model, drawn</h1>
+  <p class="lede">A companion to <a href="run-model.md">run-model.md</a>, which holds the words. It draws the concepts, SUT, test set, case and record, as wholes that point to each other, the record as one document, and a run's states. It is conceptual: it says what belongs together and what a record must hold, not how it is stored.</p>
+  <p><button id="theme" type="button">Switch light / dark</button></p>
+
+  <section id="wholes">
+    <h2>1. The concepts as wholes</h2>
+    <p>A whole (an aggregate, in domain-driven design) is what is made, named and kept together, by one owner. Three are given to a run and never change: the SUT, the test set and the case. One is written by the run: its record. The run itself is a process, not a whole: it is known by its record, whose key is the run's identity.</p>
+    <p>Inside a whole, the parts have no identity of their own: a step is "the SUT's step <code>streams</code>", an answer is "this record's case, at this step". Between wholes there is only a pointer, by <code>name@version</code>, never a copy.</p>
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 820 450" role="img" aria-labelledby="wh-title">
+        <title id="wh-title">Four wholes. The SUT holds its steps, its model or models and its engine. The test set holds its cases, in order, each pointing to a case. The case holds its inputs. The record points to its SUT and its test set, holds its state, and for each case reached, each step reached: what was sent and what was answered.</title>
+
+        <!-- pointers between wholes -->
+        <path class="rel" d="M420 68 H324" marker-end="url(#a)"/>
+        <path class="rel" d="M420 92 H372 V231 H324" marker-end="url(#a)"/>
+        <path class="rel" d="M436 176 H392 V375 H324" marker-end="url(#a)"/>
+        <path class="rel" d="M170 322 V356" marker-end="url(#a)"/>
+        <text class="lbl halo" x="178" y="344">each, by ref</text>
+
+        <!-- SUT -->
+        <g class="purple">
+          <rect x="20" y="20" width="300" height="30" rx="6"/>
+          <text class="t" x="32" y="40">SUT</text>
+          <text class="s" x="308" y="40" text-anchor="end">what is run · named by its parts</text>
+        </g>
+        <rect class="body" x="20" y="50" width="300" height="134"/>
+        <rect class="part" x="36" y="62" width="268" height="60" rx="6"/>
+        <text class="pl" x="48" y="82">steps, in order</text>
+        <text class="c col" x="48" y="106">name, prompt</text><text class="kc" x="292" y="106" text-anchor="end">a name is there once</text>
+        <text class="c col" x="36" y="146">model or models</text><text class="kc" x="304" y="146" text-anchor="end">by version</text>
+        <text class="c col" x="36" y="170">engine</text><text class="kc" x="304" y="170" text-anchor="end">by version</text>
+
+        <!-- Test set -->
+        <g class="gray">
+          <rect x="20" y="216" width="300" height="30" rx="6"/>
+          <text class="t" x="32" y="236">Test set</text>
+          <text class="s" x="308" y="236" text-anchor="end">what goes in · testset@version</text>
+        </g>
+        <rect class="body" x="20" y="246" width="300" height="76"/>
+        <rect class="part" x="36" y="258" width="268" height="52" rx="6"/>
+        <text class="pl" x="48" y="278">cases, in order</text>
+        <text class="c col" x="48" y="300">case</text><text class="kc" x="292" y="300" text-anchor="end">a case is there once</text>
+
+        <!-- Case -->
+        <g class="gray">
+          <rect x="20" y="360" width="300" height="30" rx="6"/>
+          <text class="t" x="32" y="380">Case</text>
+          <text class="s" x="308" y="380" text-anchor="end">one situation · case@version</text>
+        </g>
+        <rect class="body" x="20" y="390" width="300" height="38"/>
+        <text class="c col" x="36" y="414">inputs</text><text class="kc" x="304" y="414" text-anchor="end">the evidence a report is made from</text>
+
+        <!-- Record -->
+        <g class="teal">
+          <rect x="420" y="20" width="380" height="30" rx="6"/>
+          <text class="t" x="432" y="40">Record</text>
+          <text class="s" x="788" y="40" text-anchor="end">what a run leaves · key: the run's id</text>
+        </g>
+        <rect class="body" x="420" y="50" width="380" height="280"/>
+        <text class="c col" x="436" y="72">SUT</text><text class="kc" x="784" y="72" text-anchor="end">one, by ref</text>
+        <text class="c col" x="436" y="96">test set</text><text class="kc" x="784" y="96" text-anchor="end">one, by ref</text>
+        <text class="c col" x="436" y="120">state</text><text class="kc" x="784" y="120" text-anchor="end">running, then one end</text>
+        <rect class="part" x="436" y="136" width="348" height="180" rx="6"/>
+        <text class="pl" x="448" y="156">each case reached, in the test set's order</text>
+        <text class="c col" x="448" y="180">case</text><text class="kc" x="768" y="180" text-anchor="end">a case of the test set, by ref</text>
+        <rect class="part" x="452" y="194" width="316" height="108" rx="6"/>
+        <text class="pl" x="464" y="214">each step reached, in the SUT's order</text>
+        <text class="c col" x="464" y="238">step</text><text class="kc" x="752" y="238" text-anchor="end">named as in the SUT</text>
+        <text class="c col" x="464" y="260">sent</text><text class="kc" x="752" y="260" text-anchor="end">the message</text>
+        <text class="c col" x="464" y="282">answer</text><text class="kc" x="752" y="282" text-anchor="end">what came back</text>
+
+        <!-- what is not here -->
+        <text class="lbl" x="420" y="366">Not here:</text>
+        <text class="lbl" x="420" y="388">· no result, anywhere: judging is outside the run</text>
+        <text class="lbl" x="420" y="408">· no record for a run that never reached running</text>
+        <text class="lbl" x="420" y="428">· not drawn: run manifest, repeat, runner, Python, digests</text>
+      </svg>
+      </div>
+      <figcaption>
+        <span class="key"><span class="sw purple"></span>what is run: given, never changes</span>
+        <span class="key"><span class="sw gray"></span>what goes in: given, never changes</span>
+        <span class="key"><span class="sw teal"></span>what a run leaves: written as it runs</span>
+        <span class="key"><span class="sw part"></span>a part: no identity outside its whole</span>
+        <span class="key"><span class="arrowkey">──▶</span>points to another whole by name@version</span>
+      </figcaption>
+    </figure>
+
+    <h3>Why a step is not a whole, and a test set is</h3>
+    <p><b>A step</b> is never made without its SUT, nothing changes it on its own, and nothing outside points to it except by its name in the SUT. So it is a part of the SUT, as an answer is a part of a record. It would need an identity of its own only to compare runs step by step across SUTs ("the <code>understanding</code> step got worse on Haiku"), and that is an experiment's question, not a run's.</p>
+    <p><b>A test set</b> is made and versioned on its own, and many records point to it. Two runs had the same cases exactly when they point to the same test set version, so the record's cases are its test set's: <code>run.yaml</code> keeps a copy of the list so the record can be read alone, and the copy must match the test set.</p>
+
+    <h3>The record as one document</h3>
+    <p>A whole maps to one document. This is a real record, a scripted run of <code>ap-streams-scripted@4</code>, <code>runs/digests-smoke/</code>:</p>
+    <pre class="doc">run: 20251126T164714Z-456102       <span class="cm"># the key: made for the run, never chosen</span>
+sut:                               <span class="cm"># → the SUT, by its parts</span>
+  system: je-streams@3.4           <span class="cm">#   its steps and their prompts</span>
+  model: scripted@8
+  engine: phased@0.20.0
+testset: ap-streams@1.1            <span class="cm"># → the test set</span>
+digests: …                         <span class="cm"># beside each ref, the sha256 of what it named</span>
+state: completed                   <span class="cm"># running, then one end</span>
+cases:                             <span class="cm"># each case reached, in the test set's order</span>
+  - case: ap-minimal-fy25@2        <span class="cm"># → a case of the test set</span>
+    steps:                         <span class="cm"># each step reached, in the SUT's order</span>
+      - step: streams
+        sent: "…"
+        answer: "…"
+  - case: ap-changed-fy25@2
+    steps: …
+  - case: ap-multi-stream-fy25@2
+    steps: …</pre>
+    <p>On disk the record is a folder, and the folder is the document. <code>run.yaml</code> holds the top: the run's id, the SUT's parts as refs under <code>sut</code> (<code>system</code>, <code>model</code>, <code>engine</code>, and the environment by name), the test set, and the state, as <code>execution.status</code>, with when the run started and ended and how long each step waited for its answer. Besides, it names the run manifest, which repeat of an experiment the run is, if it is one, the runner and Python, and beside the refs it keeps <code>digests</code>: the sha256 of each file they name, and of the source of the engine, the runner and the <code>artifacts</code> library, so a file edited in place shows when two records are compared. It also copies the test set's list of cases, so the record can be read alone. Each case reached is a folder named by its ref, and each step reached is two files in it: <code>streams.sent.md</code>, what was sent, and <code>streams.json</code>, what came back (<code>.md</code> when the system names no output format).</p>
+    <p>A document store such as MongoDB would hold the same shape, one document per record. It fits because a record is written by one run, only grows, and is read whole. Documents are weak at comparing across records, such as one step's answers on one case over twenty runs: that is the work of judging and analysis, done later and outside the record.</p>
+
+    <h3>Rules each whole keeps</h3>
+    <p>Each whole has one owner, who keeps its rules: a given whole is checked once, when it is made; a record is kept by its run, as it goes.</p>
+    <ol class="rules">
+      <li><b>Given wholes never change.</b> A SUT, a test set or a case, once named by version, is never changed: another prompt or another list is a new version. Nothing refuses an edit in place, but the digests in <code>run.yaml</code> show one.</li>
+      <li><b>A record points; it does not copy.</b> It names its SUT and its test set by version. A copy kept for reading, such as the list of cases in <code>run.yaml</code>, must match what it points to.</li>
+      <li><b>A record's parts come from what it points to.</b> Its cases are its test set's cases, in that order; its steps are its SUT's steps, in that order.</li>
+      <li><b>A record only grows.</b> Parts are added, never changed, and only while the state is <code>running</code>.</li>
+      <li><b>The state changes once:</b> from <code>running</code> to one end, and never back.</li>
+      <li><b>Answers come in order.</b> A step is answered only after the steps before it; a case starts only after the one before it has every step.</li>
+      <li><b>Completed means whole.</b> When the state is <code>completed</code>, every case of the test set has every step of the SUT. A stopped record may lack the rest.</li>
+    </ol>
+  </section>
+
+  <section id="states">
+    <h2>2. A run's states</h2>
+    <p>A run moves forward only, and each end is final. The record exists from running on, so only those states are ever written in its <code>state</code>; a run that fails before them leaves nothing.</p>
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 820 290" role="img" aria-labelledby="st-title">
+        <title id="st-title">Asked for, checked, ready, running; from running to completed, interrupted, timed out or aborted; a failed check or a failed wake-up leads to not started.</title>
+
+        <!-- forward transitions -->
+        <line class="arr" x1="150" y1="54" x2="213" y2="54" marker-end="url(#a)"/>
+        <text class="lbl" x="182" y="46" text-anchor="middle">check</text>
+        <line class="arr" x1="345" y1="54" x2="408" y2="54" marker-end="url(#a)"/>
+        <text class="lbl" x="377" y="46" text-anchor="middle">get ready</text>
+        <line class="arr" x1="540" y1="54" x2="603" y2="54" marker-end="url(#a)"/>
+        <text class="lbl" x="572" y="46" text-anchor="middle">start</text>
+
+        <!-- ends -->
+        <line class="arr" x1="670" y1="78" x2="358" y2="208" marker-end="url(#a)"/>
+        <line class="arr" x1="670" y1="78" x2="490" y2="208" marker-end="url(#a)"/>
+        <line class="arr" x1="670" y1="78" x2="620" y2="208" marker-end="url(#a)"/>
+        <line class="arr" x1="670" y1="78" x2="750" y2="208" marker-end="url(#a)"/>
+
+        <!-- failures -->
+        <line class="arr" x1="85" y1="78" x2="85" y2="208" marker-end="url(#a)"/>
+        <text class="lbl halo" x="93" y="148">check fails</text>
+        <path class="arr" d="M280 78 V234 H172" marker-end="url(#a)"/>
+        <text class="lbl halo" x="288" y="148">getting ready fails</text>
+
+        <g class="gray"><rect x="20" y="30" width="130" height="48" rx="8"/>
+          <text class="t" x="85" y="52" text-anchor="middle">asked for</text>
+          <text class="s" x="85" y="69" text-anchor="middle">SUT, test set named</text></g>
+        <g class="gray"><rect x="215" y="30" width="130" height="48" rx="8"/>
+          <text class="t" x="280" y="52" text-anchor="middle">checked</text>
+          <text class="s" x="280" y="69" text-anchor="middle">all found, all fit</text></g>
+        <g class="gray"><rect x="410" y="30" width="130" height="48" rx="8"/>
+          <text class="t" x="475" y="52" text-anchor="middle">ready</text>
+          <text class="s" x="475" y="69" text-anchor="middle">model awake</text></g>
+        <g class="purple"><rect x="605" y="30" width="130" height="48" rx="8"/>
+          <text class="t" x="670" y="52" text-anchor="middle">running</text>
+          <text class="s" x="670" y="69" text-anchor="middle">kept step by step</text></g>
+
+        <g class="gray dashed"><rect x="20" y="210" width="150" height="48" rx="8"/>
+          <text class="t" x="95" y="232" text-anchor="middle">not started</text>
+          <text class="s" x="95" y="249" text-anchor="middle">nothing kept</text></g>
+        <g class="teal"><rect x="296" y="210" width="120" height="48" rx="8"/>
+          <text class="t" x="356" y="232" text-anchor="middle">completed</text>
+          <text class="s" x="356" y="249" text-anchor="middle">every case ran</text></g>
+        <g class="coral"><rect x="428" y="210" width="124" height="48" rx="8"/>
+          <text class="t" x="490" y="232" text-anchor="middle">interrupted</text>
+          <text class="s" x="490" y="249" text-anchor="middle">stopped by someone</text></g>
+        <g class="coral"><rect x="560" y="210" width="120" height="48" rx="8"/>
+          <text class="t" x="620" y="232" text-anchor="middle">timed out</text>
+          <text class="s" x="620" y="249" text-anchor="middle">no answer in time</text></g>
+        <g class="coral"><rect x="690" y="210" width="120" height="48" rx="8"/>
+          <text class="t" x="750" y="232" text-anchor="middle">aborted</text>
+          <text class="s" x="750" y="249" text-anchor="middle">anything else</text></g>
+      </svg>
+      </div>
+      <figcaption>
+        <span class="key"><span class="sw gray"></span>no record yet</span>
+        <span class="key"><span class="sw purple"></span>record written, not ended</span>
+        <span class="key"><span class="sw teal"></span>ended whole</span>
+        <span class="key"><span class="sw coral"></span>ended halfway, and why</span>
+        <span class="key"><span class="sw dash"></span>never ran: no record</span>
+      </figcaption>
+    </figure>
+    <p style="margin-top:12px">One gap: a run killed outright cannot write its end, so its record stays at <code>running</code>, and looks like a run still going.</p>
+  </section>
+
+  <footer>The words are in <a href="run-model.md">run-model.md</a>. This page only draws them; if they disagree, the Markdown wins. When one changes, change the other.</footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  document.getElementById('theme').addEventListener('click', function () {
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+  });
+})();
+</script>
+</body>
+</html>

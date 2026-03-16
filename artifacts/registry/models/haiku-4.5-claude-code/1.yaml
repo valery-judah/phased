@@ -1,0 +1,11 @@
+# Model config: Haiku 4.5, thinking off, through Claude Code on the user's subscription.
+kind: model
+id: haiku-4.5-claude-code
+version: "1"
+
+api: claude-code            # one isolated `claude -p` call per phase, on this machine
+command: claude
+model: claude-haiku-4-5     # its thinking can be turned off; Haiku 5.5 always thinks
+thinking: disabled          # MAX_THINKING_TOKENS=0; a 2025-11-23 test had no thinking
+timeout_seconds: 600
+# No key: it uses this machine's Claude Code login. Claude Code has no temperature.

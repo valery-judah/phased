@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Generated from the type runner.domain.Experiment by `runner schemas`; do not edit.",
+  "title": "Experiment",
+  "additionalProperties": false,
+  "description": "Several runs and the question they answer (evaluation/experiments/<name>/<version>.yaml):\neach arm is a run manifest, by ref, and each arm is run `repeat` times. An experiment may have\none arm, to see how its runs vary, or to give the records an evaluator is tried on. What needs\nthe arms' run manifests (one environment, one slot that differs) is checked once they are read\n(runner.experiment.check_arms).",
+  "properties": {
+    "id": {
+      "description": "lowercase letters, digits, '.' and '-', starting with a letter or digit",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "description": "whole numbers separated by dots, such as 1, 1.2 or 0.11.0",
+      "pattern": "^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+      "title": "Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "experiment",
+      "title": "Kind",
+      "type": "string"
+    },
+    "question": {
+      "description": "What the experiment is for, in words.",
+      "title": "Question",
+      "type": "string"
+    },
+    "arms": {
+      "description": "Arm name -> the run manifest it runs. The name says what the arm is, such as `baseline`,\n`candidate` or `planted`; the runner gives no name a meaning. The arms take turns in this order:\nthe first repeat of each, then the second of each.",
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z0-9][a-z0-9.-]*$": {
+          "description": "A run manifest, name@version, e.g. ap-understanding-scripted@11: artifacts/run-manifests/<name>/<version>.yaml. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0.",
+          "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+          "type": "string"
+        }
+      },
+      "propertyNames": {
+        "description": "lowercase letters, digits, '.' and '-', starting with a letter or digit"
+      },
+      "title": "Arms",
+      "type": "object"
+    },
+    "repeat": {
+      "description": "How many runs each arm gets.",
+      "exclusiveMinimum": 0,
+      "title": "Repeat",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "kind",
+    "question",
+    "arms",
+    "repeat"
+  ],
+  "type": "object"
+}

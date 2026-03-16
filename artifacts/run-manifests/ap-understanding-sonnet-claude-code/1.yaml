@@ -1,0 +1,11 @@
+# Run manifest: Sonnet 5.5 on je-understanding@1.0 (understanding@1.0,
+# understanding-update@1).
+kind: run
+id: ap-understanding-sonnet-claude-code
+version: "1"
+
+environment: local
+system: je-understanding@1.0
+model: sonnet-5.5-claude-code@1     # effort: medium
+# The case ap-fictitious-vendor-fy25@2, with a context and combinations.
+testset: ap-understanding@1.1

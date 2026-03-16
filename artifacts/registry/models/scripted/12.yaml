@@ -1,0 +1,11 @@
+# Model config: no model call; each phase answers with 12/<case>@<version>/<phase>.json.
+# 12 holds the reference answer of je-understanding@3.0 for ap-understanding@3.0
+# (version 8 of the case, with audit-context@3 workpaper sections), in
+# understanding-update@3: explicit stream rollforward dimensions, a separate question on
+# why and when SYS_MATCH (USR1) did not record the ACQ-MATCH entries the clerks posted,
+# and K2 cross-referenced to CTL2 and to K.NOVAK's source_users rows of the current
+# period (U4 and U1).
+kind: model
+id: scripted
+version: "12"
+api: scripted

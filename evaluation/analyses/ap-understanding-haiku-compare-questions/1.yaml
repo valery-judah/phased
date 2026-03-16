@@ -1,0 +1,14 @@
+# Analysis manifest: what the questions of each arm's answers look like, by the
+# evaluators that measure them and by question-form@2, which applies its rules question
+# by question. No condition: a condition reads verdicts only (N5), so the analysis ends
+# in its tables and its charts. Written on 2025-11-26, after the results were read.
+kind: analysis
+id: ap-understanding-haiku-compare-questions
+version: "1"
+experiment: ap-understanding-haiku-compare@1
+judgings:
+  - ap-understanding-haiku-compare-rules@2      # understanding-rules@2
+  - ap-understanding-haiku-compare-measures@1   # understanding-measures@1
+baseline: baseline
+rule: ranges@1
+exploratory: true

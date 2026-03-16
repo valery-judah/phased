@@ -1,0 +1,139 @@
+{
+  "population": {
+    "scope": {
+      "entity": "Entity A",
+      "account": "Accounts payable",
+      "current_period": "FY25",
+      "prior_period": "FY24",
+      "currency": "USD",
+      "notes": ["Amounts are gross activity: the sum of absolute debit and credit postings to the account."]
+    },
+    "views": {
+      "sources": {
+        "description": "Gross activity by journal source.",
+        "grain": "one journal source: the journal, subledger interface or batch that posted the entries",
+        "dimension": "source",
+        "columns": [
+          {"name": "source", "kind": "identifier"},
+          {"name": "amount_fy25", "kind": "amount", "unit": "USD", "measure": "amount", "period": "FY25"},
+          {"name": "amount_fy24", "kind": "amount", "unit": "USD", "measure": "amount", "period": "FY24"},
+          {"name": "entries_fy25", "kind": "count", "measure": "entries", "period": "FY25"},
+          {"name": "entries_fy24", "kind": "count", "measure": "entries", "period": "FY24"}
+        ],
+        "rows": [
+          ["CD-JOURNAL", 1200000, 1200000, 12, 12],
+          ["ACQ-JOURNAL", 1000000, 1000000, 2, 2],
+          ["EDI-INVOICE", 3000000, null, 1, null],
+          ["DM-JOURNAL", null, 600000, null, 2]
+        ]
+      },
+      "posting_users": {
+        "description": "Gross activity by posting user.",
+        "grain": "one posting user: the user account the entries were posted under, a person or a system account",
+        "dimension": "posting_user",
+        "columns": [
+          {"name": "posting_user", "kind": "identifier"},
+          {"name": "amount_fy25", "kind": "amount", "unit": "USD", "measure": "amount", "period": "FY25"},
+          {"name": "amount_fy24", "kind": "amount", "unit": "USD", "measure": "amount", "period": "FY24"},
+          {"name": "entries_fy25", "kind": "count", "measure": "entries", "period": "FY25"},
+          {"name": "entries_fy24", "kind": "count", "measure": "entries", "period": "FY24"}
+        ],
+        "rows": [
+          ["SYS_AP", 4200000, 1200000, 13, 12],
+          ["J.MILLER", 1000000, 1000000, 2, 2],
+          ["R.SINGH", null, 600000, null, 2]
+        ]
+      },
+      "osje": {
+        "description": "Other side of journal entry: gross activity by the account on the other side of postings to Accounts payable.",
+        "grain": "one account on the other side of the postings",
+        "dimension": "other_side_account",
+        "columns": [
+          {"name": "other_side_account", "kind": "identifier"},
+          {"name": "amount_fy25", "kind": "amount", "unit": "USD", "measure": "amount", "period": "FY25"},
+          {"name": "amount_fy24", "kind": "amount", "unit": "USD", "measure": "amount", "period": "FY24"}
+        ],
+        "rows": [
+          ["Cash in bank", 1200000, 1200000],
+          ["Inventory", 1000000, 1000000],
+          ["Equipment", 3000000, null],
+          ["Purchase returns and allowances", null, 600000]
+        ]
+      },
+      "trend": {
+        "description": "Gross activity by calendar month.",
+        "grain": "one calendar month",
+        "dimension": "month",
+        "columns": [
+          {"name": "month", "kind": "period"},
+          {"name": "amount_fy25", "kind": "amount", "unit": "USD", "measure": "amount", "period": "FY25"},
+          {"name": "amount_fy24", "kind": "amount", "unit": "USD", "measure": "amount", "period": "FY24"}
+        ],
+        "rows": [
+          ["Jan", 100000, 100000],
+          ["Feb", 100000, 100000],
+          ["Mar", 100000, 400000],
+          ["Apr", 600000, 600000],
+          ["May", 100000, 100000],
+          ["Jun", 100000, 100000],
+          ["Jul", 100000, 100000],
+          ["Aug", 100000, 100000],
+          ["Sep", 100000, 400000],
+          ["Oct", 600000, 600000],
+          ["Nov", 100000, 100000],
+          ["Dec", 3100000, 100000]
+        ]
+      },
+      "posting_patterns": {
+        "description": "Posting patterns: groups of entries that debit and credit the same GL accounts. A posting pattern does not record source, posting user or date.",
+        "grain": "one posting pattern",
+        "dimension": "posting_pattern",
+        "columns": [
+          {"name": "posting_pattern", "kind": "identifier"},
+          {"name": "accounts", "kind": "text"},
+          {"name": "amount_fy25", "kind": "amount", "unit": "USD", "measure": "amount", "period": "FY25"},
+          {"name": "amount_fy24", "kind": "amount", "unit": "USD", "measure": "amount", "period": "FY24"},
+          {"name": "entries_fy25", "kind": "count", "measure": "entries", "period": "FY25"},
+          {"name": "entries_fy24", "kind": "count", "measure": "entries", "period": "FY24"}
+        ],
+        "rows": [
+          ["P1", "Dr Accounts payable / Cr Cash in bank", 1200000, 1200000, 12, 12],
+          ["P2", "Dr Inventory / Cr Accounts payable", 1000000, 1000000, 2, 2],
+          ["P3", "Dr Equipment / Cr Accounts payable", 3000000, null, 1, null],
+          ["P4", "Dr Accounts payable / Cr Purchase returns and allowances", null, 600000, null, 2]
+        ]
+      }
+    },
+    "lines": {
+      "description": "Selected journal-entry lines posted to Accounts payable, with the Acquisition and payment cycle documents (Arens Table 18-1) where the transaction has them.",
+      "grain": "one journal-entry line posted to Accounts payable",
+      "selection": "December FY25 entries and FY25 entries of 500,000 USD or more posted to Accounts payable: 4 of 15 FY25 entries. Earlier monthly cash disbursements and all FY24 entries are not here.",
+      "key": "line",
+      "notes": ["Amounts are gross: the absolute amount posted to Accounts payable; the posting pattern shows whether Accounts payable was debited or credited."],
+      "columns": [
+        {"name": "line", "kind": "identifier"},
+        {"name": "je", "kind": "identifier", "description": "the journal entry the line belongs to"},
+        {"name": "posting_date", "kind": "period", "description": "date the entry was posted in the ledger"},
+        {"name": "source", "kind": "identifier", "view": "sources"},
+        {"name": "posting_user", "kind": "identifier", "view": "posting_users"},
+        {"name": "posting_pattern", "kind": "identifier", "view": "posting_patterns"},
+        {"name": "other_side_account", "kind": "identifier", "view": "osje"},
+        {"name": "amount", "kind": "amount", "unit": "USD", "measure": "amount", "period": "FY25"},
+        {"name": "voucher", "kind": "identifier", "refers_to": "a voucher in the acquisitions transaction file"},
+        {"name": "vendor", "kind": "identifier", "refers_to": "a vendor in the accounts payable master file"},
+        {"name": "po", "kind": "identifier", "refers_to": "a purchase order"},
+        {"name": "receiving_report", "kind": "identifier", "refers_to": "a receiving report"},
+        {"name": "receiving_date", "kind": "period", "description": "date goods or services were received on the receiving report"},
+        {"name": "invoice", "kind": "identifier", "refers_to": "a vendor's invoice"},
+        {"name": "debit_memo", "kind": "identifier", "refers_to": "a vendor's debit memo for a purchase return or allowance"},
+        {"name": "payment", "kind": "identifier", "refers_to": "a check or electronic payment in the cash disbursements file"}
+      ],
+      "rows": [
+        ["L001", "JE-2504", "2025-04-15", "ACQ-JOURNAL", "J.MILLER", "P2", "Inventory", 500000, "VCH-2501", "V-1040", "PO-45011", "RR-8104", "2025-04-12", "INV-61022", null, null],
+        ["L002", "JE-2511", "2025-10-15", "ACQ-JOURNAL", "J.MILLER", "P2", "Inventory", 500000, "VCH-2502", "V-1040", "PO-45089", "RR-8520", "2025-10-13", "INV-64890", null, null],
+        ["L003", "JE-2514", "2025-12-30", "EDI-INVOICE", "SYS_AP", "P3", "Equipment", 3000000, "VCH-2590", "V-2280", "PO-45150", "RR-8902", "2025-01-03", "EDI-99014", null, null],
+        ["L004", "JE-2515", "2025-12-31", "CD-JOURNAL", "SYS_AP", "P1", "Cash in bank", 100000, "VCH-2584", "V-1040", null, null, null, "INV-65110", null, "EFT-2512"]
+      ]
+    }
+  }
+}

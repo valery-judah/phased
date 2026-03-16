@@ -1,0 +1,9 @@
+# Run manifest: runs je-streams@3.1 (transaction-streams@3: a question asks one thing).
+kind: run
+id: ap-streams-scripted
+version: "3"
+
+environment: local
+system: je-streams@3.1
+model: scripted@5                   # the reference answers
+testset: ap-streams@1.0

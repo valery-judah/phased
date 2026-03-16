@@ -1,0 +1,20 @@
+# System: transaction streams and inquiries, to understand the flows of transactions.
+# 3.3 is 3.2 with the prompt streams@3.2, which says how `months` is written, names what
+# each trigger calls for, keeps a question to one matter and makes `assertion` null
+# unless the question asks about that matter (docs/workstreams/ws001_prompt_refactor.md,
+# sections 6.8 and 6.9).
+kind: pipeline
+id: je-streams
+version: "3.3"
+engine: phased@0.13.0
+
+inputs:
+  population: je-population@1
+
+output_format: transaction-streams@3    # checked in evaluation/evals/streams.py
+
+phases:
+  - id: streams
+    prompt: streams@3.2
+    receives: [population.scope, population.views]
+    max_output_tokens: 40000

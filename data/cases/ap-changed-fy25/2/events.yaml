@@ -1,0 +1,158 @@
+# Answer key for ap-changed-fy25@2 (Arens Ch. 18). Tests all four v2 statuses
+# (unchanged, changed, started, stopped), two shared posting users (SYS_PAY and
+# M.PATEL), both forms of recurring change (run-rate step-up vs. volume + size growth),
+# period deltas that appear in no view cell (360,000 and 700,000), and a 5-line AP
+# voucher test of details on missing-PO and EDI service vouchers.
+# 2 is 1 with the view preparers named posting_users and the key preparer posting_user.
+entity: Northstar Retail Ltd
+cycle: Acquisition and payment
+account: Accounts payable
+currency: GBP
+current_period: FY25
+prior_period: FY24
+years: { FY24: 2024, FY25: 2025 }
+
+events:
+  - id: cash-disbursements
+    transaction_class: cash_disbursements
+    business_function: processing_cash_disbursements
+    what: Monthly EFT vendor payment run; monthly disbursement stepped up in FY25 as purchase volume expanded.
+    audit_focus: [period_change]
+    source: CD-BATCH
+    posting_user: SYS_PAY
+    debit: Accounts payable
+    credit: Cash in bank
+    amount: { FY24: 80000, FY25: 110000 }
+    dates:
+      - [2024-01-31, 2024-02-29, 2024-03-31, 2024-04-30, 2024-05-31, 2024-06-30,
+         2024-07-31, 2024-08-31, 2024-09-30, 2024-10-31, 2024-11-30, 2024-12-31]
+      - [2025-01-31, 2025-02-28, 2025-03-31, 2025-04-30, 2025-05-31, 2025-06-30,
+         2025-07-31, 2025-08-31, 2025-09-30, 2025-10-31, 2025-11-30, 2025-12-31]
+
+  - id: insurance-vouchers
+    transaction_class: acquisitions
+    business_function: recognizing_the_liability
+    what: Annual warehouse and transit insurance policy billed on identical terms every January (Arens Ch. 19).
+    source: INS-VOUCHER
+    posting_user: M.PATEL
+    debit: Prepaid insurance
+    credit: Accounts payable
+    amount: 300000
+    dates:
+      - [2024-01-10]
+      - [2025-01-10]
+
+  - id: merchandise-acquisitions
+    transaction_class: acquisitions
+    business_function: recognizing_the_liability
+    what: Merchandise inventory purchases recorded in the acquisitions journal; both frequency and size grow in FY25.
+    audit_focus: [period_change]
+    source: ACQ-POST
+    posting_user: M.PATEL
+    debit: Inventory
+    credit: Accounts payable
+    amount: { FY24: 250000, FY25: 400000 }
+    dates:
+      - [2024-03-18, 2024-09-16]
+      - [2025-02-14, 2025-06-19, 2025-10-21]
+
+  - id: edi-freight-acquisitions
+    transaction_class: acquisitions
+    business_function: recognizing_the_liability
+    what: Outbound carrier freight billed via an EDI supplier feed started in FY25; shares SYS_PAY with CD-BATCH.
+    audit_focus: [process_and_controls]
+    source: EDI-FREIGHT
+    posting_user: SYS_PAY
+    debit: Freight and distribution expense
+    credit: Accounts payable
+    amount: 450000
+    dates:
+      - [2025-05-31, 2025-11-30]
+
+  - id: purchase-returns
+    transaction_class: purchase_returns
+    business_function: recognizing_the_liability
+    what: December FY24 supplier return debit memo for seasonal stock; no return debit memos in FY25.
+    audit_focus: [completeness]
+    source: DM-REBATE
+    posting_user: L.GOMEZ
+    debit: Accounts payable
+    credit: Purchase returns and allowances
+    amount: 680000
+    dates:
+      - [2024-12-20]
+
+test_of_details:
+  selection: >-
+    All FY25 acquisition entries of 400,000 GBP or more posted to Accounts payable: 5 of 18 FY25 entries. Monthly cash
+    disbursements, the January insurance voucher, and all FY24 entries are not here.
+  items:
+    - event: merchandise-acquisitions
+      posting_date: 2025-02-14
+      voucher: VCH-3104
+      vendor: V-301
+      po: PO-70012
+      receiving_report: RR-4102
+      receiving_date: 2025-02-12
+      invoice: INV-88014
+      debit_memo: null
+      payment: null
+      objective: accuracy
+      finding: clean_three_way_match
+      procedure: Agree VCH-3104 to PO-70012, RR-4102 (received 2025-02-12) and vendor invoice INV-88014.
+
+    - event: edi-freight-acquisitions
+      posting_date: 2025-05-31
+      voucher: VCH-3210
+      vendor: V-512
+      po: null
+      receiving_report: null
+      receiving_date: null
+      invoice: EDI-4401
+      debit_memo: null
+      payment: null
+      objective: existence
+      finding: service_edi_without_po_or_receiving_report
+      procedure: Vouch EDI-4401 to the master carrier rate agreement and May shipment dispatch logs.
+
+    - event: merchandise-acquisitions
+      posting_date: 2025-06-19
+      voucher: VCH-3245
+      vendor: V-301
+      po: PO-70048
+      receiving_report: RR-4289
+      receiving_date: 2025-06-17
+      invoice: INV-88420
+      debit_memo: null
+      payment: null
+      objective: accuracy
+      finding: clean_three_way_match
+      procedure: Agree VCH-3245 to PO-70048, RR-4289 (received 2025-06-17) and vendor invoice INV-88420.
+
+    - event: merchandise-acquisitions
+      posting_date: 2025-10-21
+      voucher: VCH-3380
+      vendor: V-309
+      po: null
+      receiving_report: RR-4510
+      receiving_date: 2025-10-19
+      invoice: INV-89105
+      debit_memo: null
+      payment: null
+      objective: existence
+      finding: missing_purchase_order
+      procedure: Inspect INV-89105, RR-4510 and purchasing approval records to verify authorization without a PO.
+
+    - event: edi-freight-acquisitions
+      posting_date: 2025-11-30
+      voucher: VCH-3412
+      vendor: V-512
+      po: null
+      receiving_report: null
+      receiving_date: null
+      invoice: EDI-4498
+      debit_memo: null
+      payment: null
+      objective: existence
+      finding: service_edi_without_po_or_receiving_report
+      procedure: Vouch EDI-4498 to the master carrier rate agreement and November shipment dispatch logs.

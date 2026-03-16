@@ -1,0 +1,10 @@
+# Judging manifest: the six records of ap-understanding-haiku-compare@1, three of each
+# arm, judged by understanding-rules@2, whose question-form@2 says which question fails
+# each check. No model call.
+kind: judging
+id: ap-understanding-haiku-compare-rules
+version: "2"
+
+environment: local  # every record must name it
+records: ap-understanding-haiku-compare@1
+evaluators: understanding-rules@2

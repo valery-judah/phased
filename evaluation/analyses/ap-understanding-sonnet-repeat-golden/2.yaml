@@ -1,0 +1,16 @@
+# Analysis manifest: 2 is 1 with the condition its question asks for. The experiment
+# asks whether three runs match the golden answer, so `golden@1` is expected to be
+# `all pass`. 1 expected `stable`, which three runs that all fail would meet too.
+# Written on 2025-11-25, after the results were read, so it is exploratory. The
+# experiment's other judging, by understanding-rules@1, has two checks that are mixed;
+# this question doesn't read them.
+kind: analysis
+id: ap-understanding-sonnet-repeat-golden
+version: "2"
+experiment: ap-understanding-sonnet-repeat@1
+judgings:
+  - ap-understanding-sonnet-repeat-checks@1   # understanding@1 and golden@1
+exploratory: true
+conditions:
+  - reads: golden@1
+    expect: all pass    # every repeat matches the golden answer on every stage

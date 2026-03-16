@@ -1,0 +1,81 @@
+# Output schema: the JSON answer of je-understanding@2.0 (understanding@2.0).
+# 2 is 1 with `U1`, `U2` allowed in `questions[].about`, to name a row of `source_users`
+# when an unexpected posting user posts through a source. The other rules are as in 1.
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Update of the understanding of the flows of transactions (understanding-update@2)
+type: object
+additionalProperties: false
+required: [streams, changes, questions, not_assessed]
+
+properties:
+  streams:   # every row of `combinations` belongs to exactly one stream
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, expectation, combinations, standing, note]
+      properties:
+        id: { type: string, pattern: "^S[1-9][0-9]*$" }
+        expectation:   # the expectation that describes the stream; null when none does
+          type: [string, "null"]
+          pattern: "^E[1-9][0-9]*$"
+        combinations:
+          type: array
+          minItems: 1
+          items: { type: string, pattern: "^C[1-9][0-9]*$" }
+        standing:
+          type: string
+          enum: [as_understood, changed, new, gone]
+        note: { type: string, minLength: 1 }
+
+  changes:   # exactly the rows of `combinations` whose amount_change is at or over the
+             # threshold, either way
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [combination, stream, coverage, covered_by, note, corroborate_with]
+      properties:
+        combination: { type: string, pattern: "^C[1-9][0-9]*$" }
+        stream: { type: string, pattern: "^S[1-9][0-9]*$" }
+        coverage:
+          type: string
+          enum: [covered, partly_covered, not_covered]
+        covered_by:   # expectations, known events, or the rows a row of payments
+                      # follows; [] when not covered
+          type: array
+          items: { type: string, pattern: "^[EKC][1-9][0-9]*$" }
+        note: { type: string, minLength: 1 }
+        # what would support a known event in covered_by; null if it has none
+        corroborate_with:
+          type: [string, "null"]
+          minLength: 1
+
+  questions:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [about, topic, assertion, ask, question, corroborate_with]
+      properties:
+        about:
+          type: array
+          minItems: 1
+          items: { type: string, pattern: "^[CEKSU][1-9][0-9]*$" }
+        topic:
+          type: string
+          enum: [nature, process_and_controls, reason_for_change, related_stream]
+        assertion:
+          type: [string, "null"]
+          enum: [cutoff, classification, completeness, existence, accuracy, null]
+        ask:
+          type: string
+          enum: [process_owner, preparer, approver, system_owner, management]
+        question: { type: string, minLength: 1 }
+        corroborate_with: { type: string, minLength: 1 }
+
+  not_assessed:   # what the population and the context do not let the helper assess
+    type: array
+    minItems: 1
+    items: { type: string, minLength: 1 }

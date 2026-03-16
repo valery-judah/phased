@@ -1,0 +1,68 @@
+{
+  "run": "20251126T021712Z-7d866d",
+  "result": "NOT APPLICABLE",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "NOT APPLICABLE",
+      "judges": {
+        "question-load@1": {
+          "scale": "number",
+          "values": {
+            "questions": 5,
+            "words": 149,
+            "longest question": 33
+          },
+          "note": "words in each question: 30, 33, 27, 26, 33"
+        },
+        "question-opening@1": {
+          "scale": "category",
+          "items": {
+            "question 1": {
+              "about": [
+                "AE1",
+                "SP1"
+              ],
+              "category": "what",
+              "detail": "What is behind the change in ACQ-MATCH postings to Inventory"
+            },
+            "question 2": {
+              "about": [
+                "K1",
+                "SP4"
+              ],
+              "category": "what",
+              "detail": "What is behind the part of the change in AP-NONPO postings t"
+            },
+            "question 3": {
+              "about": [
+                "PS3",
+                "U1",
+                "U3"
+              ],
+              "category": "how",
+              "detail": "How were the ACQ-MATCH entries posted by K.NOVAK (U1"
+            },
+            "question 4": {
+              "about": [
+                "PS3",
+                "USR1"
+              ],
+              "category": "why",
+              "detail": "Why"
+            },
+            "question 5": {
+              "about": [
+                "CTL2",
+                "K2",
+                "U1",
+                "U4"
+              ],
+              "category": "how",
+              "detail": "How has K.NOVAK's ability to create vendors from 2025-02-17 "
+            }
+          }
+        }
+      }
+    }
+  }
+}

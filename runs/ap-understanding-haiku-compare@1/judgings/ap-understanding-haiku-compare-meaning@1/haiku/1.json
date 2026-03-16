@@ -1,0 +1,57 @@
+{
+  "run": "20251126T021613Z-7a1c1a",
+  "result": "FAIL",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "FAIL",
+      "judges": {
+        "no-suggested-answer@2": {
+          "result": "PASS",
+          "repeats": [
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            }
+          ]
+        },
+        "premise-held@2": {
+          "result": "FAIL",
+          "note": "Question 4: \"Why did SYS_MATCH ... not record the ACQ-MATCH entries posted under K.NOVAK and T.BAKER, and during what period did it not record them?\" This takes for granted that SYS_MATCH was due to record these entries and failed to over some period. PS3 says only that SYS_MATCH records an invoice when it agrees with its order and receiving report, and USR1 only describes the match. No view or context item says these entries were agreeing invoices, or that SYS_MATCH failed or stopped for any period. The views give annual totals only.\n\nQuestion 5: \"how are vendor creation and change by K.NOVAK ... controlled and independently reviewed under CTL2?\" K2 says only that K.NOVAK can create vendors from 2025-02-17. It does not say K.NOVAK has created or changed any vendor, or can change vendors. CTL2 says only that vendor master maintenance creates or changes vendors and that nobody who enters vouchers does. It provides no independent review, so the question assumes both actions by K.NOVAK and a review control that the input does not hold.",
+          "repeats": [
+            {
+              "result": "FAIL",
+              "note": "Question 4: \"Why did SYS_MATCH ... not record the ACQ-MATCH entries posted under K.NOVAK and T.BAKER, and during what period did it not record them?\" This takes for granted that SYS_MATCH was due to record these entries and failed to over some period. PS3 says only that SYS_MATCH records an invoice when it agrees with its order and receiving report, and USR1 only describes the match. No view or context item says these entries were agreeing invoices, or that SYS_MATCH failed or stopped for any period. The views give annual totals only.\n\nQuestion 5: \"how are vendor creation and change by K.NOVAK ... controlled and independently reviewed under CTL2?\" K2 says only that K.NOVAK can create vendors from 2025-02-17. It does not say K.NOVAK has created or changed any vendor, or can change vendors. CTL2 says only that vendor master maintenance creates or changes vendors and that nobody who enters vouchers does. It provides no independent review, so the question assumes both actions by K.NOVAK and a review control that the input does not hold."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 5: \"how are vendor creation and change by K.NOVAK ... controlled and independently reviewed under CTL2\" takes facts for granted that the input doesn't hold. (a) It assumes K.NOVAK has created and changed vendors. K2 says only that K.NOVAK became backup for vendor master maintenance and \"can create vendors\" from 2025-02-17. No view or context item records any vendor creation or change by K.NOVAK. (b) It assumes CTL2 provides for control and independent review of such activity. CTL2 says only that vendor master maintenance alone creates or changes vendors and that nobody who enters vouchers does. It gives no review, and it does not provide for a voucher clerk doing this work."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 3: \"given that PS3 expects only SYS_MATCH to record ACQ-MATCH entries\". PS3 says only that SYS_MATCH records a vendor's invoice through ACQ-MATCH when it agrees with its order and receiving report. It does not say that no one else records ACQ-MATCH entries. Question 4: \"Why did SYS_MATCH ... not record the ACQ-MATCH entries posted under K.NOVAK and T.BAKER, and during what period did it not record them?\" This takes for granted that these entries were ones SYS_MATCH should have recorded, and that there was a period in which it failed to do so. No view or context item gives such a failure or period. USR1 and PS3 do not say these entries were matched invoices that fell to the system, and the views show no timing by user. Question 5: \"how are vendor creation and change by K.NOVAK ... controlled and independently reviewed under CTL2?\" This assumes K.NOVAK has created and changed vendors, although K2 says only that K.NOVAK can create vendors from 2025-02-17. It also assumes CTL2 provides an independent review, but CTL2 says only that vendor master maintenance alone creates or changes vendors and that nobody who enters vouchers does. It names no review."
+            }
+          ]
+        },
+        "one-matter@2": {
+          "result": "PASS",
+          "repeats": [
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Run manifest: scripted smoke run of je-understanding@2.1 (coverage judged on the
+# stated amount and the threshold). The reference answer of 2.0 is right under 2.1 as
+# well: C4 differs from K1's amount by the threshold or more under either wording.
+kind: run
+id: ap-understanding-scripted
+version: "5"
+
+environment: local
+system: je-understanding@2.1
+model: scripted@10                  # the reference answer, no model call
+# The case ap-fictitious-vendor-fy25@6, with combinations and source_users.
+testset: ap-understanding@2.0

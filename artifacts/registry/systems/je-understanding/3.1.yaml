@@ -1,0 +1,20 @@
+# System: updates the understanding of the flows of transactions in one account.
+# 3.1 is 3.0 with the prompt understanding@3.1: numbers copied from cells and context as
+# written (no misplaced commas such as `1,990569` in 7-digit integers), and
+# `assertion: null` clarified on process and automated-interface inquiries.
+kind: pipeline
+id: je-understanding
+version: "3.1"
+engine: phased@0.13.0
+
+inputs:
+  population: je-population@4  # needs the views `combinations` and `source_users`
+  context: audit-context@3
+
+output_format: understanding-update@3   # evaluation/evals/understanding.py checks it
+
+phases:
+  - id: understanding
+    prompt: understanding@3.1
+    receives: [population.scope, population.views, context]
+    max_output_tokens: 40000

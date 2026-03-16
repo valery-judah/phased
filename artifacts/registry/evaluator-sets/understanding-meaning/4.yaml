@@ -1,0 +1,13 @@
+# Evaluator set: no-suggested-answer@3 alone, asked about each question. The evaluators
+# of understanding-meaning@3 that don't change aren't asked again. Its judging costs one
+# model call for each repeat on each answer that can be read, and runs only on the
+# user's yes. Sonnet judges answers Sonnet wrote, so it may favor them; no other model
+# config of the registry reads as carefully.
+kind: evaluator-set
+id: understanding-meaning
+version: "4"
+
+evaluators:
+  - evaluator: no-suggested-answer@3
+    model: sonnet-5.5-claude-code@2
+    repeat: 3  # times asked about each trace; the repeats must agree on each question

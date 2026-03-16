@@ -1,0 +1,20 @@
+# System: transaction streams and inquiries, to understand the flows of transactions.
+# 3.2 is 3.1 with max_output_tokens 40000 in place of 16000. Thinking counts toward the
+# limit: at medium effort Haiku 5.5 thought for about 15,700 of the 16,000 tokens, and
+# the answer passed the limit in three of the nine calls of its three runs of 3.1
+# (docs/workstreams/ws001_prompt_refactor.md, section 6.8).
+kind: pipeline
+id: je-streams
+version: "3.2"
+engine: phased@0.13.0
+
+inputs:
+  population: je-population@1
+
+output_format: transaction-streams@3    # checked in evaluation/evals/streams.py
+
+phases:
+  - id: streams
+    prompt: streams@3.1
+    receives: [population.scope, population.views]
+    max_output_tokens: 40000

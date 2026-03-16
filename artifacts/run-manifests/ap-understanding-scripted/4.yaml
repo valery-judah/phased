@@ -1,0 +1,11 @@
+# Run manifest: scripted smoke run of je-understanding@2.0 (`combinations` by source and
+# posting pattern, `source_users` by source and posting user).
+kind: run
+id: ap-understanding-scripted
+version: "4"
+
+environment: local
+system: je-understanding@2.0
+model: scripted@10                  # the reference answer, no model call
+# The case ap-fictitious-vendor-fy25@6, with combinations and source_users.
+testset: ap-understanding@2.0

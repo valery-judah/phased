@@ -1,0 +1,304 @@
+{
+  "conclusion": "undetermined",
+  "conditions": [
+    {
+      "reads": "others",
+      "expect": "not worsened",
+      "arm": "haiku",
+      "result": "undetermined",
+      "read": [
+        {
+          "judge": "no-suggested-answer@2",
+          "result": "neither",
+          "counts": "1 case: 1 within the spread"
+        },
+        {
+          "judge": "premise-held@2",
+          "result": "undetermined",
+          "counts": "1 case: 1 undetermined"
+        },
+        {
+          "judge": "one-matter@2",
+          "result": "met",
+          "counts": "1 case: 1 the same"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "judging": "ap-understanding-haiku-compare-meaning@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "no-suggested-answer@2",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "within the spread"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-meaning@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "premise-held@2",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "undetermined"
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-meaning@1",
+      "baseline": "baseline",
+      "arm": "haiku",
+      "judge": "one-matter@2",
+      "cases": {
+        "ap-fictitious-vendor-fy25@10": "the same"
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "judging": "ap-understanding-haiku-compare-meaning@1",
+      "arm": "baseline",
+      "judge": "no-suggested-answer@2",
+      "cases": {
+        "all pass": 0,
+        "all fail": 1,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-meaning@1",
+      "arm": "haiku",
+      "judge": "no-suggested-answer@2",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 1,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-meaning@1",
+      "arm": "baseline",
+      "judge": "premise-held@2",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 1,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-meaning@1",
+      "arm": "haiku",
+      "judge": "premise-held@2",
+      "cases": {
+        "all pass": 0,
+        "all fail": 1,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-meaning@1",
+      "arm": "baseline",
+      "judge": "one-matter@2",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-meaning@1",
+      "arm": "haiku",
+      "judge": "one-matter@2",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    }
+  ],
+  "cases": [
+    {
+      "judging": "ap-understanding-haiku-compare-meaning@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "no-suggested-answer@2",
+      "agreement": "all fail",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "FAIL",
+          "unreadable": false
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "FAIL",
+          "unreadable": false
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "FAIL",
+          "unreadable": false
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-meaning@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "no-suggested-answer@2",
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS",
+          "unreadable": false
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "FAIL",
+          "unreadable": false
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "FAIL",
+          "unreadable": false
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-meaning@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "premise-held@2",
+      "agreement": "incomplete",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "NOT JUDGEABLE",
+          "unreadable": false
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "FAIL",
+          "unreadable": false
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "FAIL",
+          "unreadable": false
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-meaning@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "premise-held@2",
+      "agreement": "all fail",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "FAIL",
+          "unreadable": false
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "FAIL",
+          "unreadable": false
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "FAIL",
+          "unreadable": false
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-meaning@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "one-matter@2",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021532Z-a1af38",
+          "value": "PASS",
+          "unreadable": false
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021712Z-7d866d",
+          "value": "PASS",
+          "unreadable": false
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021851Z-49e426",
+          "value": "PASS",
+          "unreadable": false
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "judging": "ap-understanding-haiku-compare-meaning@1",
+      "arm": "haiku",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "one-matter@2",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251126T021613Z-7a1c1a",
+          "value": "PASS",
+          "unreadable": false
+        },
+        {
+          "repeat": 2,
+          "run": "20251126T021756Z-814d67",
+          "value": "PASS",
+          "unreadable": false
+        },
+        {
+          "repeat": 3,
+          "run": "20251126T021934Z-9d9f22",
+          "value": "PASS",
+          "unreadable": false
+        }
+      ],
+      "missing": 0
+    }
+  ],
+  "missing": [
+    "ap-understanding-haiku-compare-meaning@1, baseline, ap-fictitious-vendor-fy25@10, premise-held@2: 0 of 2  incomplete: 1 NOT JUDGEABLE"
+  ]
+}

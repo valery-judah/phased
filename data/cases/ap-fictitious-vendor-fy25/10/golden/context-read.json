@@ -1,0 +1,49 @@
+{
+  "prompt": "understanding@3.2, What you receive",
+  "made_by": "hand",
+  "prior_streams": [
+    {
+      "id": "PS1",
+      "source": "AP-NONPO",
+      "posting_users": ["K.NOVAK", "T.BAKER"],
+      "accounts": ["Repairs and maintenance", "Utilities", "Professional fees", "Freight and distribution expense"],
+      "pays_vouchers_of": []
+    },
+    {
+      "id": "PS2",
+      "source": "DM-JOURNAL",
+      "posting_users": ["T.BAKER"],
+      "accounts": ["Purchase returns and allowances"],
+      "pays_vouchers_of": []
+    },
+    {
+      "id": "PS3",
+      "source": "ACQ-MATCH",
+      "posting_users": ["SYS_MATCH"],
+      "accounts": ["Inventory"],
+      "pays_vouchers_of": []
+    },
+    {
+      "id": "PS4",
+      "source": "CD-RUN",
+      "posting_users": ["SYS_PAY"],
+      "accounts": ["Cash in bank"],
+      "pays_vouchers_of": ["PS1", "PS3"]
+    }
+  ],
+  "automated_users": [
+    {"id": "USR1", "posting_user": "SYS_MATCH"},
+    {"id": "USR2", "posting_user": "SYS_PAY"}
+  ],
+  "analytical_expectations": [
+    {
+      "id": "AE1",
+      "speaks_of": ["PS3", "PS1"],
+      "amount": null
+    }
+  ],
+  "known_events": [
+    {"id": "K1", "account": "Repairs and maintenance", "source": null, "amount": 200000, "amount_as_written": "200,000", "changes_access_or_control": false, "user": null, "control": null},
+    {"id": "K2", "account": null, "source": null, "amount": null, "amount_as_written": null, "changes_access_or_control": true, "user": "K.NOVAK", "control": "CTL2"}
+  ]
+}

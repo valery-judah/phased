@@ -1,0 +1,7 @@
+# Model config: no model call; each phase answers with 15/<case>@<version>/<phase>.json.
+# 15 is 14 for ap-understanding@3.2 (version 10 of the case), in understanding-update@4:
+# the rows are SP1, SP2 and so on, and a stream lists its `source_patterns`.
+kind: model
+id: scripted
+version: "15"
+api: scripted

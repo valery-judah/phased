@@ -1,0 +1,15 @@
+# The first analysis manifest (docs/evaluation/analysis-model.md, "What the first
+# experiments showed"): the question of ap-understanding-sonnet-repeat@1, "Do three runs
+# of je-understanding@3.3 on Sonnet 5.5 match the golden answer on the same stages?", as
+# one condition.
+kind: analysis
+id: ap-understanding-sonnet-repeat-golden
+version: "1"
+experiment: ap-understanding-sonnet-repeat@1
+judgings:
+  - ap-understanding-sonnet-repeat-checks@1   # understanding@1 and golden@1
+# Written on 2025-11-25, after the results of the judging were read.
+exploratory: true
+conditions:
+  - reads: golden@1
+    expect: stable    # no case is mixed: the three repeats agree

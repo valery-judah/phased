@@ -1,0 +1,20 @@
+# System: transaction streams and inquiries, to understand the flows of transactions.
+# 3.4 is 3.3 with the preparer named the posting user: the view `posting_users` in
+# je-population@3, the prompt streams@3.3, and a stream's field `posting_user` in
+# transaction-streams@4. The role to ask keeps `preparer`.
+# Cases: ap-streams@1.1.
+kind: pipeline
+id: je-streams
+version: "3.4"
+engine: phased@0.13.0
+
+inputs:
+  population: je-population@3
+
+output_format: transaction-streams@4    # checked in evaluation/evals/streams.py
+
+phases:
+  - id: streams
+    prompt: streams@3.3
+    receives: [population.scope, population.views]
+    max_output_tokens: 40000

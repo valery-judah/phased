@@ -1,0 +1,130 @@
+{
+  "streams": [
+    {
+      "id": "S1",
+      "expectation": "E3",
+      "combinations": [
+        "C1"
+      ],
+      "standing": "changed",
+      "note": "E3 names ACQ-MATCH, SYS_MATCH and Inventory, and the one row has them. The row is in changes."
+    },
+    {
+      "id": "S2",
+      "expectation": "E1",
+      "combinations": [
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "standing": "changed",
+      "note": "E1 names AP-NONPO, K.NOVAK and T.BAKER, and four expense accounts. The eight rows have these and no other. Two of the rows are in changes."
+    },
+    {
+      "id": "S3",
+      "expectation": "E4",
+      "combinations": [
+        "C10"
+      ],
+      "standing": "changed",
+      "note": "E4 names CD-RUN, SYS_PAY and Cash in bank, and the one row has them. The row is in changes."
+    },
+    {
+      "id": "S4",
+      "expectation": "E2",
+      "combinations": [
+        "C11"
+      ],
+      "standing": "as_understood",
+      "note": "E2 names DM-JOURNAL, T.BAKER and Purchase returns and allowances, and the one row has them. Its amount_change is under the threshold."
+    }
+  ],
+  "changes": [
+    {
+      "combination": "C1",
+      "stream": "S1",
+      "coverage": "partly_covered",
+      "covered_by": [
+        "E8"
+      ],
+      "note": "E8 has about 7% more merchandise orders at prices like those of FY24. Entries rose from 560 to 601, and amount_change is 1,652,032 against 15,732,822 in FY24. E8 states no amount, so the cells do not say whether it accounts for all of the change.",
+      "corroborate_with": null
+    },
+    {
+      "combination": "C4",
+      "stream": "S2",
+      "coverage": "not_covered",
+      "covered_by": [],
+      "note": "K1 speaks of Repairs and maintenance but names T.BAKER as the clerk who enters the contract's invoices, so it does not cover K.NOVAK's row. E8 speaks of service invoices as a whole and does not single out this row. Its amount rose from 152,777 to 380,348 and its entries from 41 to 52.",
+      "corroborate_with": null
+    },
+    {
+      "combination": "C8",
+      "stream": "S2",
+      "coverage": "covered",
+      "covered_by": [
+        "K1"
+      ],
+      "note": "K1 states a lift maintenance contract of about 200,000 GBP a year, charged to Repairs and maintenance and entered by T.BAKER. The amount_change of this row is 203,361, about the same size.",
+      "corroborate_with": "The lift maintenance contract and its invoices for FY25."
+    },
+    {
+      "combination": "C10",
+      "stream": "S3",
+      "coverage": "partly_covered",
+      "covered_by": [
+        "E4",
+        "C1",
+        "C4",
+        "C8"
+      ],
+      "note": "E4 has SYS_PAY pay the vouchers that are due, so this row follows the rows of vouchers. Of those in changes, C8 is covered, C1 is partly covered and C4 is not covered.",
+      "corroborate_with": null
+    }
+  ],
+  "questions": [
+    {
+      "about": [
+        "C1"
+      ],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "What is behind the rise in ACQ-MATCH postings to Inventory, from 15,732,822 in 560 entries in FY24 to 17,384,854 in 601 entries in FY25?",
+      "corroborate_with": "Purchases by vendor for both periods, and the price changes agreed with the main vendors."
+    },
+    {
+      "about": [
+        "C4"
+      ],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "What is behind the rise in K.NOVAK's AP-NONPO postings to Repairs and maintenance, from 152,777 in 41 entries in FY24 to 380,348 in 52 entries in FY25?",
+      "corroborate_with": "A list of the vendors and invoices behind these entries in both periods, with the date each vendor was created."
+    },
+    {
+      "about": [
+        "K2",
+        "E6"
+      ],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "management",
+      "question": "E1 has K.NOVAK enter vouchers and K2 lets K.NOVAK create vendors from 2025-02-17: who reviews a vendor that K.NOVAK creates?",
+      "corroborate_with": "The log of vendors created or changed since 2025-02-17, with the user, and the record of its review."
+    }
+  ],
+  "not_assessed": [
+    "The views hold no vendors and no documents, so which vendors or invoices are behind a row was not assessed.",
+    "Who approved an entry is not in the views.",
+    "Whether the population is complete and agrees with the general ledger was not assessed.",
+    "The rows whose amount_change is under the threshold were not set against the context one by one.",
+    "What management said in K1 and K2 was taken as stated and was not corroborated."
+  ]
+}

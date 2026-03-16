@@ -1,0 +1,74 @@
+{
+  "streams": [
+    {
+      "id": "S1",
+      "source": "CD-JOURNAL",
+      "preparer": "SYS_AP",
+      "other_side_account": "Cash in bank",
+      "posting_pattern": "P1",
+      "direction": "debit",
+      "totals_view": "sources",
+      "months": { "current": "all", "prior": "all" },
+      "amount": { "current": 1200000, "prior": 1200000 },
+      "entries": { "current": 12, "prior": 12 },
+      "status": "unchanged",
+      "inference_notes": "Shared preparer SYS_AP in FY25 (4,200,000 across 13 entries) inferred from exact FY24 match (1,200,000, 12 entries); monthly cadence assumes equal entry sizes at the 100,000 trend baseline."
+    },
+    {
+      "id": "S2",
+      "source": "ACQ-JOURNAL",
+      "preparer": "J.MILLER",
+      "other_side_account": "Inventory",
+      "posting_pattern": "P2",
+      "direction": "credit",
+      "totals_view": "sources",
+      "months": { "current": ["Apr", "Oct"], "prior": ["Apr", "Oct"] },
+      "amount": { "current": 1000000, "prior": 1000000 },
+      "entries": { "current": 2, "prior": 2 },
+      "status": "unchanged",
+      "inference_notes": "Source, preparer, other-side account, and P2 match directly; Apr and Oct months are inferred from the 600,000 trend cells assuming equal entry sizes."
+    },
+    {
+      "id": "S3",
+      "source": "EDI-INVOICE",
+      "preparer": "SYS_AP",
+      "other_side_account": "Equipment",
+      "posting_pattern": "P3",
+      "direction": "credit",
+      "totals_view": "sources",
+      "months": { "current": ["Dec"], "prior": [] },
+      "amount": { "current": 3000000, "prior": null },
+      "entries": { "current": 1, "prior": null },
+      "status": "started",
+      "inference_notes": "Preparer SYS_AP is shared with S1 in FY25; Dec posting is inferred from the Dec FY25 trend cell of 3,100,000 sitting above the 100,000 baseline."
+    },
+    {
+      "id": "S4",
+      "source": "DM-JOURNAL",
+      "preparer": "R.SINGH",
+      "other_side_account": "Purchase returns and allowances",
+      "posting_pattern": "P4",
+      "direction": "debit",
+      "totals_view": "sources",
+      "months": { "current": [], "prior": ["Mar", "Sep"] },
+      "amount": { "current": null, "prior": 600000 },
+      "entries": { "current": null, "prior": 2 },
+      "status": "stopped",
+      "inference_notes": "Source, preparer, other-side account, and P4 match directly in FY24; Mar and Sep months are inferred from the FY24 trend cells of 400,000 assuming equal entry sizes."
+    }
+  ],
+  "questions": [
+    {
+      "stream": "S3",
+      "related_streams": [],
+      "audit_focus": ["process_and_controls", "cutoff", "classification"],
+      "question": "EDI-INVOICE posted 3,000,000 in 1 FY25 entry crediting Accounts payable against Equipment (with Dec trend at 3,100,000) and none in FY24. How is this new EDI feed initiated, matched to purchase orders and receiving reports, and approved? When was the equipment shipped and received, what are the shipping terms (FOB shipping point vs. FOB destination), and does the liability belong in FY25?"
+    },
+    {
+      "stream": "S4",
+      "related_streams": [],
+      "audit_focus": ["completeness", "period_change"],
+      "question": "DM-JOURNAL debited Accounts payable against Purchase returns and allowances for 600,000 across 2 entries in FY24 and had no postings in FY25. Did vendor returns and allowances stop in FY25, or were debit memos recorded through another journal or netted inside vendor invoices?"
+    }
+  ]
+}

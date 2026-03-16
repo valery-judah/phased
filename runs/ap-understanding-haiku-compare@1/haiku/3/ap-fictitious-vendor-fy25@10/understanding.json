@@ -1,0 +1,156 @@
+{
+  "streams": [
+    {
+      "id": "S1",
+      "prior_stream": "PS3",
+      "source_patterns": [
+        "SP1"
+      ],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "unexpected_users",
+      "unexpected_source_users": [
+        "U1",
+        "U3"
+      ],
+      "note": "SP1 posts Dr Inventory / Cr Accounts payable on ACQ-MATCH, matching PS3's account. U2 (SYS_MATCH) is the only posting user PS3 names for this source; U1 (K.NOVAK, 3 entries) and U3 (T.BAKER, 76 entries) also post here, and both are first recorded in FY25."
+    },
+    {
+      "id": "S2",
+      "prior_stream": "PS1",
+      "source_patterns": [
+        "SP2",
+        "SP3",
+        "SP4",
+        "SP5"
+      ],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "as_expected",
+      "unexpected_source_users": [],
+      "note": "SP2 to SP5 post on AP-NONPO to Freight and distribution expense, Professional fees, Repairs and maintenance and Utilities, all named in PS1. The only posting users are K.NOVAK (U4) and T.BAKER (U5), both named in PS1."
+    },
+    {
+      "id": "S3",
+      "prior_stream": "PS4",
+      "source_patterns": [
+        "SP6"
+      ],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "as_expected",
+      "unexpected_source_users": [],
+      "note": "SP6 posts Dr Accounts payable / Cr Cash in bank on CD-RUN, matching PS4's account. The only posting user is SYS_PAY (U6), named in PS4."
+    },
+    {
+      "id": "S4",
+      "prior_stream": "PS2",
+      "source_patterns": [
+        "SP7"
+      ],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "as_expected",
+      "unexpected_source_users": [],
+      "note": "SP7 posts Dr Accounts payable / Cr Purchase returns and allowances on DM-JOURNAL, matching PS2's account. The only posting user is T.BAKER (U7), named in PS2."
+    }
+  ],
+  "changes": [
+    {
+      "source_pattern": "SP1",
+      "stream": "S1",
+      "coverage": "not_covered",
+      "covered_by": [],
+      "note": "SP1 amount_change is 1652032 against the threshold of 100000. AE1 gives a rate on merchandise orders for the whole stream, and K1 and K2 do not name this source or account, so neither speaks of this row.",
+      "corroborate_with": null
+    },
+    {
+      "source_pattern": "SP4",
+      "stream": "S2",
+      "coverage": "partly_covered",
+      "covered_by": [
+        "K1"
+      ],
+      "note": "SP4 amount_change is 387656 against the threshold of 100000. K1 states Pennine Lift Maintenance Ltd contract spend of about 200,000 GBP to be charged to Repairs and maintenance, which is the account SP4 posts to. The difference between amount_change and the stated 200,000 is not explained by K1 and is at or over the threshold.",
+      "corroborate_with": "The executed Pennine Lift Maintenance Ltd contract and the vendor's invoice summary for FY25, with voucher activity by vendor for both periods and the vendor creation date."
+    },
+    {
+      "source_pattern": "SP6",
+      "stream": "S3",
+      "coverage": "not_covered",
+      "covered_by": [],
+      "note": "SP6 amount_change is 1990569 against the threshold of 100000. Payments track the vouchers they settle (PS4 follows SP1, SP2 to SP5), and SP1 is itself not covered, so SP6 cannot be covered by reference to them.",
+      "corroborate_with": null
+    }
+  ],
+  "questions": [
+    {
+      "about": [
+        "SP1",
+        "PS3",
+        "U1",
+        "U3"
+      ],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "What is behind the change of 1652032 in the ACQ-MATCH to Inventory row, given that it is not covered by any analytical expectation or known event?",
+      "corroborate_with": "Voucher activity on ACQ-MATCH by vendor and by posting user for both periods, with purchase order and receiving report references."
+    },
+    {
+      "about": [
+        "S1",
+        "PS3",
+        "U1",
+        "U3"
+      ],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "approver",
+      "question": "How were the ACQ-MATCH entries posted under K.NOVAK (U1) and T.BAKER (U3) initiated, matched and approved, given that PS3 names only SYS_MATCH as the posting user?",
+      "corroborate_with": "Approval records and walkthrough of a sample of U1 and U3 entries, with the underlying purchase orders, receiving reports and invoices."
+    },
+    {
+      "about": [
+        "SP4",
+        "K1",
+        "PS1"
+      ],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "What is behind the part of the change of 387656 on the AP-NONPO Repairs and maintenance row that is beyond the 200,000 GBP stated for the Pennine Lift Maintenance contract?",
+      "corroborate_with": "Voucher activity on AP-NONPO Repairs and maintenance by vendor for both periods, with vendor creation dates, and the Pennine Lift Maintenance Ltd contract."
+    },
+    {
+      "about": [
+        "K2",
+        "U4",
+        "U5"
+      ],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "management",
+      "question": "Since K.NOVAK became backup for vendor master maintenance on 2025-02-17, how are vendor creations by K.NOVAK reviewed independently, and who approves them?",
+      "corroborate_with": "Vendor master creation and change log from 2025-02-17 with user IDs, access-provisioning approval, and the record of independent review."
+    },
+    {
+      "about": [
+        "SP6",
+        "S3"
+      ],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "What is behind the change of 1990569 on the CD-RUN Cash in bank row, given that it is not covered by any analytical expectation or known event?",
+      "corroborate_with": "Payment run listing by voucher for both periods, and the cash book."
+    }
+  ],
+  " not_assessed": [
+    "Vendor identities and source documents for all entries.",
+    "Who approved each entry, beyond what the context states for PS1 and CTL1.",
+    "Timing within FY25 for source_users, so the start of K.NOVAK and T.BAKER postings on ACQ-MATCH cannot be dated from the views.",
+    "Whether the population is complete and reconciles to the general ledger trial balance.",
+    "Whether the K2 backup role was in use before 2025-02-17 or after it, beyond the date given."
+  ]
+}

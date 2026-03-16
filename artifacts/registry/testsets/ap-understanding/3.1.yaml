@@ -1,0 +1,10 @@
+# Test set: the simulated case, for je-understanding@3.2.
+# 3.1 has version 9 of the case: the same population and context, with the months of a
+# combination that doesn't post in every month written as a list (je-population@5).
+kind: testset
+id: ap-understanding
+version: "3.1"
+designed_by: claude
+
+cases:
+  - ap-fictitious-vendor-fy25@9   # version 8 with a combination's months as a list

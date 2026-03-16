@@ -1,0 +1,34 @@
+judging: ap-streams-scripted-repeat-checks@1
+environment: local
+records: ap-streams-scripted-repeat@1
+evaluator_set: streams-checks@1
+evaluators:
+- evaluator: streams@1
+runs:
+- run: 20251126T015615Z-e3eb45
+  record: baseline/1
+  system: je-streams@3.4
+  repeat:
+    experiment: ap-streams-scripted-repeat@1
+    arm: baseline
+    number: 1
+- run: 20251126T015615Z-5728fa
+  record: baseline/2
+  system: je-streams@3.4
+  repeat:
+    experiment: ap-streams-scripted-repeat@1
+    arm: baseline
+    number: 2
+- run: 20251126T015615Z-997fde
+  record: baseline/3
+  system: je-streams@3.4
+  repeat:
+    experiment: ap-streams-scripted-repeat@1
+    arm: baseline
+    number: 3
+evals: evals@0.8.0
+python: python@3.12.11
+execution:
+  status: completed
+  started: '2025-11-26T01:56:15Z'
+  ended: '2025-11-26T01:56:15Z'

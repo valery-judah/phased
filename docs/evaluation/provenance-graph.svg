@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="610" viewBox="0 0 760 610" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>Provenance graph of a run of ap-streams-scripted@4</title>
+<desc>The run used the run manifest, the system, the environment, the engine, the test set, the model config, the runner, Python and the artifacts library. The system names its prompt, the schema of its input and the schema of its answer. The test set names its three cases, the model config its scripted answers, the runner its locked libraries. The run produced its record. A dot marks each artifact whose digest the record keeps.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="760" height="610" fill="#FFFFFF"/>
+<g font-size="12" fill="#6B6A64" text-anchor="middle">
+<text x="212" y="18">used</text>
+<text x="440" y="18">names</text>
+<text x="114" y="322" text-anchor="start">produced</text>
+</g>
+<g fill="none" stroke="#888780" stroke-width="1.2">
+<path d="M192 230 H212"/>
+<path d="M212 52 V516"/>
+<path d="M212 52 H237" marker-end="url(#arrow)"/>
+<path d="M212 110 H237" marker-end="url(#arrow)"/>
+<path d="M212 168 H237" marker-end="url(#arrow)"/>
+<path d="M212 226 H237" marker-end="url(#arrow)"/>
+<path d="M212 284 H237" marker-end="url(#arrow)"/>
+<path d="M212 342 H237" marker-end="url(#arrow)"/>
+<path d="M212 400 H237" marker-end="url(#arrow)"/>
+<path d="M212 458 H237" marker-end="url(#arrow)"/>
+<path d="M212 516 H237" marker-end="url(#arrow)"/>
+<path d="M405 110 H440"/>
+<path d="M440 52 V168"/>
+<path d="M440 52 H477" marker-end="url(#arrow)"/>
+<path d="M440 110 H477" marker-end="url(#arrow)"/>
+<path d="M440 168 H477" marker-end="url(#arrow)"/>
+<path d="M405 284 H477" marker-end="url(#arrow)"/>
+<path d="M405 342 H477" marker-end="url(#arrow)"/>
+<path d="M405 400 H477" marker-end="url(#arrow)"/>
+<path d="M106 260 V377" marker-end="url(#arrow)"/>
+</g>
+<g text-anchor="middle" dominant-baseline="central">
+<g><rect x="20" y="200" width="172" height="60" rx="8" fill="#F1EFE8" stroke="#888780"/><text x="106" y="221" font-size="14" font-weight="600" fill="#2C2C2A">Run</text><text x="106" y="241" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#5F5E5A">20251126T164714Z-456102</text></g>
+<g><rect x="20" y="380" width="172" height="60" rx="8" fill="#F1EFE8" stroke="#888780"/><text x="106" y="401" font-size="14" font-weight="600" fill="#2C2C2A">Record</text><text x="106" y="421" font-size="12" fill="#5F5E5A">run.yaml, 6 trace files</text></g>
+
+<g><rect x="240" y="30" width="165" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7"/><text x="322" y="45" font-size="14" font-weight="600" fill="#26215C">Run manifest</text><text x="322" y="62" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#534AB7">ap-streams-scripted@4</text></g>
+<g><rect x="240" y="88" width="165" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7"/><text x="322" y="103" font-size="14" font-weight="600" fill="#26215C">System</text><text x="322" y="120" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#534AB7">je-streams@3.4</text></g>
+<g><rect x="240" y="146" width="165" height="44" rx="8" fill="#F1EFE8" stroke="#888780" stroke-dasharray="4 3"/><text x="322" y="161" font-size="14" font-weight="600" fill="#2C2C2A">Environment</text><text x="322" y="178" font-size="12" fill="#5F5E5A">local, by name only</text></g>
+<g><rect x="240" y="204" width="165" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56"/><text x="322" y="219" font-size="14" font-weight="600" fill="#04342C">Engine</text><text x="322" y="236" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#0F6E56">phased@0.20.0</text></g>
+<g><rect x="240" y="262" width="165" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7"/><text x="322" y="277" font-size="14" font-weight="600" fill="#26215C">Test set</text><text x="322" y="294" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#534AB7">ap-streams@1.1</text></g>
+<g><rect x="240" y="320" width="165" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7"/><text x="322" y="335" font-size="14" font-weight="600" fill="#26215C">Model config</text><text x="322" y="352" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#534AB7">scripted@8</text></g>
+<g><rect x="240" y="378" width="165" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56"/><text x="322" y="393" font-size="14" font-weight="600" fill="#04342C">Runner</text><text x="322" y="410" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#0F6E56">runner@0.8.0</text></g>
+<g><rect x="240" y="436" width="165" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56"/><text x="322" y="451" font-size="14" font-weight="600" fill="#04342C">Python</text><text x="322" y="468" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#0F6E56">python@3.12.11</text></g>
+<g><rect x="240" y="494" width="165" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56"/><text x="322" y="509" font-size="14" font-weight="600" fill="#04342C">Artifacts library</text><text x="322" y="526" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#0F6E56">artifacts@0.8.0</text></g>
+
+<g><rect x="480" y="30" width="260" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7"/><text x="610" y="45" font-size="14" font-weight="600" fill="#26215C">Prompt</text><text x="610" y="62" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#534AB7">streams@3.3</text></g>
+<g><rect x="480" y="88" width="260" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7"/><text x="610" y="103" font-size="14" font-weight="600" fill="#26215C">Input schema</text><text x="610" y="120" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#534AB7">je-population@3</text></g>
+<g><rect x="480" y="146" width="260" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7"/><text x="610" y="161" font-size="14" font-weight="600" fill="#26215C">Output schema</text><text x="610" y="178" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#534AB7">transaction-streams@4</text></g>
+<g><rect x="480" y="212" width="260" height="94" rx="8" fill="#EEEDFE" stroke="#534AB7"/><text x="610" y="232" font-size="14" font-weight="600" fill="#26215C">3 cases</text><text x="610" y="252" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#534AB7">ap-minimal-fy25@2</text><text x="610" y="270" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#534AB7">ap-changed-fy25@2</text><text x="610" y="288" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#534AB7">ap-multi-stream-fy25@2</text></g>
+<g><rect x="480" y="320" width="260" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7"/><text x="610" y="335" font-size="14" font-weight="600" fill="#26215C">Scripted answers</text><text x="610" y="352" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#534AB7">registry/models/scripted/8/</text></g>
+<g><rect x="480" y="378" width="260" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56"/><text x="610" y="393" font-size="14" font-weight="600" fill="#04342C">Locked libraries</text><text x="610" y="410" font-size="11.5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" fill="#0F6E56">runner/uv.lock</text></g>
+</g>
+<g fill="#5F5E5A">
+<circle cx="393" cy="100" r="3.5"/>
+<circle cx="393" cy="216" r="3.5"/>
+<circle cx="393" cy="332" r="3.5"/>
+<circle cx="393" cy="390" r="3.5"/>
+<circle cx="393" cy="506" r="3.5"/>
+<circle cx="728" cy="42" r="3.5"/>
+<circle cx="728" cy="100" r="3.5"/>
+<circle cx="728" cy="158" r="3.5"/>
+<circle cx="728" cy="224" r="3.5"/>
+<circle cx="728" cy="332" r="3.5"/>
+<circle cx="728" cy="390" r="3.5"/>
+</g>
+<text x="20" y="572" font-size="12" fill="#5F5E5A">Purple: in the registry · Teal: what ran it · Gray: the run and its record · Dashed: not versioned</text>
+<circle cx="24" cy="588" r="3.5" fill="#5F5E5A"/><text x="34" y="592" font-size="12" fill="#5F5E5A">Dot: run.yaml keeps its digest (sha256); the runner's digest covers runner/uv.lock</text>
+</svg>

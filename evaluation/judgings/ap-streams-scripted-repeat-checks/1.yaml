@@ -1,0 +1,9 @@
+# Judging manifest: the smoke check of judging. Scripted answers, so every result is the
+# same in each repeat.
+kind: judging
+id: ap-streams-scripted-repeat-checks
+version: "1"
+
+environment: local                     # every record must name it
+records: ap-streams-scripted-repeat@1  # every arm and repeat
+evaluators: streams-checks@1

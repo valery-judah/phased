@@ -1,0 +1,12 @@
+# Run manifest: 4 is 3 with je-understanding@1.2 on ap-understanding@1.4: the preparer
+# is named the posting user in the prompt, the views and the lines. The case's numbers
+# are those of version 4.
+kind: run
+id: ap-understanding-sonnet-claude-code
+version: "4"
+
+environment: local
+system: je-understanding@1.2
+model: sonnet-5.5-claude-code@2     # effort: medium
+# The case ap-fictitious-vendor-fy25@5, with a context and combinations.
+testset: ap-understanding@1.4

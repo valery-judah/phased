@@ -1,0 +1,87 @@
+{
+  "streams": [
+    {
+      "id": "S1",
+      "source": "CD-BATCH",
+      "preparer": "SYS_PAY",
+      "other_side_account": "Cash in bank",
+      "posting_pattern": "P1",
+      "totals_view": "sources",
+      "months": { "current": "all", "prior": "all" },
+      "amount": { "current": 1320000, "prior": 960000 },
+      "entries": { "current": 12, "prior": 12 },
+      "status": "changed",
+      "linked_by": "CD-BATCH matches Cash in bank and P1 on 1,320,000 across 12 entries in FY25 and 960,000 across 12 entries in FY24; SYS_PAY in FY24 matches CD-BATCH alone on 960,000 and 12 entries, and baseline months of trend hold 110,000 in FY25 and 80,000 in FY24 on the assumption of equal monthly entries."
+    },
+    {
+      "id": "S2",
+      "source": "INS-VOUCHER",
+      "preparer": "M.PATEL",
+      "other_side_account": "Prepaid insurance",
+      "posting_pattern": "P2",
+      "totals_view": "sources",
+      "months": { "current": ["Jan"], "prior": ["Jan"] },
+      "amount": { "current": 300000, "prior": 300000 },
+      "entries": { "current": 1, "prior": 1 },
+      "status": "unchanged",
+      "linked_by": "INS-VOUCHER matches Prepaid insurance and P2 on 300,000 and 1 entry in both periods; M.PATEL holds 1,500,000 across 4 entries in FY25 and 800,000 across 3 entries in FY24, matching INS-VOUCHER and ACQ-POST together, while Jan holds 410,000 in FY25 and 380,000 in FY24 above the baseline months of 110,000 and 80,000."
+    },
+    {
+      "id": "S3",
+      "source": "ACQ-POST",
+      "preparer": "M.PATEL",
+      "other_side_account": "Inventory",
+      "posting_pattern": "P3",
+      "totals_view": "sources",
+      "months": { "current": ["Feb", "Jun", "Oct"], "prior": ["Mar", "Sep"] },
+      "amount": { "current": 1200000, "prior": 500000 },
+      "entries": { "current": 3, "prior": 2 },
+      "status": "changed",
+      "linked_by": "ACQ-POST matches Inventory and P3 on 1,200,000 across 3 entries in FY25 and 500,000 across 2 entries in FY24; M.PATEL combines INS-VOUCHER and ACQ-POST, and Feb, Jun and Oct hold 510,000 in FY25 while Mar and Sep hold 330,000 in FY24 on the assumption of equal entries within each period."
+    },
+    {
+      "id": "S4",
+      "source": "EDI-FREIGHT",
+      "preparer": "SYS_PAY",
+      "other_side_account": "Freight and distribution expense",
+      "posting_pattern": "P4",
+      "totals_view": "sources",
+      "months": { "current": ["May", "Nov"], "prior": [] },
+      "amount": { "current": 900000, "prior": null },
+      "entries": { "current": 2, "prior": null },
+      "status": "started",
+      "linked_by": "EDI-FREIGHT matches Freight and distribution expense and P4 on 900,000 across 2 entries in FY25; SYS_PAY holds 2,220,000 across 14 entries in FY25, matching CD-BATCH and EDI-FREIGHT together, and May and Nov hold 560,000 in FY25 against 110,000 in baseline months on the assumption of equal entries."
+    },
+    {
+      "id": "S5",
+      "source": "DM-REBATE",
+      "preparer": "L.GOMEZ",
+      "other_side_account": "Purchase returns and allowances",
+      "posting_pattern": "P5",
+      "totals_view": "sources",
+      "months": { "current": [], "prior": ["Dec"] },
+      "amount": { "current": null, "prior": 680000 },
+      "entries": { "current": null, "prior": 1 },
+      "status": "stopped",
+      "linked_by": "DM-REBATE matches L.GOMEZ, Purchase returns and allowances and P5 on 680,000 and 1 entry in FY24, and Dec holds 760,000 in FY24 against 80,000 in baseline FY24 months."
+    }
+  ],
+  "questions": [
+    {
+      "stream": "S1",
+      "question": "What drove CD-BATCH disbursements against Cash in bank to move from 960,000 across 12 entries in FY24 to 1,320,000 across 12 entries in FY25?"
+    },
+    {
+      "stream": "S3",
+      "question": "What caused ACQ-POST credits to Accounts payable against Inventory to grow from 500,000 across 2 entries in FY24 to 1,200,000 across 3 entries in FY25?"
+    },
+    {
+      "stream": "S4",
+      "question": "Does EDI-FREIGHT (900,000 across 2 entries in FY25 against Freight and distribution expense) represent a new carrier EDI billing arrangement, and what controls govern automated supplier postings?"
+    },
+    {
+      "stream": "S5",
+      "question": "Why were no DM-REBATE entries against Purchase returns and allowances recorded in FY25 after 680,000 in December FY24—did supplier return or rebate terms change?"
+    }
+  ]
+}

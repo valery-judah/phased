@@ -1,0 +1,9 @@
+# Run manifest: scripted smoke run on all three Acquisition and payment cases.
+kind: run
+id: ap-streams-scripted
+version: "1"
+
+environment: local
+system: je-streams@2.0
+model: scripted@3                   # answers written in advance, no model call
+testset: ap-streams@1.0

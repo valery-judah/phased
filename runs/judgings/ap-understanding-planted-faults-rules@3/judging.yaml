@@ -1,0 +1,30 @@
+judging: ap-understanding-planted-faults-rules@3
+environment: local
+records:
+- ap-understanding-planted-faults
+question: Does open question first fail planted fault 1, and no other change?
+evaluator_set: understanding-rules@2
+evaluators:
+- evaluator: numbers@1
+- evaluator: question-form@2
+- evaluator: wording@1
+- evaluator: requests@1
+runs:
+- run: 20251126T011617Z-bc6e36
+  record: ap-understanding-planted-faults
+  system: je-understanding@3.3
+gives:
+  numbers@1:
+    scale: verdict
+  question-form@2:
+    scale: verdict
+  wording@1:
+    scale: verdict
+  requests@1:
+    scale: verdict
+evals: evals@0.13.0
+python: python@3.12.11
+execution:
+  status: completed
+  started: '2025-11-26T03:23:31Z'
+  ended: '2025-11-26T03:23:31Z'

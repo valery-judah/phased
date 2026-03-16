@@ -1,0 +1,12 @@
+# Test set: simulated Acquisition and payment cycle cases with a context and the view
+# `combinations`, for je-understanding@1.2 and later.
+# 1.4 has version 5 of the case: the view preparers is named posting_users
+# (je-population@3), and the column preparer of combinations and of the lines is named
+# posting_user. Its numbers, context and planning answer key are those of version 4.
+kind: testset
+id: ap-understanding
+version: "1.4"
+designed_by: claude
+
+cases:
+  - ap-fictitious-vendor-fy25@5   # a known new contract, a staff cut, an uncovered rise

@@ -1,0 +1,8 @@
+# Model config: no model call; each phase answers with 8/<case>@<version>/<phase>.json.
+# 8 holds the reference answers of je-streams@3.4 for ap-streams@1.1, in
+# transaction-streams@4: the answers of scripted@5 with each stream's `preparer` named
+# `posting_user`, and "preparer" in the notes named "posting user".
+kind: model
+id: scripted
+version: "8"
+api: scripted

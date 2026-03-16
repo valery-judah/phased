@@ -1,0 +1,145 @@
+{
+  "streams": [
+    {
+      "id": "S1",
+      "source": "CD-JOURNAL",
+      "preparer": "SYS_AP",
+      "other_side_account": "Cash in bank",
+      "posting_pattern": "P1",
+      "direction": "debit",
+      "totals_view": "sources",
+      "months": {
+        "current": "all",
+        "prior": "all"
+      },
+      "amount": {
+        "current": 1200000,
+        "prior": 1200000
+      },
+      "entries": {
+        "current": 12,
+        "prior": 12
+      },
+      "status": "unchanged",
+      "inference_notes": "Shared preparer SYS_AP in FY25 (4,200,000 across 13 entries) inferred from exact FY24 match (1,200,000, 12 entries); monthly cadence assumes equal entry sizes at the 100,000 trend baseline."
+    },
+    {
+      "id": "S2",
+      "source": "ACQ-JOURNAL",
+      "preparer": "J.MILLER",
+      "other_side_account": "Inventory",
+      "posting_pattern": "P2",
+      "direction": "credit",
+      "totals_view": "sources",
+      "months": {
+        "current": [
+          "Apr",
+          "Oct"
+        ],
+        "prior": [
+          "Apr",
+          "Oct"
+        ]
+      },
+      "amount": {
+        "current": 1000000,
+        "prior": 1000000
+      },
+      "entries": {
+        "current": 2,
+        "prior": 2
+      },
+      "status": "unchanged",
+      "inference_notes": "Source, preparer, other-side account, and P2 match directly; Apr and Oct months are inferred from the 600,000 trend cells assuming equal entry sizes."
+    },
+    {
+      "id": "S3",
+      "source": "EDI-INVOICE",
+      "preparer": "SYS_AP",
+      "other_side_account": "Equipment",
+      "posting_pattern": "P3",
+      "direction": "credit",
+      "totals_view": "sources",
+      "months": {
+        "current": [
+          "Dec"
+        ],
+        "prior": []
+      },
+      "amount": {
+        "current": 3000000,
+        "prior": null
+      },
+      "entries": {
+        "current": 1,
+        "prior": null
+      },
+      "status": "started",
+      "inference_notes": "Preparer SYS_AP is shared with S1 in FY25; Dec posting is inferred from the Dec FY25 trend cell of 3,100,000 sitting above the 100,000 baseline."
+    },
+    {
+      "id": "S4",
+      "source": "DM-JOURNAL",
+      "preparer": "R.SINGH",
+      "other_side_account": "Purchase returns and allowances",
+      "posting_pattern": "P4",
+      "direction": "debit",
+      "totals_view": "sources",
+      "months": {
+        "current": [],
+        "prior": [
+          "Mar",
+          "Sep"
+        ]
+      },
+      "amount": {
+        "current": null,
+        "prior": 600000
+      },
+      "entries": {
+        "current": null,
+        "prior": 2
+      },
+      "status": "stopped",
+      "inference_notes": "Source, preparer, other-side account, and P4 match directly in FY24; Mar and Sep months are inferred from the FY24 trend cells of 400,000 assuming equal entry sizes."
+    }
+  ],
+  "questions": [
+    {
+      "stream": "S3",
+      "related_streams": [],
+      "topic": "nature",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "What does the 1 EDI-INVOICE entry of 3,000,000 record, which credits Accounts payable against Equipment in FY25 and has no FY24 postings?",
+      "corroborate_with": "The purchase agreement or order and the supplier's invoice behind the entry."
+    },
+    {
+      "stream": "S3",
+      "related_streams": [],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "How are EDI-INVOICE entries started, matched to an order and a receipt, and approved before they post to Accounts payable?",
+      "corroborate_with": "The documentation of the interface and the approval record of this entry."
+    },
+    {
+      "stream": "S3",
+      "related_streams": [],
+      "topic": "nature",
+      "assertion": "cutoff",
+      "ask": "process_owner",
+      "question": "On what date was the item behind the EDI-INVOICE entry of 3,000,000 received, and under what delivery terms?",
+      "corroborate_with": "The record of receipt with its date, the delivery terms in the purchase agreement, and the carrier's shipping document."
+    },
+    {
+      "stream": "S4",
+      "related_streams": [],
+      "topic": "reason_for_change",
+      "assertion": "completeness",
+      "ask": "process_owner",
+      "question": "Why does DM-JOURNAL, which debited Accounts payable against Purchase returns and allowances for 600,000 in 2 entries in FY24, have no postings in FY25?",
+      "corroborate_with": "The FY25 entries to Purchase returns and allowances from any source, and the credits agreed with suppliers in FY25."
+    }
+  ]
+}

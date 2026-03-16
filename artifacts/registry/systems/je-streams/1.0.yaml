@@ -1,0 +1,16 @@
+# System: the first one-phase system: an account's transaction streams from its five
+# views. Why this task, its right answer and its checks:
+# docs/workstreams/ws001_transaction_streams.md.
+kind: pipeline
+id: je-streams
+version: "1.0"
+engine: phased@0.13.0
+
+inputs:
+  population: je-population@1
+
+phases:
+  - id: streams
+    prompt: streams@1.0
+    receives: [population.scope, population.views]
+    max_output_tokens: 6000

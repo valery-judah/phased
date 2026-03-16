@@ -1,0 +1,193 @@
+{
+  "run": "20251126T021851Z-49e426",
+  "result": "FAIL",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "FAIL",
+      "judges": {
+        "no-suggested-answer@3": {
+          "scale": "verdict",
+          "result": "FAIL",
+          "items": {
+            "question 1": {
+              "about": [
+                "AE1",
+                "SP1"
+              ],
+              "result": "PASS"
+            },
+            "question 2": {
+              "about": [
+                "K1",
+                "SP4"
+              ],
+              "result": "NOT JUDGEABLE",
+              "detail": "the repeats disagree: 2 FAIL, 1 PASS"
+            },
+            "question 3": {
+              "about": [
+                "PS3",
+                "U1",
+                "U3"
+              ],
+              "result": "PASS"
+            },
+            "question 4": {
+              "about": [
+                "PS3",
+                "USR1"
+              ],
+              "result": "FAIL",
+              "detail": "\"Why, and during what period, did SYS_MATCH not record the ACQ-MATCH entries\" takes it that SYS_MATCH should have recorded these entries and failed to do so for a period. This leads the client toward a system interruption or failure as the answer and sets no other reading beside it."
+            },
+            "question 5": {
+              "about": [
+                "CTL2",
+                "K2",
+                "U1",
+                "U4"
+              ],
+              "result": "PASS"
+            }
+          },
+          "repeats": [
+            {
+              "result": "FAIL",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "AE1",
+                    "SP1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 2": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"the part of the change ... beyond the about 200,000 GBP that K1 states management expects the Pennine Lift Maintenance Ltd contract to cost\" names one reading only, the new contract, and takes it as accounting for about 200,000 of the change. This leads the client to explain only the remainder, although K1 states an expected cost and does not show what part of the change the contract caused."
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 4": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"Why, and during what period, did SYS_MATCH not record the ACQ-MATCH entries\" takes it that SYS_MATCH should have recorded these entries and failed to do so for a period. This leads the client toward a system interruption or failure as the answer and sets no other reading beside it."
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            },
+            {
+              "result": "FAIL",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "AE1",
+                    "SP1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 2": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"the part of the change ... beyond the about 200,000 GBP that K1 states management expects the Pennine Lift Maintenance Ltd contract to cost\" names one reading only. It takes as given that the new contract explains about 200,000 of the increase, although that figure is only management's expectation, and leads the client to explain just the remainder."
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 4": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"Why, and during what period, did SYS_MATCH not record the ACQ-MATCH entries\" assumes these were entries SYS_MATCH would otherwise have recorded and that it failed to do so for a period. This leads the client toward an interruption or bypass of the automated match, with no other reading beside it, such as these being a different kind of entry."
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            },
+            {
+              "result": "FAIL",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "AE1",
+                    "SP1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 2": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "PASS"
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 4": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"Why, and during what period, did SYS_MATCH not record the ACQ-MATCH entries\" takes one reading as given: these were entries SYS_MATCH should have recorded, but it failed to or was unavailable for some period. It names no other possibility, such as entries that were never meant to go through the automated match, so it leads the client toward explaining a system lapse."
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

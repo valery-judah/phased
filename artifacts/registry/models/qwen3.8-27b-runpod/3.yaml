@@ -1,0 +1,18 @@
+# Model config: Qwen 3.8 27B on the RunPod serverless endpoint
+# "phased · Qwen3.8 27B FP8 · 32k" (vLLM, template vdd26m1kq2).
+kind: model
+id: qwen3.8-27b-runpod
+version: "3"
+# 3 is 2 with its comments corrected; same settings. 2 is 1 with a new endpoint: 1's
+# (cwp3vowvw2z89f, also 32k) never started a worker.
+
+api: openai-chat                                    # POST {url}/chat/completions
+url: https://api.runpod.ai/v2/3jqjrhwnvg2atf/openai/v1
+model: Qwen/Qwen3.8-27B-FP8
+# environments/local.yaml says which file sets it.
+key_from_env: RUNPOD_API_KEY
+temperature: 0
+extra:                                              # merged into every request
+  chat_template_kwargs: { enable_thinking: false }  # vLLM's switch for Qwen thinking
+# A cold start can take minutes.
+timeout_seconds: 600                                # per request

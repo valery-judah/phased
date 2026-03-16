@@ -1,0 +1,11 @@
+# Run manifest: 5 is 4 with `combinations` by source and posting pattern, and
+# `source_users` by source and posting user.
+kind: run
+id: ap-understanding-sonnet-claude-code
+version: "5"
+
+environment: local
+system: je-understanding@2.0
+model: sonnet-5.5-claude-code@2     # effort: medium
+# The case ap-fictitious-vendor-fy25@6, with combinations and source_users.
+testset: ap-understanding@2.0

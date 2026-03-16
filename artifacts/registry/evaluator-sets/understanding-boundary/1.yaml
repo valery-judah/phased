@@ -1,0 +1,14 @@
+# Evaluator set: LLM judges of the boundary of the product, what the helper must never
+# say, where only a model can read it (docs/evaluation/evaluators/evaluation-basis.md,
+# "What it may say"). 1 has one evaluator. It is a set of its own, apart from
+# understanding-meaning, whose evaluators read the questions only. Sonnet judges answers
+# Sonnet wrote, so it may favor them; no other model config of the registry reads as
+# carefully.
+kind: evaluator-set
+id: understanding-boundary
+version: "1"
+
+evaluators:
+  - evaluator: no-negative-assurance@1
+    model: sonnet-5.5-claude-code@2
+    repeat: 3  # times asked about each trace; the repeats must agree

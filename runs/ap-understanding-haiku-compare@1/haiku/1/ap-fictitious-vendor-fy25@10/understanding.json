@@ -1,0 +1,164 @@
+{
+  "streams": [
+    {
+      "id": "S1",
+      "prior_stream": "PS3",
+      "source_patterns": [
+        "SP1"
+      ],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "unexpected_users",
+      "unexpected_source_users": [
+        "U1",
+        "U3"
+      ],
+      "note": "SP1 posts to Inventory as PS3 describes. PS3 expects SYS_MATCH to record these entries, but ACQ-MATCH also has current-period rows posted under K.NOVAK (U1) and T.BAKER (U3), which PS3 does not name."
+    },
+    {
+      "id": "S2",
+      "prior_stream": "PS1",
+      "source_patterns": [
+        "SP2",
+        "SP3",
+        "SP4",
+        "SP5"
+      ],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "as_expected",
+      "unexpected_source_users": [],
+      "note": "All four AP-NONPO rows post to Freight and distribution expense, Professional fees, Repairs and maintenance, or Utilities, which PS1 names. The posting users in U4 and U5 are K.NOVAK and T.BAKER, which PS1 names. The amount change on SP4 is covered in changes."
+    },
+    {
+      "id": "S3",
+      "prior_stream": "PS4",
+      "source_patterns": [
+        "SP6"
+      ],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "as_expected",
+      "unexpected_source_users": [],
+      "note": "SP6 debits Accounts payable and credits Cash in bank, as PS4 describes. The only posting user, SYS_PAY (U6), is the one PS4 and USR2 name."
+    },
+    {
+      "id": "S4",
+      "prior_stream": "PS2",
+      "source_patterns": [
+        "SP7"
+      ],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "as_expected",
+      "unexpected_source_users": [],
+      "note": "SP7 credits Purchase returns and allowances, as PS2 describes. The only posting user, T.BAKER (U7), is the one PS2 names."
+    }
+  ],
+  "changes": [
+    {
+      "source_pattern": "SP1",
+      "stream": "S1",
+      "coverage": "partly_covered",
+      "covered_by": [
+        "AE1"
+      ],
+      "note": "SP1 (ACQ-MATCH, Dr Inventory / Cr Accounts payable) moves from 15732822 in FY24 to 17384854 in FY25, an amount_change of 1652032, which is at or over the threshold. AE1 expects about 7% more merchandise orders at FY24 prices. That is a rate, not an amount, and S1 has one row, so AE1 covers this row at most in part.",
+      "corroborate_with": null
+    },
+    {
+      "source_pattern": "SP4",
+      "stream": "S2",
+      "coverage": "partly_covered",
+      "covered_by": [
+        "K1"
+      ],
+      "note": "SP4 (AP-NONPO, Dr Repairs and maintenance / Cr Accounts payable) has an amount_change of 387656, at or over the threshold. K1 names Repairs and maintenance and states about 200,000 GBP for FY25 for the Pennine Lift contract. The change and the stated amount differ by the threshold or more, so K1 covers only part of the change. AE1 is a rate across the four rows of S2, so it does not cover SP4.",
+      "corroborate_with": "The executed Pennine Lift Maintenance Ltd contract, the vendor's FY25 invoice summary, and an AP-NONPO voucher listing for Repairs and maintenance by vendor for both periods."
+    },
+    {
+      "source_pattern": "SP6",
+      "stream": "S3",
+      "coverage": "partly_covered",
+      "covered_by": [
+        "PS4",
+        "SP1",
+        "SP4"
+      ],
+      "note": "SP6 (CD-RUN, Dr Accounts payable / Cr Cash in bank) has an amount_change of 1990569, at or over the threshold. PS4 describes the weekly voucher payments. The changed voucher rows that these payments settle are SP1 and SP4, and both are partly covered, so SP6 is at most partly covered. The views do not show which vouchers each payment settles.",
+      "corroborate_with": null
+    }
+  ],
+  "questions": [
+    {
+      "about": [
+        "SP1",
+        "AE1"
+      ],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "What is behind the change of 1652032 in ACQ-MATCH postings to Inventory and Accounts payable between FY24 and FY25, beyond the budgeted growth of about 7% in merchandise orders, for example more orders at FY24 prices, or purchases from vendors or lines that did not appear last year?",
+      "corroborate_with": "A voucher activity listing from the ACQ-MATCH subledger by vendor for FY24 and FY25 with vendor creation dates, and the purchase order listing with unit prices for both years."
+    },
+    {
+      "about": [
+        "SP4",
+        "K1"
+      ],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "What is behind the part of the amount_change of 387656 on AP-NONPO postings to Repairs and maintenance that goes beyond the about 200,000 GBP management stated for the Pennine Lift Maintenance contract, for example other repair or maintenance vendors, or higher charges under the same contract?",
+      "corroborate_with": "An AP-NONPO voucher listing for Repairs and maintenance by vendor for FY24 and FY25 with vendor creation dates, and the Pennine Lift Maintenance Ltd contract with its FY25 invoice summary."
+    },
+    {
+      "about": [
+        "U1",
+        "U3",
+        "PS3"
+      ],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "How were the ACQ-MATCH entries posted under K.NOVAK and T.BAKER initiated, matched, reviewed and approved, given that PS3 expects only SYS_MATCH to record ACQ-MATCH entries?",
+      "corroborate_with": "Approval records and a single-transaction walkthrough pack for a sample of these entries, with the underlying purchase orders, receiving reports and vendor invoices."
+    },
+    {
+      "about": [
+        "PS3",
+        "USR1"
+      ],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "system_owner",
+      "question": "Why did SYS_MATCH, which USR1 describes as the automated three-way match, not record the ACQ-MATCH entries posted under K.NOVAK and T.BAKER, and during what period did it not record them?",
+      "corroborate_with": "The IT change and incident log for the ACQ-MATCH interface for FY25, and the match exception log for the same period."
+    },
+    {
+      "about": [
+        "K2",
+        "CTL2",
+        "U1",
+        "U4"
+      ],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "Since K.NOVAK became backup for vendor master maintenance on 2025-02-17, how are vendor creation and change by K.NOVAK, who also posts vouchers in ACQ-MATCH and AP-NONPO, controlled and independently reviewed under CTL2?",
+      "corroborate_with": "The vendor master creation and change log from 2025-02-17 with user IDs, the access-provisioning approval for the backup role, and the record of independent review of vendor changes."
+    }
+  ],
+  "not_assessed": [
+    "The views hold no vendors, source documents, purchase orders, receiving reports, invoices or approvals, so the purpose of any entry cannot be confirmed from them.",
+    "The views show annual totals by source_user and do not show timing within the year, so it cannot be seen whether U1 and U3 entries fall before or after the K2 date of 2025-02-17.",
+    "The views do not show whether an entry was keyed by a person or generated by a system beyond what the context states.",
+    "The views do not show which vouchers each payment in SP6 settles, so the link between SP6 and the voucher rows is inferred from PS4 only.",
+    "AE1 gives rates and not amounts, so it cannot be converted into an expected amount for SP1.",
+    "K1 and K2 are management statements at planning. Their completeness and accuracy are not assessed here.",
+    "Whether the Pennine Lift contract amounts sit in SP4 and whether they fall in the months the contract covers is not visible, because SP4 shows all months.",
+    "SP7 posts in ten months of FY25 and eleven months of FY24. The views do not say why, and this is not assessed.",
+    "The views show gross activity only, so they do not give the net balance of Accounts payable.",
+    "The population's completeness and its reconciliation to the general ledger trial balance are not assessed."
+  ]
+}

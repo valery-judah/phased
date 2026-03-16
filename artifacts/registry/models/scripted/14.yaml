@@ -1,0 +1,6 @@
+# Model config: no model call; each phase answers with 14/<case>@<version>/<phase>.json.
+# 14 is 13 for ap-understanding@3.1 (version 9 of the case), since it names no month.
+kind: model
+id: scripted
+version: "14"
+api: scripted

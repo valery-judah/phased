@@ -1,0 +1,16 @@
+# Ruff settings for every Python folder of the repository: execution/engine/,
+# execution/artifacts/, execution/runner/, evaluation/evals/ and evaluation/forward/. No pyproject.toml
+# has a [tool.ruff] section, so ruff reads this file for every Python file, from any folder.
+line-length = 120
+target-version = "py311"
+# The folders whose modules are this repository's own, for the order of imports. The engine and
+# the artifacts package count as installed libraries, as the runner installs them.
+src = ["execution/runner/src", "evaluation/evals", "evaluation/forward"]
+# The code blocks of Markdown pages and the notebook's cells are kept as written.
+extend-exclude = ["runs", "var", "data", "*.md", "*.ipynb"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "W505"]
+
+[lint.pycodestyle]
+max-doc-length = 100

@@ -1,0 +1,32 @@
+# Input schema: what the auditor brings to one test case (bundle.json -> context).
+# 2 is 1 with its comments corrected; the rules are the same. The words are in
+# docs/workstreams/ws001_terminology.md, "What the auditor brings: the context".
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Audit context (audit-context@2)
+type: object
+additionalProperties: false
+required: [objective]
+properties:
+  schema: { const: audit-context@2 }
+  objective: { $ref: "#/$defs/text" }   # what this assessment is for
+  # last year's understanding of the account, items E1, E2
+  expectations: { $ref: "#/$defs/texts" }
+  # what management told the auditor at planning, K1, K2
+  known_events: { $ref: "#/$defs/texts" }
+  # approved numbers, such as an investigation threshold
+  parameters:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [name, value]
+      properties:
+        name: { $ref: "#/$defs/text" }
+        value: { type: number }
+        unit: { $ref: "#/$defs/text" }
+        purpose: { $ref: "#/$defs/text" }
+        approved_by: { $ref: "#/$defs/text" }
+
+$defs:
+  text: { type: string, pattern: "\\S" }   # a string that is not blank
+  texts: { type: array, items: { $ref: "#/$defs/text" } }

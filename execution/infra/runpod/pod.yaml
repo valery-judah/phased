@@ -1,0 +1,28 @@
+# The machine `runner pod up` rents on RunPod to serve a model with vLLM
+# (execution/runner/src/runner/pod.py). How vLLM runs is in the model config's `serve`,
+# so a run's record pins it. The Pod is made for one working session; `runner pod stop`
+# stops it and `down` deletes it. With no volume, neither keeps anything and a stopped
+# Pod isn't billed. Runbook: docs/runbooks/runbook-pod-mode.md. Read as PodMachine
+# (execution/runner/src/runner/domain.py), so a mistake fails before RunPod is called.
+kind: pod
+name: phased-vllm      # one Pod at a time, found by this name
+cloud: SECURE          # RunPod's data centers; COMMUNITY: cheaper, third-party hosts
+# Tried in order until one is in stock; each has 48 GB, enough for the 27B FP8 at 32k.
+gpus:
+  # $0.59/h on 2025-11-05; Ampere: vLLM runs the FP8 weights through Marlin.
+  - NVIDIA A40
+  # $0.59/h on 2025-11-05; Ampere, as the A40.
+  - NVIDIA RTX A6000
+  # $1.09/h on 2025-09-20; tested by lang-assistant; out of stock on 2025-11-05.
+  - NVIDIA L40S
+  # $1.29/h: what the serverless endpoint got.
+  - NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb
+# Tested by lang-assistant: has sshd, uv and Python 3.12.
+image: runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404
+# vLLM 0.29 installs PyTorch for CUDA 13; an older host driver can't run it.
+min_cuda: "13.0"
+container_disk_gb: 80  # vLLM (~10 GB), the model (~31 GB) and caches; gone with the Pod
+# A forgotten Pod stops this long after `up` (RunPod's --stop-after, serve.sh's timer).
+stop_after_hours: 3
+# Private key; its public half is in the RunPod account's SSH keys.
+ssh_key: ~/.ssh/id_ed25519_runpod_knowledge_assistant

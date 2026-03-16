@@ -1,0 +1,10 @@
+# Run manifest: runs je-streams@3.4 (streams@3.3, transaction-streams@4: the preparer
+# named the posting user).
+kind: run
+id: ap-streams-scripted
+version: "4"
+
+environment: local
+system: je-streams@3.4
+model: scripted@8                   # the reference answers
+testset: ap-streams@1.1             # the cases with posting_users

@@ -1,0 +1,9 @@
+# Judging manifest: the six records of ap-understanding-haiku-compare@1, three of each
+# arm, judged by understanding-meaning.
+kind: judging
+id: ap-understanding-haiku-compare-meaning
+version: "1"
+
+environment: local  # every record must name it
+records: ap-understanding-haiku-compare@1
+evaluators: understanding-meaning@3  # 6 records x 3 LLM judges x 3 = 54 Sonnet calls

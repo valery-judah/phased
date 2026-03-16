@@ -1,0 +1,11 @@
+# Test set: the simulated case, for je-understanding@3.0 and later.
+# 3.0 has version 8 of the case: the population of version 7, the context structured as
+# audit-context@3, and stream rollforward dimensions in the planning answer key.
+kind: testset
+id: ap-understanding
+version: "3.0"
+designed_by: copilot
+
+cases:
+  # Version 7 population with audit-context@3 workpaper sections.
+  - ap-fictitious-vendor-fy25@8

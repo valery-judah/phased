@@ -1,0 +1,84 @@
+# Output schema: the JSON answer of the phase `streams` in je-streams@2.0.
+# evaluation/evals/streams.py checks it.
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Transaction streams (transaction-streams@1)
+type: object
+additionalProperties: false
+required: [streams, questions]
+properties:
+  streams:
+    type: array
+    minItems: 1
+    items: { $ref: "#/$defs/stream" }
+  questions:
+    type: array
+    items: { $ref: "#/$defs/question" }
+
+$defs:
+  text: { type: string, pattern: "\\S" }
+  stream_id: { type: string, pattern: "^S[1-9][0-9]*$" }
+  month:
+    enum: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+  months_in_period:
+    oneOf:
+      - const: all
+      - type: array
+        uniqueItems: true
+        items: { $ref: "#/$defs/month" }
+
+  stream:
+    type: object
+    additionalProperties: false
+    required:
+      - id
+      - source
+      - preparer
+      - other_side_account
+      - posting_pattern
+      - totals_view
+      - months
+      - amount
+      - entries
+      - status
+      - linked_by
+    properties:
+      id: { $ref: "#/$defs/stream_id" }
+      source: { $ref: "#/$defs/text" }
+      preparer: { $ref: "#/$defs/text" }
+      other_side_account: { $ref: "#/$defs/text" }
+      posting_pattern: { $ref: "#/$defs/text" }
+      totals_view:
+        enum: [sources, posting_patterns]
+        description: "Which view holds this stream's own totals: sources when its source row is one stream, posting_patterns when its source carries more than one stream."
+      months:
+        type: object
+        additionalProperties: false
+        required: [current, prior]
+        properties:
+          current: { $ref: "#/$defs/months_in_period" }
+          prior: { $ref: "#/$defs/months_in_period" }
+      amount:
+        type: object
+        additionalProperties: false
+        required: [current, prior]
+        properties:
+          current: { type: [number, "null"] }
+          prior: { type: [number, "null"] }
+      entries:
+        type: object
+        additionalProperties: false
+        required: [current, prior]
+        properties:
+          current: { type: [integer, "null"], minimum: 1 }
+          prior: { type: [integer, "null"], minimum: 1 }
+      status:
+        enum: [unchanged, changed, started, stopped]
+      linked_by: { $ref: "#/$defs/text" }
+
+  question:
+    type: object
+    additionalProperties: false
+    required: [stream, question]
+    properties:
+      stream: { $ref: "#/$defs/stream_id" }
+      question: { $ref: "#/$defs/text" }

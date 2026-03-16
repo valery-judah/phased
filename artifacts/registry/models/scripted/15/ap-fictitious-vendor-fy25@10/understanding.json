@@ -1,0 +1,119 @@
+{
+  "streams": [
+    {
+      "id": "S1",
+      "prior_stream": "PS3",
+      "source_patterns": ["SP1"],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "unexpected_users",
+      "unexpected_source_users": ["U1", "U3"],
+      "note": "PS3 names ACQ-MATCH, SYS_MATCH and Inventory; SP1 posts to Inventory and U2 is SYS_MATCH on ACQ-MATCH in both periods. In FY25 only, U1 (K.NOVAK) and U3 (T.BAKER) also post through ACQ-MATCH, posting users PS3 does not name."
+    },
+    {
+      "id": "S2",
+      "prior_stream": "PS1",
+      "source_patterns": ["SP2", "SP3", "SP4", "SP5"],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "as_expected",
+      "unexpected_source_users": [],
+      "note": "PS1 names AP-NONPO, K.NOVAK and T.BAKER, and the four service expense accounts; SP2 to SP5 post to those accounts in both periods, and U4 and U5 hold only K.NOVAK and T.BAKER on AP-NONPO."
+    },
+    {
+      "id": "S3",
+      "prior_stream": "PS4",
+      "source_patterns": ["SP6"],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "as_expected",
+      "unexpected_source_users": [],
+      "note": "PS4 names CD-RUN, SYS_PAY and Cash in bank; SP6 posts to Cash in bank in both periods, and U6 shows only SYS_PAY posting through CD-RUN."
+    },
+    {
+      "id": "S4",
+      "prior_stream": "PS2",
+      "source_patterns": ["SP7"],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "as_expected",
+      "unexpected_source_users": [],
+      "note": "PS2 names DM-JOURNAL, T.BAKER and Purchase returns and allowances; SP7 posts to Purchase returns and allowances in both periods, and U7 shows only T.BAKER posting through DM-JOURNAL."
+    }
+  ],
+  "changes": [
+    {
+      "source_pattern": "SP1",
+      "stream": "S1",
+      "coverage": "partly_covered",
+      "covered_by": ["AE1"],
+      "note": "AE1 expects about 7% more merchandise orders at prices like those of FY24. Entries on SP1 rose from 560 to 601 and amount_change is 1652032 against 15732822 in FY24, but AE1 states only a rate and no pound amount.",
+      "corroborate_with": null
+    },
+    {
+      "source_pattern": "SP4",
+      "stream": "S2",
+      "coverage": "partly_covered",
+      "covered_by": ["K1"],
+      "note": "K1 states a lift maintenance contract expected to cost about 200,000 GBP in FY25, charged to Repairs and maintenance. SP4's amount_change is 387656, from 496880 in 64 entries to 884536 in 83 entries, which differs from 200,000 by the 100000 threshold or more.",
+      "corroborate_with": "The executed lift maintenance contract with Pennine Lift Maintenance Ltd and its FY25 invoice summary."
+    },
+    {
+      "source_pattern": "SP6",
+      "stream": "S3",
+      "coverage": "partly_covered",
+      "covered_by": ["PS4", "SP1", "SP4"],
+      "note": "PS4 has SYS_PAY settle due vouchers through CD-RUN, so SP6 follows the voucher rows. Both changed voucher rows, SP1 and SP4, are partly covered.",
+      "corroborate_with": null
+    }
+  ],
+  "questions": [
+    {
+      "about": ["SP1", "AE1"],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "What is behind the 1652032 rise in ACQ-MATCH postings to Inventory, from 15732822 in 560 entries in FY24 to 17384854 in 601 entries in FY25?",
+      "corroborate_with": "Purchases by vendor for FY24 and FY25, with vendor creation dates and supplier price agreements."
+    },
+    {
+      "about": ["SP4", "K1"],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "Beyond the lift maintenance contract expected to cost about 200,000 GBP in K1, what is behind the 387656 rise in AP-NONPO postings to Repairs and maintenance, from 496880 in 64 entries in FY24 to 884536 in 83 entries in FY25?",
+      "corroborate_with": "Voucher activity by vendor behind AP-NONPO postings to Repairs and maintenance in FY24 and FY25, with each vendor's creation date."
+    },
+    {
+      "about": ["U3", "U1", "PS3"],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "PS3 has SYS_MATCH record matched invoices through ACQ-MATCH, yet in FY25 T.BAKER posted 2044700 in 76 entries and K.NOVAK posted 125591 in 3 entries through ACQ-MATCH: how were those entries initiated, matched and approved?",
+      "corroborate_with": "Approval or walkthrough records for those ACQ-MATCH vouchers, together with their purchase orders, receiving reports and invoices."
+    },
+    {
+      "about": ["PS3", "USR1"],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "system_owner",
+      "question": "USR1 describes SYS_MATCH as the automated match on ACQ-MATCH: why and during what period in FY25 did SYS_MATCH not record the invoices posted by T.BAKER and K.NOVAK?",
+      "corroborate_with": "The IT change and incident log for the SYS_MATCH purchasing and matching interface in FY25."
+    },
+    {
+      "about": ["K2", "CTL2", "U4", "U1"],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "management",
+      "question": "CTL2 separates vendor master maintenance from voucher entry, while K2 allows K.NOVAK to create vendors from 2025-02-17 and K.NOVAK posted 1073585 in 127 entries on AP-NONPO and 125591 in 3 entries on ACQ-MATCH in FY25: how are vendors created or changed by K.NOVAK independently reviewed?",
+      "corroborate_with": "The vendor master creation and modification log since 2025-02-17 with user IDs, K.NOVAK's access approval, and the record of independent supervisory review."
+    }
+  ],
+  "not_assessed": [
+    "The views hold no vendors and no source documents, so which vendors or invoices sit behind each row was not assessed.",
+    "Who approved an entry and when within the year a posting user posted in source_users are not in the views.",
+    "Whether the journal-entry population is complete and reconciles to the general ledger trial balance was not assessed.",
+    "Rows whose amount_change is below the 100000 GBP threshold were not evaluated for unexplained monetary changes.",
+    "Management's statements in K1 and K2 were taken as planning representations and were not corroborated."
+  ]
+}

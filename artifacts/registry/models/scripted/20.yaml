@@ -1,0 +1,11 @@
+# Model config: no model call; each phase answers with 20/<case>@<version>/<phase>.json.
+# 20 answers no-suggested-answer@3, which is asked about each question: one result for
+# each of the five questions of an answer to ap-fictitious-vendor-fy25@10, the same for
+# every record of the case. It tries the evaluator's code with no live model, and says
+# nothing about any answer. Its FAILs are on questions 1 and 3, as on the planted record
+# of ap-understanding-scripted@11; what question 5 of that record should get is not
+# decided.
+kind: model
+id: scripted
+version: "20"
+api: scripted

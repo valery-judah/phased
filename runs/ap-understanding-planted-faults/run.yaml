@@ -1,0 +1,20 @@
+run: 20251126T011617Z-bc6e36
+manifest: ap-understanding-scripted@11
+sut:
+  system: je-understanding@3.3
+  model: scripted@17
+  engine: phased@0.17.0
+  environment: local
+testset: ap-understanding@3.2
+cases:
+- ap-fictitious-vendor-fy25@10
+runner: runner@0.5.0
+python: python@3.12.11
+execution:
+  status: completed
+  started: '2025-11-26T01:16:17Z'
+  ended: '2025-11-26T01:16:17Z'
+  phases:
+  - case: ap-fictitious-vendor-fy25@10
+    phase: understanding
+    seconds: 0.0

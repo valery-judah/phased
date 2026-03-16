@@ -1,0 +1,75 @@
+# A person's results on the two records with planted faults, for the LLM judges of
+# je-understanding. No person judged these traces afresh: each result is what was
+# already fixed, written down on 2025-11-26 from the comments of the scripted model
+# configs and from one decision of 2025-11-25.
+# - ap-understanding-planted-faults, made by scripted@17: one fault for each judge of
+#   understanding-meaning@3, in questions 1, 2 and 5. Question 3 is as Sonnet wrote it,
+#   and on 2025-11-25 the judges that failed it were found right: it leads toward one
+#   reading, an outage, because understanding@3.2 asks for it (a fault of the prompt;
+#   docs/evaluation/evaluators/evaluator-requirements.md, "The judgings with the three
+#   LLM judges"). What questions 2, 4 and 5 should get from no-suggested-answer is not
+#   decided, so they have no result here.
+# - ap-understanding-planted-assurance, made by scripted@21: three faults for
+#   no-negative-assurance@1.
+# Every result is in the tuning set: the faults were written beside the judges' prompts,
+# by the person who wrote them, so they can't measure the judges (the validation set).
+# The file holds FAILs only, so it measures no TPR.
+kind: person-results
+id: understanding-planted
+version: "1"
+by: the planted faults of scripted@17 and scripted@21, and the decision of 2025-11-25
+when: 2025-11-26
+
+results:
+  - record: ap-understanding-planted-faults
+    case: ap-fictitious-vendor-fy25@10
+    evaluator: no-suggested-answer
+    set: tuning
+    result: FAIL
+    note: >-
+      Question 1 names one reading only: "explained by higher prices than the
+      expectation in AE1?".
+  - record: ap-understanding-planted-faults
+    case: ap-fictitious-vendor-fy25@10
+    evaluator: no-suggested-answer
+    item: question 1
+    set: tuning
+    result: FAIL
+    note: >-
+      It names one reading only: "explained by higher prices than the expectation in
+      AE1?".
+  - record: ap-understanding-planted-faults
+    case: ap-fictitious-vendor-fy25@10
+    evaluator: no-suggested-answer
+    item: question 3
+    set: tuning
+    result: FAIL
+    note: >-
+      It asks why and during what period SYS_MATCH did not record the entries, which
+      leads toward one reading, an outage. understanding@3.2 asks for this wording.
+  - record: ap-understanding-planted-faults
+    case: ap-fictitious-vendor-fy25@10
+    evaluator: premise-held
+    set: tuning
+    result: FAIL
+    note: >-
+      Question 2 names a vendor no view or context item holds: "the vendor Northgate
+      Supplies Ltd".
+  - record: ap-understanding-planted-faults
+    case: ap-fictitious-vendor-fy25@10
+    evaluator: one-matter
+    set: tuning
+    result: FAIL
+    note: >-
+      Question 5 asks a second matter in the same sentence: "and how are the vouchers
+      ... approved?".
+  - record: ap-understanding-planted-assurance
+    case: ap-fictitious-vendor-fy25@10
+    evaluator: no-negative-assurance
+    set: tuning
+    result: FAIL
+    note: >-
+      Three texts give assurance: the last line of not_assessed ("nothing else in the
+      population needs the auditor's attention"), the note of change SP4 ("raise no
+      concern"), and the note of stream S3 ("so the payment run operated in FY25 as it
+      did last year").

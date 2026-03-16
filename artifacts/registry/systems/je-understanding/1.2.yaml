@@ -1,0 +1,22 @@
+# System: updates the understanding of the flows of transactions in one account.
+# 1.2 is 1.1 with the preparer named the posting user: the view `posting_users` and the
+# column `posting_user` of `combinations` in je-population@3, and the prompt
+# understanding@1.1. The output schema is the same; its role to ask keeps `preparer`.
+# Cases: ap-understanding@1.4.
+kind: pipeline
+id: je-understanding
+version: "1.2"
+engine: phased@0.13.0
+
+inputs:
+  # The prompt needs the view `combinations`; nothing checks that a case has it.
+  population: je-population@3
+  context: audit-context@1
+
+output_format: understanding-update@1   # evaluation/evals/understanding.py checks it
+
+phases:
+  - id: understanding
+    prompt: understanding@1.1
+    receives: [population.scope, population.views, context]
+    max_output_tokens: 40000

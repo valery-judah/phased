@@ -1,0 +1,10 @@
+# Run manifest: Haiku 5.5 on je-streams@2.0; check its record with
+# evaluation/evals/streams.py.
+kind: run
+id: ap-streams-haiku-claude-code
+version: "1"
+
+environment: local
+system: je-streams@2.0
+model: haiku-5.5-claude-code@1      # isolated Claude Code calls
+testset: ap-streams@1.0

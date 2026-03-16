@@ -1,0 +1,113 @@
+{
+  "run": "20251126T021934Z-9d9f22",
+  "result": "FAIL",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "FAIL",
+      "judges": {
+        "understanding@1": {
+          "result": "FAIL",
+          "checks": {
+            "format": {
+              "result": "FAIL",
+              "detail": "the answer does not match understanding-update@4:\n  (top): 'not_assessed' is a required property\n  (top): Additional properties are not allowed (' not_assessed' was unexpected)"
+            },
+            "rows": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "streams": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "changes": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "questions": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "numbers": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "key: streams": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "key: coverage": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "key: questions": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            }
+          }
+        },
+        "golden@1": {
+          "result": "NOT JUDGEABLE",
+          "checks": {
+            "stage 1: rows": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "stage 1: grouping": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "stage 1: fields": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "stage 1: unexpected users": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "stage 2: threshold": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "stage 2: coverage": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "stage 2: covered_by": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "stage 2: corroborate_with": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "stage 3: needed": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "stage 3: topic": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "stage 3: assertion": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "stage 3: ask": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "stage 3: nothing extra": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            },
+            "stage 4: not_assessed": {
+              "result": "NOT JUDGEABLE",
+              "detail": "the answer can't be read, so it isn't judged"
+            }
+          }
+        }
+      }
+    }
+  }
+}

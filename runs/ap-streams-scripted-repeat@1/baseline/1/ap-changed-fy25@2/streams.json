@@ -1,0 +1,182 @@
+{
+  "streams": [
+    {
+      "id": "S1",
+      "source": "CD-BATCH",
+      "posting_user": "SYS_PAY",
+      "other_side_account": "Cash in bank",
+      "posting_pattern": "P1",
+      "direction": "debit",
+      "totals_view": "sources",
+      "months": {
+        "current": "all",
+        "prior": "all"
+      },
+      "amount": {
+        "current": 1320000,
+        "prior": 960000
+      },
+      "entries": {
+        "current": 12,
+        "prior": 12
+      },
+      "status": "changed",
+      "inference_notes": "Shared posting user SYS_PAY in FY25 (2,220,000 across 14 entries) inferred from exact FY24 match (960,000, 12 entries); monthly cadence assumes equal entry sizes at the 110,000 FY25 and 80,000 FY24 trend baselines."
+    },
+    {
+      "id": "S2",
+      "source": "INS-VOUCHER",
+      "posting_user": "M.PATEL",
+      "other_side_account": "Prepaid insurance",
+      "posting_pattern": "P2",
+      "direction": "credit",
+      "totals_view": "sources",
+      "months": {
+        "current": [
+          "Jan"
+        ],
+        "prior": [
+          "Jan"
+        ]
+      },
+      "amount": {
+        "current": 300000,
+        "prior": 300000
+      },
+      "entries": {
+        "current": 1,
+        "prior": 1
+      },
+      "status": "unchanged",
+      "inference_notes": "Posting user M.PATEL is shared with S3 in both periods; Jan posting is inferred from the Jan trend cells (410,000 FY25, 380,000 FY24) sitting above each period's monthly baseline."
+    },
+    {
+      "id": "S3",
+      "source": "ACQ-POST",
+      "posting_user": "M.PATEL",
+      "other_side_account": "Inventory",
+      "posting_pattern": "P3",
+      "direction": "credit",
+      "totals_view": "sources",
+      "months": {
+        "current": [
+          "Feb",
+          "Jun",
+          "Oct"
+        ],
+        "prior": [
+          "Mar",
+          "Sep"
+        ]
+      },
+      "amount": {
+        "current": 1200000,
+        "prior": 500000
+      },
+      "entries": {
+        "current": 3,
+        "prior": 2
+      },
+      "status": "changed",
+      "inference_notes": "Posting user M.PATEL is shared with S2 in both periods; Feb, Jun, Oct (510,000 each in FY25) and Mar, Sep (330,000 each in FY24) are inferred from trend assuming equal entry sizes."
+    },
+    {
+      "id": "S4",
+      "source": "EDI-FREIGHT",
+      "posting_user": "SYS_PAY",
+      "other_side_account": "Freight and distribution expense",
+      "posting_pattern": "P4",
+      "direction": "credit",
+      "totals_view": "sources",
+      "months": {
+        "current": [
+          "May",
+          "Nov"
+        ],
+        "prior": []
+      },
+      "amount": {
+        "current": 900000,
+        "prior": null
+      },
+      "entries": {
+        "current": 2,
+        "prior": null
+      },
+      "status": "started",
+      "inference_notes": "Posting user SYS_PAY is shared with S1 in FY25; May and Nov months (560,000 each in FY25 trend) are inferred assuming equal entry sizes."
+    },
+    {
+      "id": "S5",
+      "source": "DM-REBATE",
+      "posting_user": "L.GOMEZ",
+      "other_side_account": "Purchase returns and allowances",
+      "posting_pattern": "P5",
+      "direction": "debit",
+      "totals_view": "sources",
+      "months": {
+        "current": [],
+        "prior": [
+          "Dec"
+        ]
+      },
+      "amount": {
+        "current": null,
+        "prior": 680000
+      },
+      "entries": {
+        "current": null,
+        "prior": 1
+      },
+      "status": "stopped",
+      "inference_notes": "Source, posting user, other-side account, and P5 match directly in FY24; Dec posting is inferred from the Dec FY24 trend cell of 760,000 sitting above the 80,000 baseline."
+    }
+  ],
+  "questions": [
+    {
+      "stream": "S1",
+      "related_streams": [],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "What changed between FY24 and FY25 that took CD-BATCH from 960,000 to 1,320,000 on the same 12 entries?",
+      "corroborate_with": "The payment run reports of both periods."
+    },
+    {
+      "stream": "S3",
+      "related_streams": [],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "What changed between FY24 and FY25 that took ACQ-POST from 500,000 in 2 entries to 1,200,000 in 3 entries?",
+      "corroborate_with": "The orders and supplier invoices behind the FY25 entries."
+    },
+    {
+      "stream": "S4",
+      "related_streams": [],
+      "topic": "nature",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "What do the 2 EDI-FREIGHT entries of FY25 record, which total 900,000, credit Accounts payable against Freight and distribution expense, and have no FY24 postings?",
+      "corroborate_with": "The agreement with the supplier and the invoices behind the 2 entries."
+    },
+    {
+      "stream": "S4",
+      "related_streams": [],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "How are EDI-FREIGHT entries started, checked against what was agreed and delivered, and approved before they post?",
+      "corroborate_with": "The documentation of the interface and the approval record of one of the entries."
+    },
+    {
+      "stream": "S5",
+      "related_streams": [],
+      "topic": "reason_for_change",
+      "assertion": "completeness",
+      "ask": "process_owner",
+      "question": "Why does DM-REBATE, which debited Accounts payable against Purchase returns and allowances for 680,000 in 1 entry in FY24, have no postings in FY25?",
+      "corroborate_with": "The FY25 entries to Purchase returns and allowances from any source, and the credits agreed with suppliers in FY25."
+    }
+  ]
+}

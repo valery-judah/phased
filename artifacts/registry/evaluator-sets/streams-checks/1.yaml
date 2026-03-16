@@ -1,0 +1,7 @@
+# Evaluator set: the checks of je-streams@3.4 and later (transaction-streams@4 answers).
+kind: evaluator-set
+id: streams-checks
+version: "1"
+
+evaluators:
+  - evaluator: streams@1   # the answer key (events.yaml), numbers, tie-out, questions

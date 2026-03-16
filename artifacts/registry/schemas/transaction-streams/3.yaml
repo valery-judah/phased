@@ -1,0 +1,141 @@
+# Output schema: the JSON answer of je-streams@3.1 (streams@3.1).
+# 3 is 2 with a question that asks one thing: one `topic` and at most one `assertion`
+# replace `audit_focus`, and it names the role to `ask` and what to `corroborate_with`.
+# Streams are as in 2. Why: docs/workstreams/ws001_prompt_refactor.md, sections 5 and 6.
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Transaction streams and inquiries for understanding the flows of transactions (transaction-streams@3)
+type: object
+additionalProperties: false
+required: [streams, questions]
+
+properties:
+  streams:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - source
+        - preparer
+        - other_side_account
+        - posting_pattern
+        - direction
+        - totals_view
+        - months
+        - amount
+        - entries
+        - status
+        - inference_notes
+      properties:
+        id:
+          type: string
+          pattern: "^S[1-9][0-9]*$"
+        source:
+          type: string
+          minLength: 1
+        preparer:
+          type: string
+          minLength: 1
+        other_side_account:
+          type: string
+          minLength: 1
+        posting_pattern:
+          type: string
+          minLength: 1
+        direction:
+          type: string
+          enum: [debit, credit]
+        totals_view:
+          type: string
+          enum: [sources, posting_patterns]
+        months:
+          type: object
+          additionalProperties: false
+          required: [current, prior]
+          properties:
+            current:
+              oneOf:
+                - type: string
+                  const: all
+                - type: array
+                  uniqueItems: true
+                  items:
+                    type: string
+                    enum: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+            prior:
+              oneOf:
+                - type: string
+                  const: all
+                - type: array
+                  uniqueItems: true
+                  items:
+                    type: string
+                    enum: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+        amount:
+          type: object
+          additionalProperties: false
+          required: [current, prior]
+          properties:
+            current:
+              type: [number, "null"]
+            prior:
+              type: [number, "null"]
+        entries:
+          type: object
+          additionalProperties: false
+          required: [current, prior]
+          properties:
+            current:
+              type: [integer, "null"]
+            prior:
+              type: [integer, "null"]
+        status:
+          type: string
+          enum: [unchanged, changed, started, stopped]
+        inference_notes:
+          type: string
+          minLength: 1
+
+  questions:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [stream, related_streams, topic, assertion, ask, question, corroborate_with]
+      properties:
+        stream:
+          type: string
+          pattern: "^S[1-9][0-9]*$"
+        related_streams:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            pattern: "^S[1-9][0-9]*$"
+        topic:   # what the question asks about; exactly one
+          type: string
+          enum:
+            # the transaction behind the entries, its dates and terms
+            - nature
+            # how entries are started, recorded, reviewed and approved
+            - process_and_controls
+            # why the stream started, stopped or changed
+            - reason_for_change
+            # how it relates to another stream, named in related_streams
+            - related_stream
+        # what the answer may bear on, or null; never a stated risk
+        assertion:
+          enum: [cutoff, classification, completeness, existence, accuracy, null]
+        # the role to ask; the views name only the preparer
+        ask:
+          type: string
+          enum: [process_owner, preparer, approver, system_owner, management]
+        question:
+          type: string
+          minLength: 1
+        # the kind of document or data that would support the answer
+        corroborate_with:
+          type: string
+          minLength: 1

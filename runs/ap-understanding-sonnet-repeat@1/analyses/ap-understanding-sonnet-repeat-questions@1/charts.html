@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ap-understanding-sonnet-repeat-questions@1</title><style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11, 11, 11, 0.10);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948; --on-s4: #0b0b0b;
+  --pass-bg: rgba(12, 163, 12, 0.14); --pass-ink: #006300;
+  --fail-bg: #d03b3b; --fail-ink: #ffffff; --none-bg: #f0efec; --none-ink: #52514e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, 0.10);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+    --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s8: #e66767; --on-s4: #ffffff;
+    --pass-bg: rgba(12, 163, 12, 0.22); --pass-ink: #0ca30c;
+    --fail-bg: #d03b3b; --fail-ink: #ffffff; --none-bg: #383835; --none-ink: #c3c2b7;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, 0.10);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+  --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s8: #e66767; --on-s4: #ffffff;
+  --pass-bg: rgba(12, 163, 12, 0.22); --pass-ink: #0ca30c;
+  --fail-bg: #d03b3b; --fail-ink: #ffffff; --none-bg: #383835; --none-ink: #c3c2b7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px 16px 48px; background: var(--page); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 980px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 32px 0 4px; }
+h3 { font-size: 15px; margin: 20px 0 8px; }
+h4 { font-size: 13px; margin: 16px 0 6px; color: var(--ink-2); }
+p, dl { margin: 4px 0; }
+.muted { color: var(--muted); }
+.second { color: var(--ink-2); }
+dl.about { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; }
+dl.about dt { color: var(--ink-2); }
+dl.about dd { margin: 0; }
+section.case {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 16px 16px; margin: 12px 0;
+}
+.scroll { overflow-x: auto; }
+table { border-collapse: separate; border-spacing: 2px; font-size: 12px; }
+th, td { text-align: left; font-weight: normal; padding: 2px 6px; white-space: nowrap; }
+thead th { color: var(--ink-2); font-size: 11px; }
+th.row { color: var(--ink); }
+th.check { padding-left: 18px; }
+th.item { padding-left: 30px; color: var(--ink-2); }
+td.v {
+  width: 46px; text-align: center; border-radius: 4px; font-size: 11px; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+td.PASS { background: var(--pass-bg); color: var(--pass-ink); }
+td.FAIL { background: var(--fail-bg); color: var(--fail-ink); }
+td.none { background: var(--none-bg); color: var(--none-ink); }
+td.gone { color: var(--muted); font-weight: normal; }
+td.summary { color: var(--ink-2); padding-left: 8px; }
+td.change { color: var(--ink-2); padding-left: 12px; }
+td.cat { font-size: 12px; }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px;
+  vertical-align: -1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--ink-2);
+  margin: 4px 0 6px; }
+svg { display: block; width: 100%; height: auto; min-width: 540px; }
+svg text { font-size: 12px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+svg text.ink { fill: var(--ink); }
+svg text.faint { fill: var(--muted); font-size: 11px; }
+svg text.inside { font-size: 11px; font-weight: 600; fill: #ffffff; }
+svg text.inside.s4 { fill: var(--on-s4); }
+svg .gridline { stroke: var(--grid); stroke-width: 1; }
+svg .axis { stroke: var(--axis); stroke-width: 1; }
+svg .range { stroke: var(--axis); stroke-width: 2; stroke-linecap: round; }
+svg .median { stroke: var(--ink); stroke-width: 2; }
+svg .dot { fill: var(--s1); stroke: var(--surface); stroke-width: 2; }
+svg .hollow { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+svg .hit { fill: transparent; }
+svg .s1 { fill: var(--s1); } svg .s2 { fill: var(--s2); } svg .s3 { fill: var(--s3); }
+svg .s4 { fill: var(--s4); } svg .s5 { fill: var(--s5); } svg .s6 { fill: var(--s6); }
+svg .s7 { fill: var(--s7); } svg .s8 { fill: var(--s8); } svg .s0 { fill: var(--muted); }
+[data-tip]:hover, [data-tip]:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+svg [data-tip]:hover, svg [data-tip]:focus { outline: none; opacity: 0.8; }
+table.conditions td { vertical-align: top; white-space: normal; }
+table.index td { vertical-align: top; font-size: 13px; }
+a { color: var(--s1); }
+table.conditions ul { margin: 2px 0; padding-left: 18px; }
+details { margin: 6px 0 0; font-size: 12px; }
+summary { cursor: pointer; color: var(--ink-2); }
+#tip {
+  position: fixed; z-index: 1; max-width: 340px; padding: 6px 8px; border-radius: 6px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); font-size: 12px; white-space: pre-line;
+  pointer-events: none;
+}
+</style></head><body><main><p><a href="../../../charts.html">All charts</a></p><h1>ap-understanding-sonnet-repeat-questions@1</h1><dl class="about"><dt>experiment</dt><dd>ap-understanding-sonnet-repeat@1</dd><dt>question</dt><dd>Do three runs of je-understanding@3.3 on Sonnet 5.5 match the golden answer on the same stages?</dd><dt>arms</dt><dd>baseline: 3 repeats each</dd><dt>conclusion</dt><dd>none: the manifest has no conditions, exploratory</dd><dt>analysed</dt><dd>2025-11-26T10:00:33Z by evals@0.14.0</dd><dt>kept in</dt><dd>runs/ap-understanding-sonnet-repeat@1/analyses/ap-understanding-sonnet-repeat-questions@1</dd></dl><p class="muted">Hover over or focus a mark for its repeat and run id. Each chart has its values as a table under it.</p><h2>ap-understanding-sonnet-repeat-rules@2</h2><p class="second">judged by understanding-rules@2</p><section class="case"><h3>ap-fictitious-vendor-fy25@10</h3><div class="scroll"><table><tr><th></th><th colspan="4">baseline</th></tr><tr><th></th><th>1</th><th>2</th><th>3</th><th>case summary</th></tr><tr><th class="row">numbers@1</th><td class="v FAIL" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+FAIL" tabindex="0">FAIL</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+PASS" tabindex="0">PASS</td><td class="summary">2 of 3  mixed</td></tr><tr><th class="check">as written</th><td class="v FAIL" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+FAIL" tabindex="0">FAIL</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+PASS" tabindex="0">PASS</td><td class="summary">2 of 3  mixed</td></tr><tr><th class="row">question-form@2</th><td class="v FAIL" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+FAIL" tabindex="0">FAIL</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+PASS" tabindex="0">PASS</td><td class="summary">2 of 3  mixed</td></tr><tr><th class="check">names its rows</th><td class="v FAIL" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+FAIL" tabindex="0">FAIL</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+PASS" tabindex="0">PASS</td><td class="summary">2 of 3  mixed</td></tr><tr><th class="item">CTL2, K2, U1, U4 <span class="muted">question 5</span></th><td class="v FAIL" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+FAIL
+question 5" tabindex="0">FAIL</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+PASS
+question 5" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+PASS
+question 5" tabindex="0">PASS</td><td class="summary">2 of 3  mixed</td></tr><tr><th class="row">wording@1</th><td class="v PASS" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+PASS" tabindex="0">PASS</td><td class="summary">3 of 3  all pass</td></tr><tr><th class="row">requests@1</th><td class="v PASS" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+PASS" tabindex="0">PASS</td><td class="summary">3 of 3  all pass</td></tr></table></div><p class="muted">Not shown, as in the tables: 9 checks and 23 items with no repeat that fails or is NOT JUDGEABLE.</p></section><h2>ap-understanding-sonnet-repeat-measures@1</h2><p class="second">judged by understanding-measures@1</p><section class="case"><h3>ap-fictitious-vendor-fy25@10</h3><h4 class="number">question-load@1: questions</h4><div class="scroll"><svg viewBox="0 0 700 80" style="max-width: 700px"><line class="gridline" x1="120.0" x2="120.0" y1="4" y2="44"/><line class="gridline" x1="280.0" x2="280.0" y1="4" y2="44"/><line class="gridline" x1="440.0" x2="440.0" y1="4" y2="44"/><line class="axis" x1="120" x2="440" y1="44" y2="44"/><text x="120.0" y="59" text-anchor="middle">4</text><text x="280.0" y="59" text-anchor="middle">5</text><text x="440.0" y="59" text-anchor="middle">6</text><text class="faint" x="440" y="74" text-anchor="end">questions</text><text class="ink" x="0" y="30.0">baseline</text><line class="median" x1="280.0" x2="280.0" y1="15.0" y2="37.0"/><circle class="dot" cx="280.0" cy="17.0" r="4.5"/><circle class="hit" cx="280.0" cy="17.0" r="12" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+questions: 5 questions" tabindex="0"/><circle class="dot" cx="280.0" cy="26.0" r="4.5"/><circle class="hit" cx="280.0" cy="26.0" r="12" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+questions: 5 questions" tabindex="0"/><circle class="dot" cx="280.0" cy="35.0" r="4.5"/><circle class="hit" cx="280.0" cy="35.0" r="12" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+questions: 5 questions" tabindex="0"/><text x="480" y="30.0">med 5</text></svg></div><details><summary>the values as a table</summary><table><tr><th></th><th>1</th><th>2</th><th>3</th><th>case summary</th></tr><tr><th class="row">baseline</th><td>5</td><td>5</td><td>5</td><td class="summary">5, 5, 5  med 5</td></tr></table></details><h4 class="number">question-load@1: words</h4><div class="scroll"><svg viewBox="0 0 700 80" style="max-width: 700px"><line class="gridline" x1="120.0" x2="120.0" y1="4" y2="44"/><line class="gridline" x1="200.0" x2="200.0" y1="4" y2="44"/><line class="gridline" x1="280.0" x2="280.0" y1="4" y2="44"/><line class="gridline" x1="360.0" x2="360.0" y1="4" y2="44"/><line class="gridline" x1="440.0" x2="440.0" y1="4" y2="44"/><line class="axis" x1="120" x2="440" y1="44" y2="44"/><text x="120.0" y="59" text-anchor="middle">160</text><text x="200.0" y="59" text-anchor="middle">170</text><text x="280.0" y="59" text-anchor="middle">180</text><text x="360.0" y="59" text-anchor="middle">190</text><text x="440.0" y="59" text-anchor="middle">200</text><text class="faint" x="440" y="74" text-anchor="end">words</text><text class="ink" x="0" y="30.0">baseline</text><line class="range" x1="136.0" x2="368.0" y1="26.0" y2="26.0"/><line class="median" x1="144.0" x2="144.0" y1="15.0" y2="37.0"/><circle class="dot" cx="368.0" cy="26.0" r="4.5"/><circle class="hit" cx="368.0" cy="26.0" r="12" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+words: 191 words" tabindex="0"/><circle class="dot" cx="144.0" cy="26.0" r="4.5"/><circle class="hit" cx="144.0" cy="26.0" r="12" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+words: 163 words" tabindex="0"/><circle class="dot" cx="136.0" cy="26.0" r="4.5"/><circle class="hit" cx="136.0" cy="26.0" r="12" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+words: 162 words" tabindex="0"/><text x="480" y="30.0">med 163</text></svg></div><details><summary>the values as a table</summary><table><tr><th></th><th>1</th><th>2</th><th>3</th><th>case summary</th></tr><tr><th class="row">baseline</th><td>191</td><td>163</td><td>162</td><td class="summary">162, 163, 191  med 163</td></tr></table></details><h4 class="number">question-load@1: longest question (words)</h4><div class="scroll"><svg viewBox="0 0 700 80" style="max-width: 700px"><line class="gridline" x1="120.0" x2="120.0" y1="4" y2="44"/><line class="gridline" x1="440.0" x2="440.0" y1="4" y2="44"/><line class="axis" x1="120" x2="440" y1="44" y2="44"/><text x="120.0" y="59" text-anchor="middle">43</text><text x="440.0" y="59" text-anchor="middle">44</text><text class="faint" x="440" y="74" text-anchor="end">words</text><text class="ink" x="0" y="30.0">baseline</text><line class="range" x1="120.0" x2="440.0" y1="26.0" y2="26.0"/><line class="median" x1="120.0" x2="120.0" y1="15.0" y2="37.0"/><circle class="dot" cx="440.0" cy="26.0" r="4.5"/><circle class="hit" cx="440.0" cy="26.0" r="12" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+longest question: 44 words" tabindex="0"/><circle class="dot" cx="120.0" cy="21.5" r="4.5"/><circle class="hit" cx="120.0" cy="21.5" r="12" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+longest question: 43 words" tabindex="0"/><circle class="dot" cx="120.0" cy="30.5" r="4.5"/><circle class="hit" cx="120.0" cy="30.5" r="12" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+longest question: 43 words" tabindex="0"/><text x="480" y="30.0">med 43</text></svg></div><details><summary>the values as a table</summary><table><tr><th></th><th>1</th><th>2</th><th>3</th><th>case summary</th></tr><tr><th class="row">baseline</th><td>44</td><td>43</td><td>43</td><td class="summary">43, 43, 44  med 43</td></tr></table></details><h4>question-opening@1: each item's category</h4><div class="legend"><span><span class="key" style="background: var(--s1)"></span>what</span><span><span class="key" style="background: var(--s2)"></span>why</span><span><span class="key" style="background: var(--s3)"></span>how</span></div><div class="scroll"><svg viewBox="0 0 570 74" style="max-width: 570px"><text class="ink" x="0" y="19">baseline</text><text class="faint" x="140" y="19" text-anchor="end">repeat 1</text><path class="s1" d="M150.0,7h150.0v16h-150.0z" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+what: 2 of 5" tabindex="0"/><text class="inside s1" x="225.0" y="19" text-anchor="middle">2</text><path class="s2" d="M302.0,7h74.0v16h-74.0z" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+why: 1 of 5" tabindex="0"/><text class="inside s2" x="339.0" y="19" text-anchor="middle">1</text><path class="s3" d="M378.0,7h148.0a4,4 0 0 1 4,4v8a4,4 0 0 1 -4,4h-148.0z" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+how: 2 of 5" tabindex="0"/><text class="inside s3" x="454.0" y="19" text-anchor="middle">2</text><text x="536.0" y="19">5</text><text class="faint" x="140" y="41" text-anchor="end">repeat 2</text><path class="s1" d="M150.0,29h150.0v16h-150.0z" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+what: 2 of 5" tabindex="0"/><text class="inside s1" x="225.0" y="41" text-anchor="middle">2</text><path class="s2" d="M302.0,29h74.0v16h-74.0z" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+why: 1 of 5" tabindex="0"/><text class="inside s2" x="339.0" y="41" text-anchor="middle">1</text><path class="s3" d="M378.0,29h148.0a4,4 0 0 1 4,4v8a4,4 0 0 1 -4,4h-148.0z" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+how: 2 of 5" tabindex="0"/><text class="inside s3" x="454.0" y="41" text-anchor="middle">2</text><text x="536.0" y="41">5</text><text class="faint" x="140" y="63" text-anchor="end">repeat 3</text><path class="s1" d="M150.0,51h150.0v16h-150.0z" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+what: 2 of 5" tabindex="0"/><text class="inside s1" x="225.0" y="63" text-anchor="middle">2</text><path class="s2" d="M302.0,51h74.0v16h-74.0z" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+why: 1 of 5" tabindex="0"/><text class="inside s2" x="339.0" y="63" text-anchor="middle">1</text><path class="s3" d="M378.0,51h148.0a4,4 0 0 1 4,4v8a4,4 0 0 1 -4,4h-148.0z" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+how: 2 of 5" tabindex="0"/><text class="inside s3" x="454.0" y="63" text-anchor="middle">2</text><text x="536.0" y="63">5</text></svg></div><div class="scroll"><table><tr><th></th><th colspan="4">baseline</th></tr><tr><th></th><th>1</th><th>2</th><th>3</th><th></th></tr><tr><th class="item">AE1, SP1 <span class="muted">question 1</span></th><td class="cat" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+what
+question 1" tabindex="0"><span class="key" style="background: var(--s1)"></span>what</td><td class="cat" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+what
+question 1" tabindex="0"><span class="key" style="background: var(--s1)"></span>what</td><td class="cat" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+what
+question 1" tabindex="0"><span class="key" style="background: var(--s1)"></span>what</td><td class="summary">the same</td></tr><tr><th class="item">PS3, U1, U3 <span class="muted">question 2</span></th><td class="cat" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+how
+question 2" tabindex="0"><span class="key" style="background: var(--s3)"></span>how</td><td class="cat" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+how
+question 2" tabindex="0"><span class="key" style="background: var(--s3)"></span>how</td><td class="cat" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+how
+question 2" tabindex="0"><span class="key" style="background: var(--s3)"></span>how</td><td class="summary">the same</td></tr><tr><th class="item">PS3, USR1 <span class="muted">question 3</span></th><td class="cat" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+why
+question 3" tabindex="0"><span class="key" style="background: var(--s2)"></span>why</td><td class="cat" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+why
+question 3" tabindex="0"><span class="key" style="background: var(--s2)"></span>why</td><td class="cat" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+why
+question 3" tabindex="0"><span class="key" style="background: var(--s2)"></span>why</td><td class="summary">the same</td></tr><tr><th class="item">K1, SP4 <span class="muted">question 4</span></th><td class="cat" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+what
+question 4" tabindex="0"><span class="key" style="background: var(--s1)"></span>what</td><td class="cat" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+what
+question 4" tabindex="0"><span class="key" style="background: var(--s1)"></span>what</td><td class="cat" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+what
+question 4" tabindex="0"><span class="key" style="background: var(--s1)"></span>what</td><td class="summary">the same</td></tr><tr><th class="item">CTL2, K2, U1, U4 <span class="muted">question 5</span></th><td class="cat" data-tip="baseline, repeat 1, run 20251125T175557Z-176ebc
+how
+question 5" tabindex="0"><span class="key" style="background: var(--s3)"></span>how</td><td class="cat" data-tip="baseline, repeat 2, run 20251125T175644Z-b52223
+how
+question 5" tabindex="0"><span class="key" style="background: var(--s3)"></span>how</td><td class="cat" data-tip="baseline, repeat 3, run 20251125T175732Z-eb772b
+how
+question 5" tabindex="0"><span class="key" style="background: var(--s3)"></span>how</td><td class="summary">the same</td></tr></table></div><details><summary>the counts as a table</summary><table><tr><th></th><th>baseline</th></tr><tr><th class="row">what</th><td class="summary">2, 2, 2  med 2</td></tr><tr><th class="row">why</th><td class="summary">1, 1, 1  med 1</td></tr><tr><th class="row">how</th><td class="summary">2, 2, 2  med 2</td></tr></table></details></section></main><div id="tip" role="tooltip" hidden></div><script>
+const tip = document.getElementById("tip");
+function show(event) {
+  const mark = event.target.closest("[data-tip]");
+  if (!mark) return;
+  tip.textContent = mark.dataset.tip;
+  tip.hidden = false;
+  const box = mark.getBoundingClientRect();
+  const below = box.bottom + 6 + tip.offsetHeight < innerHeight;
+  tip.style.left = Math.max(8, Math.min(box.left, innerWidth - tip.offsetWidth - 8)) + "px";
+  tip.style.top = (below ? box.bottom + 6 : box.top - tip.offsetHeight - 6) + "px";
+}
+function hide(event) {
+  if (event.target.closest("[data-tip]")) tip.hidden = true;
+}
+document.addEventListener("pointerover", show);
+document.addEventListener("focusin", show);
+document.addEventListener("pointerout", hide);
+document.addEventListener("focusout", hide);
+</script></body></html>

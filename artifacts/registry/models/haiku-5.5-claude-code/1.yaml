@@ -1,0 +1,13 @@
+# Model config: Haiku 5.5, the smallest current Claude model, through Claude Code.
+kind: model
+id: haiku-5.5-claude-code
+version: "1"
+
+api: claude-code            # one isolated `claude -p` call per phase, on this machine
+command: claude
+model: claude-haiku-5-5
+# Thinking counts toward max_output_tokens, and can't be turned off: in a 2025-11-23
+# test, low effort still gave a thinking block.
+effort: low
+timeout_seconds: 600
+# No key: it uses this machine's Claude Code login. Claude Code has no temperature.

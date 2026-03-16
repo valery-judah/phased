@@ -1,0 +1,220 @@
+{
+  "streams": [
+    {
+      "id": "S1",
+      "source": "CD-JOURNAL",
+      "posting_user": "SYS_AP",
+      "other_side_account": "Cash in bank",
+      "posting_pattern": "P1",
+      "direction": "debit",
+      "totals_view": "sources",
+      "months": {
+        "current": "all",
+        "prior": "all"
+      },
+      "amount": {
+        "current": 1200000,
+        "prior": 1200000
+      },
+      "entries": {
+        "current": 12,
+        "prior": 12
+      },
+      "status": "unchanged",
+      "inference_notes": "Source, posting user, other-side account, and P1 match directly; monthly cadence assumes equal entry sizes at the 100,000 trend baseline."
+    },
+    {
+      "id": "S2",
+      "source": "ACQ-JOURNAL",
+      "posting_user": "J.MILLER",
+      "other_side_account": "Equipment",
+      "posting_pattern": "P2",
+      "direction": "credit",
+      "totals_view": "sources",
+      "months": {
+        "current": [
+          "Apr",
+          "Oct"
+        ],
+        "prior": [
+          "Apr",
+          "Oct"
+        ]
+      },
+      "amount": {
+        "current": 1000000,
+        "prior": 1000000
+      },
+      "entries": {
+        "current": 2,
+        "prior": 2
+      },
+      "status": "unchanged",
+      "inference_notes": "Source, posting user, other-side account, and P2 match directly; Apr and Oct months (600,000 each in trend) are inferred assuming equal entry sizes."
+    },
+    {
+      "id": "S3",
+      "source": "MANUAL-JE",
+      "posting_user": "A.CHEN",
+      "other_side_account": "Repairs and maintenance",
+      "posting_pattern": "P3",
+      "direction": "credit",
+      "totals_view": "posting_patterns",
+      "months": {
+        "current": [
+          "Dec"
+        ],
+        "prior": [
+          "Dec"
+        ]
+      },
+      "amount": {
+        "current": 650000,
+        "prior": 410000
+      },
+      "entries": {
+        "current": 1,
+        "prior": 1
+      },
+      "status": "changed",
+      "inference_notes": "Split from multi-stream source MANUAL-JE (1,210,000 FY25, 630,000 FY24) and Repairs and maintenance osje (870,000 FY25, 630,000 FY24) using P3; Dec months inferred from Dec trend cells (750,000 FY25, 510,000 FY24)."
+    },
+    {
+      "id": "S4",
+      "source": "MANUAL-JE",
+      "posting_user": "A.CHEN",
+      "other_side_account": "Repairs and maintenance",
+      "posting_pattern": "P4",
+      "direction": "debit",
+      "totals_view": "posting_patterns",
+      "months": {
+        "current": [
+          "Jan"
+        ],
+        "prior": [
+          "Jan"
+        ]
+      },
+      "amount": {
+        "current": 220000,
+        "prior": 220000
+      },
+      "entries": {
+        "current": 1,
+        "prior": 1
+      },
+      "status": "unchanged",
+      "inference_notes": "Split from multi-stream source MANUAL-JE and Repairs and maintenance osje using P4; Jan months inferred from Jan trend cells of 320,000 in both periods."
+    },
+    {
+      "id": "S5",
+      "source": "MANUAL-JE",
+      "posting_user": "A.CHEN",
+      "other_side_account": "Notes payable",
+      "posting_pattern": "P5",
+      "direction": "debit",
+      "totals_view": "posting_patterns",
+      "months": {
+        "current": [
+          "Sep"
+        ],
+        "prior": []
+      },
+      "amount": {
+        "current": 340000,
+        "prior": null
+      },
+      "entries": {
+        "current": 1,
+        "prior": null
+      },
+      "status": "started",
+      "inference_notes": "Split from multi-stream source MANUAL-JE in FY25 using P5 (340,000, matching Notes payable osje); Sep posting inferred from Sep FY25 trend cell of 440,000."
+    }
+  ],
+  "questions": [
+    {
+      "stream": "S3",
+      "related_streams": [],
+      "topic": "nature",
+      "assertion": null,
+      "ask": "preparer",
+      "question": "What do the MANUAL-JE entries with pattern P3 record, which credit Accounts payable against Repairs and maintenance with 1 entry in each period?",
+      "corroborate_with": "The supporting schedule or supplier document attached to each entry."
+    },
+    {
+      "stream": "S3",
+      "related_streams": [],
+      "topic": "reason_for_change",
+      "assertion": null,
+      "ask": "preparer",
+      "question": "What changed between FY24 and FY25 that took the P3 entry from 410,000 to 650,000?",
+      "corroborate_with": "The calculation or supplier documents behind each period's amount."
+    },
+    {
+      "stream": "S3",
+      "related_streams": [],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "process_owner",
+      "question": "Who reviews and approves a MANUAL-JE entry with pattern P3 before it posts, and on what support?",
+      "corroborate_with": "The approval record of the FY25 entry."
+    },
+    {
+      "stream": "S3",
+      "related_streams": [],
+      "topic": "nature",
+      "assertion": "cutoff",
+      "ask": "process_owner",
+      "question": "On what dates were the goods or services behind the FY25 P3 entry of 650,000 received or completed?",
+      "corroborate_with": "The record of receipt or completion with its date, the supplier's invoice, and the entries against Repairs and maintenance in the month after the period end."
+    },
+    {
+      "stream": "S4",
+      "related_streams": [],
+      "topic": "nature",
+      "assertion": null,
+      "ask": "preparer",
+      "question": "What does the MANUAL-JE entry with pattern P4 record, which debits Accounts payable against Repairs and maintenance for 220,000 in each period?",
+      "corroborate_with": "The supporting schedule attached to each entry."
+    },
+    {
+      "stream": "S4",
+      "related_streams": [
+        "S3"
+      ],
+      "topic": "related_stream",
+      "assertion": null,
+      "ask": "preparer",
+      "question": "Does the P4 debit of 220,000 in January FY25 relate to the P3 credit of 410,000 in December FY24, and if it does, is it a reversal, a settlement, or a reclassification?",
+      "corroborate_with": "The supporting schedule of the January entry and the supplier invoices recorded against the December FY24 entry."
+    },
+    {
+      "stream": "S5",
+      "related_streams": [],
+      "topic": "nature",
+      "assertion": null,
+      "ask": "preparer",
+      "question": "What does the MANUAL-JE entry with pattern P5 record, which debits Accounts payable and credits Notes payable for 340,000 in FY25 and has no FY24 postings?",
+      "corroborate_with": "The agreement with the counterparty and the supporting schedule of the entry."
+    },
+    {
+      "stream": "S5",
+      "related_streams": [],
+      "topic": "process_and_controls",
+      "assertion": null,
+      "ask": "management",
+      "question": "Who authorized the transaction behind the P5 entry of 340,000, and who approved its posting?",
+      "corroborate_with": "The signed agreement and the approval record of the entry."
+    },
+    {
+      "stream": "S5",
+      "related_streams": [],
+      "topic": "nature",
+      "assertion": "classification",
+      "ask": "process_owner",
+      "question": "What are the terms of the amount the P5 entry moved to Notes payable, such as interest, maturity and counterparty?",
+      "corroborate_with": "The agreement or note that sets the terms."
+    }
+  ]
+}

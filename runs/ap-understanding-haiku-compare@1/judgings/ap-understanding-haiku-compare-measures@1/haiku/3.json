@@ -1,0 +1,26 @@
+{
+  "run": "20251126T021934Z-9d9f22",
+  "result": "NOT APPLICABLE",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "NOT APPLICABLE",
+      "judges": {
+        "question-load@1": {
+          "scale": "number",
+          "values": {
+            "questions": "NOT JUDGEABLE",
+            "words": "NOT JUDGEABLE",
+            "longest question": "NOT JUDGEABLE"
+          },
+          "note": "the answer can't be read, so it isn't judged"
+        },
+        "question-opening@1": {
+          "scale": "category",
+          "result": "NOT JUDGEABLE",
+          "items": {},
+          "note": "the answer can't be read, so it isn't judged"
+        }
+      }
+    }
+  }
+}

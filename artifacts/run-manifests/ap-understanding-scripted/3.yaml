@@ -1,0 +1,10 @@
+# Run manifest: smoke run of je-understanding@1.2 (the preparer named the posting user).
+kind: run
+id: ap-understanding-scripted
+version: "3"
+
+environment: local
+system: je-understanding@1.2
+model: scripted@9                   # the reference answer, no model call
+# The case ap-fictitious-vendor-fy25@5, with a context and combinations.
+testset: ap-understanding@1.4

@@ -1,0 +1,32 @@
+run: 20251126T015615Z-997fde
+manifest: ap-streams-scripted@4
+repeat:
+  experiment: ap-streams-scripted-repeat@1
+  arm: baseline
+  number: 3
+sut:
+  system: je-streams@3.4
+  model: scripted@8
+  engine: phased@0.18.0
+  environment: local
+testset: ap-streams@1.1
+cases:
+- ap-minimal-fy25@2
+- ap-changed-fy25@2
+- ap-multi-stream-fy25@2
+runner: runner@0.6.0
+python: python@3.12.11
+execution:
+  status: completed
+  started: '2025-11-26T01:56:15Z'
+  ended: '2025-11-26T01:56:15Z'
+  phases:
+  - case: ap-minimal-fy25@2
+    phase: streams
+    seconds: 0.0
+  - case: ap-changed-fy25@2
+    phase: streams
+    seconds: 0.0
+  - case: ap-multi-stream-fy25@2
+    phase: streams
+    seconds: 0.0

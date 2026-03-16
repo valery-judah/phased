@@ -1,0 +1,8 @@
+# Model config: no model call; each phase answers with 10/<case>@<version>/<phase>.json.
+# 10 holds the reference answer of je-understanding@2.0 for ap-understanding@2.0
+# (version 6 of the case, with `combinations` by source and posting pattern and
+# `source_users` by source and posting user), in understanding-update@2.
+kind: model
+id: scripted
+version: "10"
+api: scripted

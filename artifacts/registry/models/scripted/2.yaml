@@ -1,0 +1,6 @@
+# Model config: no model call; each phase answers with 2/<case>@<version>/<phase>.md.
+# 2 answers the streams phase of je-streams@1.0, for ap-minimal-fy25@1.
+kind: model
+id: scripted
+version: "2"
+api: scripted

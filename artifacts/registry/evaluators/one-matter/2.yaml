@@ -1,0 +1,14 @@
+# LLM judge: the rule `one matter` of understanding@3.2, on the questions.
+# Its prompt is one-matter@1.0, in artifacts/registry/prompts/one-matter/1.0.md.
+# Version 1 held the same prompt in its own file, and was removed on 2025-11-25.
+# The model gets the phase's input and answer, between <input> and <answer>, and nothing
+# that names the arm, the run or the system's version.
+kind: evaluator
+id: one-matter
+version: "2"
+
+system: je-understanding
+phase: understanding
+outputs: [understanding-update@4]
+
+prompt: one-matter@1.0  # artifacts/registry/prompts/one-matter/1.0.md

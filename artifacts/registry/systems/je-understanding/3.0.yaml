@@ -1,0 +1,23 @@
+# System: updates the understanding of the flows of transactions in one account.
+# 3.0 pairs structured prior-year workpaper context (audit-context@3: prior_streams,
+# controls, users_and_roles, analytical_expectations, known_events, parameters) with
+# rollforward dimensions for each stream (understanding-update@3: activity,
+# accounts_fit, users_fit, unexpected_source_users), keeps ISA 315 process alignment
+# apart from Stage 2 threshold variances, and tightens Stage 3 inquiries on
+# automated-interface bypass and segregation-of-duties changes.
+kind: pipeline
+id: je-understanding
+version: "3.0"
+engine: phased@0.13.0
+
+inputs:
+  population: je-population@4  # needs the views `combinations` and `source_users`
+  context: audit-context@3
+
+output_format: understanding-update@3   # evaluation/evals/understanding.py checks it
+
+phases:
+  - id: understanding
+    prompt: understanding@3.0
+    receives: [population.scope, population.views, context]
+    max_output_tokens: 40000

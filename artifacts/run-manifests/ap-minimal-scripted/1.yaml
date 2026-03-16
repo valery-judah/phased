@@ -1,0 +1,11 @@
+# Run manifest: the answers are the right answer of
+# docs/workstreams/ws001_transaction_streams.md, section 3, so
+# evaluation/evals/streams.py passes every row of this run's record.
+kind: run
+id: ap-minimal-scripted
+version: "1"
+
+environment: local
+system: je-streams@1.0
+model: scripted@2                   # no model call
+testset: ap-minimal@1.0

@@ -1,0 +1,12 @@
+# Judging manifest: the three Sonnet records of ap-understanding-sonnet-repeat@1, judged
+# by the LLM judge no-negative-assurance@1, with no new run. A reading of the three
+# answers found no negative assurance in them, so each should pass. 3 records, 1 case,
+# 1 judge asked 3 times: 9 calls to sonnet-5.5-claude-code@2. It runs only after the
+# user's yes.
+kind: judging
+id: ap-understanding-sonnet-repeat-boundary
+version: "1"
+
+environment: local  # every record must name it
+records: ap-understanding-sonnet-repeat@1
+evaluators: understanding-boundary@1

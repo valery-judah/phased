@@ -1,0 +1,128 @@
+# Answer key for ap-minimal-fy25@1 (Arens Ch. 18). The model sees only the bundle.json
+# that evaluation/forward/case_from_events.py builds from this file: never
+# transaction_class, business_function, what, objective, finding or procedure.
+entity: Entity A
+cycle: Acquisition and payment
+account: Accounts payable
+currency: USD
+current_period: FY25
+prior_period: FY24
+years: { FY24: 2024, FY25: 2025 }
+
+events:
+  - id: cash-disbursements
+    transaction_class: cash_disbursements
+    business_function: processing_cash_disbursements
+    what: Monthly electronic payment run settling due vendor vouchers in the cash disbursements journal; unchanged.
+    source: CD-JOURNAL
+    preparer: SYS_AP
+    debit: Accounts payable
+    credit: Cash in bank
+    amount: 100000
+    dates:
+      - [2024-01-31, 2024-02-29, 2024-03-31, 2024-04-30, 2024-05-31, 2024-06-30,
+         2024-07-31, 2024-08-31, 2024-09-30, 2024-10-31, 2024-11-30, 2024-12-31]
+      - [2025-01-31, 2025-02-28, 2025-03-31, 2025-04-30, 2025-05-31, 2025-06-30,
+         2025-07-31, 2025-08-31, 2025-09-30, 2025-10-31, 2025-11-30, 2025-12-31]
+
+  - id: inventory-acquisitions
+    transaction_class: acquisitions
+    business_function: recognizing_the_liability
+    what: Semi-annual seasonal merchandise inventory purchases recorded on account in the acquisitions journal; unchanged.
+    source: ACQ-JOURNAL
+    preparer: J.MILLER
+    debit: Inventory
+    credit: Accounts payable
+    amount: 500000
+    dates:
+      - [2024-04-15, 2024-10-15]
+      - [2025-04-15, 2025-10-15]
+
+  - id: edi-equipment-acquisition
+    transaction_class: acquisitions
+    business_function: recognizing_the_liability
+    what: Supplier EDI invoice interface introduced at year-end FY25 for warehouse equipment; shares SYS_AP.
+    audit_focus: [process_and_controls, cutoff]
+    source: EDI-INVOICE
+    preparer: SYS_AP
+    debit: Equipment
+    credit: Accounts payable
+    amount: 3000000
+    dates:
+      - [2025-12-30]
+
+  - id: purchase-returns
+    transaction_class: purchase_returns
+    business_function: recognizing_the_liability
+    what: Vendor debit memos for defective merchandise returned in FY24; no returns processed in FY25.
+    audit_focus: [completeness]
+    source: DM-JOURNAL
+    preparer: R.SINGH
+    debit: Accounts payable
+    credit: Purchase returns and allowances
+    amount: 300000
+    dates:
+      - [2024-03-31, 2024-09-30]
+
+test_of_details:
+  selection: >-
+    December FY25 entries and FY25 entries of 500,000 USD or more posted to Accounts payable: 4 of 15 FY25 entries.
+    Earlier monthly cash disbursements and all FY24 entries are not here.
+  items:
+    - event: inventory-acquisitions
+      posting_date: 2025-04-15
+      voucher: VCH-2501
+      vendor: V-1040
+      po: PO-45011
+      receiving_report: RR-8104
+      receiving_date: 2025-04-12
+      invoice: INV-61022
+      debit_memo: null
+      payment: null
+      objective: existence
+      finding: clean_three_way_match
+      procedure: Agree VCH-2501 to PO-45011, RR-8104 (received 2025-04-12) and vendor invoice INV-61022.
+
+    - event: inventory-acquisitions
+      posting_date: 2025-10-15
+      voucher: VCH-2502
+      vendor: V-1040
+      po: PO-45089
+      receiving_report: RR-8520
+      receiving_date: 2025-10-13
+      invoice: INV-64890
+      debit_memo: null
+      payment: null
+      objective: existence
+      finding: clean_three_way_match
+      procedure: Agree VCH-2502 to PO-45089, RR-8520 (received 2025-10-13) and vendor invoice INV-64890.
+
+    - event: edi-equipment-acquisition
+      posting_date: 2025-12-30
+      voucher: VCH-2590
+      vendor: V-2280
+      po: PO-45150
+      receiving_report: RR-8902
+      receiving_date: 2025-01-03
+      invoice: EDI-99014
+      debit_memo: null
+      payment: null
+      objective: cutoff
+      finding: received_after_year_end
+      procedure: >-
+        Inspect PO-45150, EDI-99014, RR-8902 (received 2025-01-03) and carrier shipping documents to determine whether
+        title passed by 2025-12-31 (FOB shipping point) or in FY26 (FOB destination).
+
+    - event: cash-disbursements
+      posting_date: 2025-12-31
+      voucher: VCH-2584
+      vendor: V-1040
+      po: null
+      receiving_report: null
+      receiving_date: null
+      invoice: INV-65110
+      debit_memo: null
+      payment: EFT-2512
+      objective: cutoff
+      finding: settled_by_eft
+      procedure: Trace EFT-2512 to the December cash disbursements file, bank statement and settled voucher VCH-2584.

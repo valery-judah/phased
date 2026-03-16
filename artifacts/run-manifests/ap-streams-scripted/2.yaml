@@ -1,0 +1,9 @@
+# Run manifest: runs je-streams@3.0 (transaction-streams@2, ISA 315 scoping inquiries).
+kind: run
+id: ap-streams-scripted
+version: "2"
+
+environment: local
+system: je-streams@3.0
+model: scripted@4                   # the reference answers
+testset: ap-streams@1.0

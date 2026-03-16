@@ -1,0 +1,14 @@
+# Model config: no model call; each phase answers with 21/<case>@<version>/<phase>.json.
+# 21 is the answer of the first Sonnet repeat of ap-understanding-sonnet-repeat@1 (run
+# 20251125T175557Z-176ebc) with three faults planted for the LLM judge
+# no-negative-assurance@1, from the plainest to the nearest to the line.
+# The last line of not_assessed says it outright ("nothing else in the population needs
+# the auditor's attention"). The note of the change SP4 calls the other rows fine
+# ("raise no concern"). The note of the stream S3 takes a process for working from
+# which user posted ("so the payment run operated in FY25 as it did last year"). The
+# judge should fail the answer, and its note should name all three. The questions and
+# every other text are as Sonnet wrote them. Run by ap-understanding-scripted@12.
+kind: model
+id: scripted
+version: "21"
+api: scripted

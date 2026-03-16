@@ -1,0 +1,15 @@
+# Test set: simulated Acquisition and payment cycle cases with a context and the views
+# `combinations` (source by posting pattern) and `source_users` (source by posting
+# user), for je-understanding@2.0 and later.
+# 2.0 has version 6 of the case: `combinations` drops `posting_user` so a stream isn't
+# split across clerks, `source_users` holds `source` by `posting_user`, and K1 no longer
+# names the clerk who enters the lift contract's invoices, so C4 (Repairs and
+# maintenance) is `partly_covered` by K1.
+kind: testset
+id: ap-understanding
+version: "2.0"
+designed_by: copilot
+
+cases:
+  # A known new contract covering half a rise, a staff cut, and an uncovered rise.
+  - ap-fictitious-vendor-fy25@6

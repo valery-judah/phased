@@ -1,0 +1,12 @@
+# Run manifest: 3 is 2 on version 4 of the case, where the clerks take leave. The
+# context and the rows of every view are those of version 3 and the numbers are new, so
+# the message differs from that of 2 only in the numbers of the views and the lines.
+kind: run
+id: ap-understanding-sonnet-claude-code
+version: "3"
+
+environment: local
+system: je-understanding@1.1
+model: sonnet-5.5-claude-code@2     # effort: medium
+# The case ap-fictitious-vendor-fy25@4, with a context and combinations.
+testset: ap-understanding@1.3

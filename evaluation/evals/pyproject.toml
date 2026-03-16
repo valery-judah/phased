@@ -1,0 +1,51 @@
+# The evaluation's code: it judges runs after they ran, from their records
+# (docs/workstreams/ws001_transaction_streams.md for the first check;
+# docs/evaluation/evaluators/evaluator-requirements.md for evaluators and judgings). It reads the records, the cases and
+# the registry as files. Of the runner it imports the model configs (runner.domain), where an environment keeps them
+# (runner.files) and the models (runner.model), to call an LLM judge's model as a run calls the SUT's; of the engine,
+# only the type of a phase id (phased.PhaseId). It runs nothing of the SUT. The types of a case's events.yaml it takes
+# from evaluation/forward/case_events.py. 0.2.0 adds the evaluators and the judging of a judging manifest (judging.py);
+# 0.3.0 adds model evaluators (models.py); 0.4.0 keeps a judging's labels in one file; 0.5.0 keeps one result file for
+# each run, from deterministic judges with checks and LLM judges that answer PASS or FAIL; 0.6.0 judges records listed
+# one by one too, with a question of its own, and a result file names its run and no arm or repeat; 0.7.0 reads an LLM
+# judge's prompt by ref from the prompts registry, and the judges and sets where the environment says; 0.9.0 adds the
+# tables of an experiment's judgings (analysis.py; docs/evaluation/analysis-model.md); 0.10.0 carries out an analysis
+# manifest: its conditions on one arm, the conclusion, and its output beside the judgings; 0.11.0 compares each arm with
+# a baseline, case by case, by the rule ranges@1, with the conditions that read it; 0.12.0 counts an answer that can't
+# be read as a FAIL, reads evaluators and checks for `others`, and gives neither, not met, to `not worsened` and
+# `unchanged` when a case is within the spread; 0.13.0 adds evaluators that give numbers and categories, and results for
+# each item of an answer (docs/evaluation/evaluators/scales.md); 0.14.0 writes the charts of a kept analysis
+# (charts.py), leaves a number undetermined when its ranges are apart and a repeat has no value, and sets a kept judging
+# beside a file of a person's results (alignment.py); 0.15.0 keeps in judging.yaml the digest of each file a judging
+# reads by ref; 0.16.0 is the same code, moved from evals/ to evaluation/evals/ and named evaluation, which reads the
+# manifests from evaluation/ and artifacts/.
+[project]
+name = "evaluation"
+version = "0.16.0"
+requires-python = ">=3.11"
+dependencies = ["artifacts", "jsonschema>=4", "pydantic>=2,<3", "pyyaml>=6,<7", "runner"]
+
+[dependency-groups]
+dev = ["pyright>=1.1.408", "pytest>=8.4.0", "ruff>=0.12.0"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+artifacts = { path = "../../execution/artifacts", editable = true }
+runner = { path = "../../execution/runner", editable = true }
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.pyright]
+pythonVersion = "3.11"
+venvPath = "."
+venv = ".venv"
+# standard until the code is typed enough for strict, which the runner uses
+typeCheckingMode = "standard"
+reportMissingTypeStubs = false
+# case_events.py, then the toolkit and the engine, whose editable installs pyright can't follow
+extraPaths = ["../forward", "../../execution/artifacts", "../../execution/engine"]

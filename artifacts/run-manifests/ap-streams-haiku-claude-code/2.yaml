@@ -1,0 +1,9 @@
+# Run manifest: 2 is 1 with the model config at effort: medium.
+kind: run
+id: ap-streams-haiku-claude-code
+version: "2"
+
+environment: local
+system: je-streams@2.0
+model: haiku-5.5-claude-code@2
+testset: ap-streams@1.0

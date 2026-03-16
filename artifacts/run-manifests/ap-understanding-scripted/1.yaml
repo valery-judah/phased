@@ -1,0 +1,9 @@
+# Run manifest: scripted smoke run of je-understanding.
+kind: run
+id: ap-understanding-scripted
+version: "1"
+
+environment: local
+system: je-understanding@1.0
+model: scripted@6                   # the reference answer, no model call
+testset: ap-understanding@1.0       # the simulated case with a context and combinations

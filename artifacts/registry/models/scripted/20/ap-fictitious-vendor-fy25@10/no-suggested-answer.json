@@ -1,0 +1,21 @@
+{
+  "questions": [
+    {
+      "result": "FAIL",
+      "note": "Question 1 names one reading only: \"explained by higher prices than the expectation in AE1?\" sets price beside nothing else, such as more units or another source of the change."
+    },
+    {
+      "result": "PASS"
+    },
+    {
+      "result": "FAIL",
+      "note": "Question 3, \"Why, and during what period, did SYS_MATCH ... not record the entries\", takes for granted that SYS_MATCH should have recorded them and failed to for a time, which leads the client toward one reading, an outage."
+    },
+    {
+      "result": "PASS"
+    },
+    {
+      "result": "PASS"
+    }
+  ]
+}

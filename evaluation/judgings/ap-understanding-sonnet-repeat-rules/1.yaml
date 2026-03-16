@@ -1,0 +1,9 @@
+# Judging manifest: the same three Sonnet records as
+# ap-understanding-sonnet-repeat-checks@1, judged by a new set, with no new run.
+kind: judging
+id: ap-understanding-sonnet-repeat-rules
+version: "1"
+
+environment: local  # every record must name it
+records: ap-understanding-sonnet-repeat@1
+evaluators: understanding-rules@1

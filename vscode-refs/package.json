@@ -1,0 +1,12 @@
+{
+  "name": "phased-refs",
+  "displayName": "Phased refs",
+  "description": "In this repository: from a ref such as je-streams@3.4 to its file, and from a file to the files that name it.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "activationEvents": ["workspaceContains:environments/local.yaml"],
+  "contributes": {}
+}

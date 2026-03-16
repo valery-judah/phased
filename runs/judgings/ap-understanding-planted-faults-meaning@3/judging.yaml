@@ -1,0 +1,24 @@
+judging: ap-understanding-planted-faults-meaning@3
+environment: local
+records:
+- ap-understanding-planted-faults
+question: Does no-suggested-answer@3 fail question 1 of the planted answer, in each
+  repeat?
+evaluator_set: understanding-meaning@4
+evaluators:
+- evaluator: no-suggested-answer@3
+  model: sonnet-5.5-claude-code@2
+  repeat: 3
+runs:
+- run: 20251126T011617Z-bc6e36
+  record: ap-understanding-planted-faults
+  system: je-understanding@3.3
+gives:
+  no-suggested-answer@3:
+    scale: verdict
+evals: evals@0.14.0
+python: python@3.12.11
+execution:
+  status: completed
+  started: '2025-11-26T10:02:48Z'
+  ended: '2025-11-26T10:03:43Z'

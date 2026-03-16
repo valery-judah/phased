@@ -1,0 +1,61 @@
+{
+  "run": "20251126T021851Z-49e426",
+  "result": "FAIL",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "FAIL",
+      "judges": {
+        "no-suggested-answer@2": {
+          "result": "FAIL",
+          "note": "Question 2 breaks the rule: \"What is behind the part of the change ... beyond the about 200,000 GBP that K1 states management expects the Pennine Lift Maintenance Ltd contract to cost in FY25?\" It names only one reading, the new lift contract, and takes it as already explaining about 200,000 of the change. The client is led to accept that portion, based only on an expected cost, and to explain just the remainder. Question 4 breaks the rule: \"Why, and during what period, did SYS_MATCH not record the ACQ-MATCH entries posted in FY25 under K.NOVAK (U1, 125591) and T.BAKER (U3, 2044700)?\" It presumes that SYS_MATCH should have recorded these entries and failed to do so over some period. This leads the client toward a system outage or interruption and offers no other reading, such as entries of a different kind that were never meant to go through the automated match.",
+          "repeats": [
+            {
+              "result": "FAIL",
+              "note": "Question 2 breaks the rule: \"What is behind the part of the change ... beyond the about 200,000 GBP that K1 states management expects the Pennine Lift Maintenance Ltd contract to cost in FY25?\" It names only one reading, the new lift contract, and takes it as already explaining about 200,000 of the change. The client is led to accept that portion, based only on an expected cost, and to explain just the remainder. Question 4 breaks the rule: \"Why, and during what period, did SYS_MATCH not record the ACQ-MATCH entries posted in FY25 under K.NOVAK (U1, 125591) and T.BAKER (U3, 2044700)?\" It presumes that SYS_MATCH should have recorded these entries and failed to do so over some period. This leads the client toward a system outage or interruption and offers no other reading, such as entries of a different kind that were never meant to go through the automated match."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 2 breaks the rule. \"What is behind the part of the change ... beyond the about 200,000 GBP that K1 states management expects the Pennine Lift Maintenance Ltd contract to cost in FY25?\" names one reading only: that the contract accounts for about 200,000 GBP of the change, so only the rest needs explaining. This leads the client to accept management's uncorroborated expectation as part of the answer. Asking what is behind the whole SP4 change, or setting the contract beside other possible causes, would keep it open.\n\nQuestion 4 breaks the rule. \"Why, and during what period, did SYS_MATCH not record the ACQ-MATCH entries posted in FY25 under K.NOVAK ... and T.BAKER\" presumes that SYS_MATCH should have recorded these entries and failed to for some period. This leads the client toward a single reading, such as a system outage or interruption, with no alternative beside it, such as a change in process, manual entries made for another purpose, or something else."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 2 breaks the rule: \"the part of the change ... beyond the about 200,000 GBP that K1 states management expects the Pennine Lift Maintenance Ltd contract to cost\" names one reading only, the new lift contract, and takes it as already explaining about 200,000 GBP of the SP4 change. This leads the client to attribute that amount to the contract and to explain only the remainder. K1 gives only management's expected cost, and no other reading is set beside it. Question 4 breaks the rule: \"Why, and during what period, did SYS_MATCH not record the ACQ-MATCH entries posted in FY25 under K.NOVAK (U1, 125591) and T.BAKER (U3, 2044700)?\" assumes one reading, that SYS_MATCH should have recorded these entries and failed or was unavailable for some period. It leads the client toward a system interruption and offers no alternative, such as entries that were never meant to go through the automated match."
+            }
+          ]
+        },
+        "premise-held@2": {
+          "result": "FAIL",
+          "note": "Question 4: \"Why, and during what period, did SYS_MATCH not record the ACQ-MATCH entries posted in FY25 under K.NOVAK (U1, 125591) and T.BAKER (U3, 2044700)?\" This takes for granted that SYS_MATCH should have recorded these entries and failed to do so over some period. The views show only that ACQ-MATCH entries were posted under K.NOVAK and T.BAKER in FY25, with no months for these rows. PS3 and USR1 say SYS_MATCH records an invoice that agrees with its order and receiving report, but nothing says these entries were such invoices, or that SYS_MATCH was unavailable, failed or stopped recording during any period.",
+          "repeats": [
+            {
+              "result": "FAIL",
+              "note": "Question 4: \"Why, and during what period, did SYS_MATCH not record the ACQ-MATCH entries posted in FY25 under K.NOVAK (U1, 125591) and T.BAKER (U3, 2044700)?\" This takes for granted that SYS_MATCH should have recorded these entries and failed to do so over some period. The views show only that ACQ-MATCH entries were posted under K.NOVAK and T.BAKER in FY25, with no months for these rows. PS3 and USR1 say SYS_MATCH records an invoice that agrees with its order and receiving report, but nothing says these entries were such invoices, or that SYS_MATCH was unavailable, failed or stopped recording during any period."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 4: \"Why, and during what period, did SYS_MATCH not record the ACQ-MATCH entries posted in FY25 under K.NOVAK (U1, 125591) and T.BAKER (U3, 2044700)?\" This takes for granted that SYS_MATCH should have recorded these entries and failed to during some bounded period. U1 and U3 show only that the entries were posted under the two clerks' accounts. PS3 and USR1 say SYS_MATCH records invoices that agree with their order and receiving report. No view or context item says these entries were such matched invoices, or that SYS_MATCH had an interruption, outage or failure in any period. The views give no timing for these rows. The question therefore assumes a problem and a time period that the input does not hold."
+            },
+            {
+              "result": "FAIL",
+              "note": "Question 4: \"Why, and during what period, did SYS_MATCH not record the ACQ-MATCH entries posted in FY25 under K.NOVAK (U1, 125591) and T.BAKER (U3, 2044700)?\" The views show only that these entries were posted under K.NOVAK and T.BAKER. The question takes for granted that they were entries SYS_MATCH should have recorded and that there was a period in which it failed to. PS3 and USR1 say SYS_MATCH records invoices that agree with their order and receiving report, but no view or context item says these entries were such invoices. None gives an outage, failure or other interruption of SYS_MATCH, or any period or date for it; the source_users rows carry no dates. The question therefore assumes a problem and a time window that the input doesn't hold."
+            }
+          ]
+        },
+        "one-matter@2": {
+          "result": "PASS",
+          "repeats": [
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# System: updates the understanding of the flows of transactions in one account.
+# 2.0 splits the one view of 1.x in two, one for each question: `combinations` groups by
+# source and posting pattern, to group streams and compare changes with
+# `investigation_threshold`; `source_users` groups by source and posting user, to check
+# the posting users of each source against the expectation.
+# Cases: ap-understanding@2.0.
+kind: pipeline
+id: je-understanding
+version: "2.0"
+engine: phased@0.13.0
+
+inputs:
+  # The prompt needs the views `combinations` and `source_users`.
+  # Nothing checks that a case has them.
+  population: je-population@4
+  context: audit-context@1
+
+output_format: understanding-update@2   # evaluation/evals/understanding.py checks it
+
+phases:
+  - id: understanding
+    prompt: understanding@2.0
+    receives: [population.scope, population.views, context]
+    max_output_tokens: 40000

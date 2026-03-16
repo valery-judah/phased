@@ -1,0 +1,11 @@
+# Run manifest: je-understanding on Haiku 5.5 through Claude Code. It is
+# ap-understanding-sonnet-claude-code@11 with the model config changed, so the two
+# differ in one slot. One Haiku call for each case, on the Claude subscription.
+kind: run
+id: ap-understanding-haiku-claude-code
+version: "1"
+
+environment: local
+system: je-understanding@3.3
+model: haiku-5.5-claude-code@3      # effort: medium
+testset: ap-understanding@3.2       # ap-fictitious-vendor-fy25@10

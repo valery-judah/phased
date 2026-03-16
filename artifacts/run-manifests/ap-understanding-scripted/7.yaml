@@ -1,0 +1,11 @@
+# Run manifest: scripted smoke run of je-understanding@3.0 on a case with
+# audit-context@3 workpaper sections, with the stream rollforward dimensions of
+# understanding-update@3.
+kind: run
+id: ap-understanding-scripted
+version: "7"
+
+environment: local
+system: je-understanding@3.0
+model: scripted@12                  # the reference answer, no model call
+testset: ap-understanding@3.0       # ap-fictitious-vendor-fy25@8

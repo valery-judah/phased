@@ -1,0 +1,8 @@
+# Model config: no model call; each phase answers with 7/<case>@<version>/<phase>.json.
+# 7 holds the reference answer of je-understanding@1.0 for ap-understanding@1.1, in
+# understanding-update@1: the answer of 6 with the note on C8 reworded to the known
+# event K1 of the case's version 2.
+kind: model
+id: scripted
+version: "7"
+api: scripted

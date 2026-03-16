@@ -1,0 +1,9 @@
+# Judging manifest: the six records of ap-understanding-haiku-compare@1, three of each
+# arm, measured by understanding-measures. No pass mark, and no model call.
+kind: judging
+id: ap-understanding-haiku-compare-measures
+version: "1"
+
+environment: local  # every record must name it
+records: ap-understanding-haiku-compare@1
+evaluators: understanding-measures@1

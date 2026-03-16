@@ -1,0 +1,149 @@
+version: "3"
+
+tasks:
+  default:
+    desc: Show the task catalog
+    cmds:
+      - task: help
+
+  help:
+    desc: Show the task catalog
+    cmds:
+      - task --list
+
+  repo:sync:
+    desc: Sync development dependencies
+    cmds:
+      - uv sync --group dev {{.CLI_ARGS}}
+
+  repo:lock:
+    desc: "Re-lock dependencies, here and in the engine and the artifacts package: -- --upgrade-package <package>, or -- --upgrade for all"
+    cmds:
+      - for: [".", "../engine", "../artifacts"]
+        cmd: cd {{.ITEM}} && uv lock {{.CLI_ARGS}}
+
+  repo:add:
+    desc: "Add a dependency and lock it: -- <package>, or -- --dev <package> for a dev one"
+    cmds:
+      - uv add {{.CLI_ARGS}}
+
+  repo:init:
+    desc: Prepare the local development environment
+    cmds:
+      - task: repo:sync
+      - task: repo:hooks
+      - task: repo:agent-docs
+
+  repo:agent-docs:
+    desc: Link the shared ~/agent-docs directory into this repository
+    cmds:
+      - |
+        if [ -e agent-docs ] || [ -L agent-docs ]; then
+          echo "Keeping existing agent-docs entry."
+        elif [ -d "$HOME/agent-docs" ]; then
+          ln -s "$HOME/agent-docs" agent-docs
+        else
+          echo "No shared ~/agent-docs directory. Skipping link."
+        fi
+
+  repo:hooks:
+    desc: Make git run this folder's hooks, for the whole repository
+    cmds:
+      # core.hooksPath is read from the repository root, so it names this folder from there
+      - |
+        if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+          git config core.hooksPath "$(git rev-parse --show-prefix).githooks"
+        else
+          echo "Not in a git repository. Skipping git hooks setup."
+        fi
+
+  quality:fmt:
+    desc: Format and auto-fix lint issues, here and in the engine and the artifacts package
+    cmds:
+      - uv run ruff format . ../engine ../artifacts {{.CLI_ARGS}}
+      - uv run ruff check . ../engine ../artifacts --fix {{.CLI_ARGS}}
+
+  quality:fmt:check:
+    desc: Check formatting without modifying files, here and in the engine and the artifacts package
+    cmds:
+      - uv run ruff format . ../engine ../artifacts --check {{.CLI_ARGS}}
+
+  quality:lint:
+    desc: Run lint checks, here and in the engine and the artifacts package
+    cmds:
+      - uv run ruff check . ../engine ../artifacts {{.CLI_ARGS}}
+
+  quality:type:
+    desc: Run static type checks
+    cmds:
+      - uv run pyright {{.CLI_ARGS}}
+
+  quality:test:
+    desc: Run tests
+    cmds:
+      - uv run pytest {{.CLI_ARGS}}
+
+  quality:packages:
+    desc: Type-check and test the engine and the artifacts package, which the runner imports, each in its folder
+    cmds:
+      - for: ["../engine", "../artifacts"]
+        cmd: cd {{.ITEM}} && uv run pyright && uv run pytest
+
+  quality:verify:
+    desc: Run the read-only verification suite, of the runner and of the engine and the artifacts package
+    cmds:
+      - task: quality:fmt:check
+      - task: quality:lint
+      - task: quality:type
+      - task: quality:test
+      - task: quality:packages
+
+  quality:check:
+    desc: Alias for the read-only verification suite
+    cmds:
+      - task: quality:verify
+
+  runner:run:
+    desc: "Run a run manifest once: -- <run manifest>@<version> [--into <record>]"
+    cmds:
+      - uv run runner run {{.CLI_ARGS}}
+
+  runner:experiment:
+    desc: "Run every arm of an experiment, each `repeat` times: -- <experiment>@<version>"
+    cmds:
+      - uv run runner experiment {{.CLI_ARGS}}
+
+  runner:pod:
+    desc: "Rent a RunPod Pod that serves a model: -- plan|up <model config> | status | logs | stop | down"
+    cmds:
+      - uv run runner pod {{.CLI_ARGS}}
+
+  runner:gateway:
+    desc: "Serve a claude-code model config on 127.0.0.1: -- <model config> [--port <port>]"
+    cmds:
+      - uv run runner gateway {{.CLI_ARGS}}
+
+  runner:schemas:
+    desc: Write artifacts/file-schemas/ from the types
+    cmds:
+      - uv run runner schemas
+
+  runner:version:
+    desc: Print the runner's version
+    cmds:
+      - uv run runner --version
+
+  security:scan:
+    desc: Scan tracked repository files for leaked Gemini API keys
+    cmds:
+      - uv run python -m runner.devtools.secret_scan --scope repo {{.CLI_ARGS}}
+
+  security:scan:staged:
+    desc: Scan staged added lines for leaked Gemini API keys
+    cmds:
+      - uv run python -m runner.devtools.secret_scan --scope staged-added {{.CLI_ARGS}}
+
+  repo:clean:
+    desc: Remove caches, build output and .venv folders from the whole repository (keeps data, runs, var and .env)
+    cmds:
+      - uv run --no-project python scripts/clean.py {{.CLI_ARGS}}

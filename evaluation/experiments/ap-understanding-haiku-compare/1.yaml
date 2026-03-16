@@ -1,0 +1,24 @@
+# Experiment: je-understanding@3.3 on Haiku 5.5 beside Sonnet 5.5, the first experiment
+# with two arms that call a model. The arms differ in the model config only. Three
+# Sonnet runs and three Haiku runs of Claude subscription quota.
+kind: experiment
+id: ap-understanding-haiku-compare
+version: "1"
+
+# The question in the five parts of the goal template
+# (docs/evaluation/experiment-model.md, "The basis in empirical research methods"):
+#   object of study: two model configs under je-understanding@3.3: Sonnet 5.5, the
+#                    baseline, and Haiku 5.5
+#   purpose:         evaluate
+#   quality focus:   every check and rule the Sonnet answers keep: none is worse on
+#                    Haiku
+#   perspective:     the builders of the helper
+#   context:         the one case of ap-understanding@3.2,
+#                    ap-fictitious-vendor-fy25@10, in 3 runs of each arm
+question: Does je-understanding@3.3 on Haiku 5.5 keep every check and rule it keeps on Sonnet 5.5?
+arms:
+  # je-understanding@3.3, sonnet-5.5-claude-code@2, ap-understanding@3.2
+  baseline: ap-understanding-sonnet-claude-code@11
+  # the same, with haiku-5.5-claude-code@3
+  haiku: ap-understanding-haiku-claude-code@1
+repeat: 3

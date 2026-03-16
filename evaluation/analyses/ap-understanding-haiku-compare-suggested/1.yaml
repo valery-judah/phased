@@ -1,0 +1,14 @@
+# Analysis manifest: whether the questions of each arm's answers suggest their answers,
+# by no-suggested-answer@2, which reads the answer whole, beside no-suggested-answer@3,
+# which gives a verdict for each question. No condition: it ends in its tables and its
+# charts. Written on 2025-11-26, after the results were read.
+kind: analysis
+id: ap-understanding-haiku-compare-suggested
+version: "1"
+experiment: ap-understanding-haiku-compare@1
+judgings:
+  - ap-understanding-haiku-compare-meaning@1   # understanding-meaning@3
+  - ap-understanding-haiku-compare-meaning@2   # understanding-meaning@4
+baseline: baseline
+rule: ranges@1
+exploratory: true

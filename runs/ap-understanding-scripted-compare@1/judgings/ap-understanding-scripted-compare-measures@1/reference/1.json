@@ -1,0 +1,68 @@
+{
+  "run": "20251126T021459Z-ee648a",
+  "result": "NOT APPLICABLE",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "NOT APPLICABLE",
+      "judges": {
+        "question-load@1": {
+          "scale": "number",
+          "values": {
+            "questions": 5,
+            "words": 171,
+            "longest question": 45
+          },
+          "note": "words in each question: 25, 40, 34, 27, 45"
+        },
+        "question-opening@1": {
+          "scale": "category",
+          "items": {
+            "question 1": {
+              "about": [
+                "AE1",
+                "SP1"
+              ],
+              "category": "what",
+              "detail": "What is behind the 1652032 rise in ACQ-MATCH postings to Inv"
+            },
+            "question 2": {
+              "about": [
+                "K1",
+                "SP4"
+              ],
+              "category": "what",
+              "detail": "what is behind the 387656 rise in AP-NONPO postings to Repai"
+            },
+            "question 3": {
+              "about": [
+                "PS3",
+                "U1",
+                "U3"
+              ],
+              "category": "how",
+              "detail": "how were those entries initiated"
+            },
+            "question 4": {
+              "about": [
+                "PS3",
+                "USR1"
+              ],
+              "category": "why",
+              "detail": "why and during what period in FY25 did SYS_MATCH not record "
+            },
+            "question 5": {
+              "about": [
+                "CTL2",
+                "K2",
+                "U1",
+                "U4"
+              ],
+              "category": "how",
+              "detail": "how are vendors created or changed by K.NOVAK independently "
+            }
+          }
+        }
+      }
+    }
+  }
+}

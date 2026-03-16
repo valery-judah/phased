@@ -1,0 +1,13 @@
+# Run manifest: a Sonnet answer with a fault planted in three of its questions
+# (scripted@17), to try LLM judges on. No model call. Its record is made with
+# --into ap-understanding-planted-faults, with no experiment.
+# 11 runs what the run manifest ap-understanding-planted-faults@1 ran. That one was
+# removed on 2025-11-25: its ref was also an experiment's.
+kind: run
+id: ap-understanding-scripted
+version: "11"
+
+environment: local
+system: je-understanding@3.3
+model: scripted@17                  # the planted faults, no model call
+testset: ap-understanding@3.2       # ap-fictitious-vendor-fy25@10

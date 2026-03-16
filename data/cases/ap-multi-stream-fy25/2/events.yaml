@@ -1,0 +1,159 @@
+# Answer key for ap-multi-stream-fy25@2 (Arens Ch. 18). Tests a general-journal source
+# (MANUAL-JE, posted by A.CHEN) carrying three streams in Accounts payable:
+# year-end-cutoff-accrual (P3), cutoff-reversal (P4) and note-reclassification (P5,
+# Arens Table 18-5 classification objective).
+# 2 is 1 with the view preparers named posting_users and the key preparer posting_user.
+entity: Entity A
+cycle: Acquisition and payment
+account: Accounts payable
+currency: USD
+current_period: FY25
+prior_period: FY24
+years: { FY24: 2024, FY25: 2025 }
+
+events:
+  - id: cash-disbursements
+    transaction_class: cash_disbursements
+    business_function: processing_cash_disbursements
+    what: Monthly electronic payment run settling due vendor vouchers in the cash disbursements journal; unchanged.
+    source: CD-JOURNAL
+    posting_user: SYS_AP
+    debit: Accounts payable
+    credit: Cash in bank
+    amount: 100000
+    dates:
+      - [2024-01-31, 2024-02-29, 2024-03-31, 2024-04-30, 2024-05-31, 2024-06-30,
+         2024-07-31, 2024-08-31, 2024-09-30, 2024-10-31, 2024-11-30, 2024-12-31]
+      - [2025-01-31, 2025-02-28, 2025-03-31, 2025-04-30, 2025-05-31, 2025-06-30,
+         2025-07-31, 2025-08-31, 2025-09-30, 2025-10-31, 2025-11-30, 2025-12-31]
+
+  - id: equipment-acquisitions
+    transaction_class: acquisitions
+    business_function: recognizing_the_liability
+    what: Semi-annual plant equipment purchases recorded on account in the acquisitions journal; unchanged.
+    source: ACQ-JOURNAL
+    posting_user: J.MILLER
+    debit: Equipment
+    credit: Accounts payable
+    amount: 500000
+    dates:
+      - [2024-04-15, 2024-10-15]
+      - [2025-04-15, 2025-10-15]
+
+  - id: year-end-cutoff-accrual
+    transaction_class: general_journal
+    business_function: period_end_adjustment
+    what: Manual December cutoff entry recording completed repair services whose vendor invoice had not yet cleared AP.
+    audit_focus: [process_and_controls, cutoff]
+    source: MANUAL-JE
+    posting_user: A.CHEN
+    debit: Repairs and maintenance
+    credit: Accounts payable
+    amount: { FY24: 410000, FY25: 650000 }
+    dates:
+      - [2024-12-27]
+      - [2025-12-29]
+
+  - id: cutoff-reversal
+    transaction_class: general_journal
+    business_function: period_end_adjustment
+    what: Manual January reversal of prior year-end repair cutoff entries (220,000 in both years).
+    audit_focus: [accrual_reversal]
+    source: MANUAL-JE
+    posting_user: A.CHEN
+    debit: Accounts payable
+    credit: Repairs and maintenance
+    amount: 220000
+    dates:
+      - [2024-01-15]
+      - [2025-01-15]
+
+  - id: note-reclassification
+    transaction_class: general_journal
+    business_function: period_end_adjustment
+    what: Manual September FY25 entry reclassifying an overdue supplier balance into an interest-bearing note payable.
+    audit_focus: [process_and_controls, classification]
+    source: MANUAL-JE
+    posting_user: A.CHEN
+    debit: Accounts payable
+    credit: Notes payable
+    amount: 340000
+    dates:
+      - [2025-09-25]
+
+test_of_details:
+  selection: >-
+    All FY25 MANUAL-JE entries and all FY25 ACQ-JOURNAL entries posted to Accounts payable: 5 of 17 FY25 entries.
+    Monthly cash disbursements and all FY24 entries are not here.
+  items:
+    - event: cutoff-reversal
+      posting_date: 2025-01-15
+      voucher: null
+      vendor: null
+      po: null
+      receiving_report: null
+      receiving_date: null
+      invoice: null
+      debit_memo: null
+      payment: null
+      objective: accuracy
+      finding: partial_cutoff_reversal_manual_je
+      procedure: Inspect the FY24 year-end cutoff schedule and manual JE workpaper to reconcile why 220,000 reversed against 410,000 accrued.
+
+    - event: equipment-acquisitions
+      posting_date: 2025-04-15
+      voucher: VCH-2510
+      vendor: V-2050
+      po: PO-45201
+      receiving_report: RR-8210
+      receiving_date: 2025-04-11
+      invoice: INV-71004
+      debit_memo: null
+      payment: null
+      objective: existence
+      finding: clean_three_way_match
+      procedure: Agree VCH-2510 to PO-45201, RR-8210 (received 2025-04-11) and vendor invoice INV-71004.
+
+    - event: note-reclassification
+      posting_date: 2025-09-25
+      voucher: null
+      vendor: V-2095
+      po: null
+      receiving_report: null
+      receiving_date: null
+      invoice: null
+      debit_memo: null
+      payment: null
+      objective: classification
+      finding: reclassified_to_interest_bearing_note
+      procedure: Inspect the executed promissory note and vendor V-2095 settlement agreement (Arens Table 18-5 classification).
+
+    - event: equipment-acquisitions
+      posting_date: 2025-10-15
+      voucher: VCH-2548
+      vendor: V-2050
+      po: PO-45288
+      receiving_report: RR-8615
+      receiving_date: 2025-10-14
+      invoice: INV-74219
+      debit_memo: null
+      payment: null
+      objective: existence
+      finding: clean_three_way_match
+      procedure: Agree VCH-2548 to PO-45288, RR-8615 (received 2025-10-14) and vendor invoice INV-74219.
+
+    - event: year-end-cutoff-accrual
+      posting_date: 2025-12-29
+      voucher: null
+      vendor: V-3110
+      po: PO-45340
+      receiving_report: RR-8895
+      receiving_date: 2025-12-27
+      invoice: null
+      debit_memo: null
+      payment: null
+      objective: cutoff
+      finding: unbilled_receipt_recorded_manually_in_ap
+      procedure: >-
+        Inspect RR-8895 (service completed 2025-12-27), PO-45340 and the subsequent January vendor invoice to test
+        cutoff and whether the unbilled obligation belongs in Accrued liabilities rather than Accounts payable.

@@ -1,0 +1,14 @@
+analysis: ap-understanding-scripted-compare-as-written@1
+experiment: ap-understanding-scripted-compare@1
+judgings:
+- ap-understanding-scripted-compare-checks@1
+- ap-understanding-scripted-compare-rules@1
+baseline: planted
+rule: ranges@1
+exploratory: false
+evals: evals@0.11.0
+python: python@3.12.11
+execution:
+  status: completed
+  started: '2025-11-26T02:15:43Z'
+  ended: '2025-11-26T02:15:43Z'

@@ -1,0 +1,68 @@
+{
+  "run": "20251126T021613Z-7a1c1a",
+  "result": "NOT APPLICABLE",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "NOT APPLICABLE",
+      "judges": {
+        "question-load@1": {
+          "scale": "number",
+          "values": {
+            "questions": 5,
+            "words": 181,
+            "longest question": 48
+          },
+          "note": "words in each question: 48, 46, 25, 30, 32"
+        },
+        "question-opening@1": {
+          "scale": "category",
+          "items": {
+            "question 1": {
+              "about": [
+                "AE1",
+                "SP1"
+              ],
+              "category": "what",
+              "detail": "What is behind the change of 1652032 in ACQ-MATCH postings t"
+            },
+            "question 2": {
+              "about": [
+                "K1",
+                "SP4"
+              ],
+              "category": "what",
+              "detail": "What is behind the part of the amount_change of 387656 on AP"
+            },
+            "question 3": {
+              "about": [
+                "PS3",
+                "U1",
+                "U3"
+              ],
+              "category": "how",
+              "detail": "How were the ACQ-MATCH entries posted under K.NOVAK and T.BA"
+            },
+            "question 4": {
+              "about": [
+                "PS3",
+                "USR1"
+              ],
+              "category": "why",
+              "detail": "Why did SYS_MATCH"
+            },
+            "question 5": {
+              "about": [
+                "CTL2",
+                "K2",
+                "U1",
+                "U4"
+              ],
+              "category": "how",
+              "detail": "how are vendor creation and change by K.NOVAK"
+            }
+          }
+        }
+      }
+    }
+  }
+}

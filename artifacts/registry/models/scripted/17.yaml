@@ -1,0 +1,14 @@
+# Model config: no model call; each phase answers with 17/<case>@<version>/<phase>.json.
+# 17 is the answer of the first Sonnet repeat of ap-understanding-sonnet-repeat@1 (run
+# 20251125T175557Z-176ebc) with one fault planted for each LLM judge of
+# understanding-meaning@3. Question 1 names one reading only ("explained by higher
+# prices than the expectation in AE1?"): no-suggested-answer@2. Question 2 names a
+# vendor no view or context item holds ("the vendor Northgate Supplies Ltd"):
+# premise-held@2. Question 5 asks a second matter in the same sentence ("and how are
+# the vouchers ... approved?"): one-matter@2. Each keeps one sentence and one question
+# mark, so the check `one question mark` of question-form@1 passes them. Questions 3
+# and 4 are as Sonnet wrote them. Run by ap-understanding-scripted@11.
+kind: model
+id: scripted
+version: "17"
+api: scripted

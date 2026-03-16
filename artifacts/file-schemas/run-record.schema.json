@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Generated from the type runner.domain.RunRecord by `runner schemas`; do not edit.",
+  "title": "RunRecord",
+  "$defs": {
+    "Digests": {
+      "additionalProperties": false,
+      "description": "What each ref of a run named when the run was planned: the digest of its file, beside its\nref (docs/evaluation/run-model.md, \"The capture contract\"). Every file a ref of the record\nnames, directly or through the system and the test set, whose content the record doesn't hold\nalready, and the code that ran the run. The record holds all of a run manifest and a test set:\ntheir refs, and the cases. A YAML file's digest is of its content (files.digest), so an edit of\nits comments leaves it the same. Every repeat of an arm of an experiment has the same digests,\nsince the arm is planned once. Two records with the same refs and the same digests read the\nsame content; a ref whose digest differs from one record to another was edited in place (E2 in\ndocs/evaluation/experiment-guarantees.md).",
+      "properties": {
+        "system": {
+          "description": "The system's file.",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "System",
+          "type": "string"
+        },
+        "prompts": {
+          "description": "Every prompt the system names.",
+          "patternProperties": {
+            "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$": {
+              "description": "sha256: and 64 hexadecimal digits",
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "A prompt, name@version, e.g. understanding@3.2: artifacts/registry/prompts/<name>/<version>.md. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0."
+          },
+          "title": "Prompts",
+          "type": "object"
+        },
+        "schemas": {
+          "description": "Every schema the system names: of its inputs, and of its answers.",
+          "patternProperties": {
+            "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$": {
+              "description": "sha256: and 64 hexadecimal digits",
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "A schema, name@version, e.g. je-population@5: artifacts/registry/schemas/<name>/<version>.yaml. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0."
+          },
+          "title": "Schemas",
+          "type": "object"
+        },
+        "model": {
+          "description": "The model config's file.",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Model",
+          "type": "string"
+        },
+        "answers": {
+          "description": "A scripted model's answers for each case that has them: its folder's answer files\ntogether. A scripted model reads them again as the run reaches each case. None for a live\nmodel.",
+          "patternProperties": {
+            "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$": {
+              "description": "sha256: and 64 hexadecimal digits",
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "A case, name@version, e.g. ap-fictitious-vendor-fy25@10: data/cases/<name>/<version>/. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0."
+          },
+          "title": "Answers",
+          "type": "object"
+        },
+        "cases": {
+          "description": "Each case's bundle.json: the inputs the system is handed.",
+          "patternProperties": {
+            "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$": {
+              "description": "sha256: and 64 hexadecimal digits",
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "A case, name@version, e.g. ap-fictitious-vendor-fy25@10: data/cases/<name>/<version>/. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0."
+          },
+          "title": "Cases",
+          "type": "object"
+        },
+        "code": {
+          "description": "The source of each package that ran the run: the engine, the runner with its\nexecution/runner/uv.lock, and the artifacts library, which the record names nowhere else.",
+          "patternProperties": {
+            "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$": {
+              "description": "sha256: and 64 hexadecimal digits",
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "description": "A package or Python, name@version, e.g. phased@0.17.0, runner@0.5.0 or python@3.12.11. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0."
+          },
+          "title": "Code",
+          "type": "object"
+        }
+      },
+      "required": [
+        "system",
+        "prompts",
+        "schemas",
+        "model",
+        "cases",
+        "code"
+      ],
+      "title": "Digests",
+      "type": "object"
+    },
+    "Execution": {
+      "additionalProperties": false,
+      "description": "What happened as a run went, mechanically: its execution status and its times. None of it\nsays whether an answer was right.",
+      "properties": {
+        "status": {
+          "description": "`running` until the run ends, then how it ended: `completed` once every case ran.",
+          "enum": [
+            "running",
+            "completed",
+            "interrupted",
+            "timed-out",
+            "aborted"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "started": {
+          "description": "When the run began, in UTC, to the second.",
+          "format": "date-time",
+          "title": "Started",
+          "type": "string"
+        },
+        "ended": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When it ended; none while it runs, and for a run killed outright, which stays `running`.",
+          "title": "Ended"
+        },
+        "phases": {
+          "default": [],
+          "description": "Every phase answered so far, in the order they were answered.",
+          "items": {
+            "$ref": "#/$defs/PhaseTime"
+          },
+          "title": "Phases",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "started"
+      ],
+      "title": "Execution",
+      "type": "object"
+    },
+    "PhaseTime": {
+      "additionalProperties": false,
+      "description": "How long one phase of one case waited for its answer, in seconds: from when its message went\nto the model until the answer came back. The engine's own work, such as checking the answer,\nisn't in it.",
+      "properties": {
+        "case": {
+          "description": "A case, name@version, e.g. ap-fictitious-vendor-fy25@10: data/cases/<name>/<version>/. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0.",
+          "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+          "title": "Case",
+          "type": "string"
+        },
+        "phase": {
+          "description": "lowercase letters, digits and '-', starting with a letter",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "title": "Phase",
+          "type": "string"
+        },
+        "seconds": {
+          "title": "Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "case",
+        "phase",
+        "seconds"
+      ],
+      "title": "PhaseTime",
+      "type": "object"
+    },
+    "Repeat": {
+      "additionalProperties": false,
+      "description": "One run of an experiment's arm: the experiment, the arm, and which of the arm's repeats it\nis. The run's record says so (`RunRecord.repeat`) and is kept in\nruns/<experiment>@<version>/<arm>/<number>/ (files.Records.repeat). The run acts on none of\nit.",
+      "properties": {
+        "experiment": {
+          "description": "An experiment, name@version, e.g. ap-understanding-sonnet-repeat@1: evaluation/experiments/<name>/<version>.yaml. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0.",
+          "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+          "title": "Experiment",
+          "type": "string"
+        },
+        "arm": {
+          "description": "The arm's name in the experiment's `arms`.",
+          "pattern": "^[a-z0-9][a-z0-9.-]*$",
+          "title": "Arm",
+          "type": "string"
+        },
+        "number": {
+          "description": "Which of the arm's repeats it is, from 1 to the experiment's `repeat`.",
+          "exclusiveMinimum": 0,
+          "title": "Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "experiment",
+        "arm",
+        "number"
+      ],
+      "title": "Repeat",
+      "type": "object"
+    },
+    "SUT": {
+      "additionalProperties": false,
+      "description": "The system under test, as one run invoked it (docs/evaluation/evaluation-concepts.md,\n\"Execution\"): its version, the system's ref, and its configuration, which the runner hands in:\nthe model config, the engine and the environment.",
+      "properties": {
+        "system": {
+          "description": "A system, name@version, e.g. je-understanding@3.3: artifacts/registry/systems/<name>/<version>.yaml. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0.",
+          "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+          "title": "System",
+          "type": "string"
+        },
+        "model": {
+          "description": "Which model config answers.",
+          "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+          "title": "Model",
+          "type": "string"
+        },
+        "engine": {
+          "description": "A package or Python, name@version, e.g. phased@0.17.0, runner@0.5.0 or python@3.12.11. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0.",
+          "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+          "title": "Engine",
+          "type": "string"
+        },
+        "environment": {
+          "description": "lowercase letters, digits, '.' and '-', starting with a letter or digit",
+          "pattern": "^[a-z0-9][a-z0-9.-]*$",
+          "title": "Environment",
+          "type": "string"
+        }
+      },
+      "required": [
+        "system",
+        "model",
+        "engine",
+        "environment"
+      ],
+      "title": "SUT",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "What a run's record says (run.yaml): the run's id, which repeat of an experiment it is, if\nany, the SUT it invoked, what it ran on and what ran it, the digest beside each of their refs,\nall known before the first case starts, and then what happened as it went (`execution`). It\nsays what ran, never whether it was right. The runner writes it as the run begins, again as\neach phase is answered, and as the run ends, and reads it back as this same Shape\n(files.Records), so a record that was written can be read. A database would keep these fields.\nEach case's trace isn't here: it goes to the run's Recorder (execution/runner/src/runner/run.py)\nphase by phase, as each phase is answered. What the run was to do, with its files read, is its\nplan (runner.run.Plan).",
+  "properties": {
+    "run": {
+      "description": "The run's id, the record's key.",
+      "pattern": "^\\d{8}T\\d{6}Z-[0-9a-f]{6}$",
+      "type": "string"
+    },
+    "manifest": {
+      "description": "The run manifest it runs.",
+      "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+      "title": "Manifest",
+      "type": "string"
+    },
+    "repeat": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Repeat"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Which repeat of an experiment this run is; none for a run started by hand (`runner run`)."
+    },
+    "sut": {
+      "$ref": "#/$defs/SUT",
+      "description": "What the run invoked."
+    },
+    "testset": {
+      "description": "What it ran on.",
+      "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+      "title": "Testset",
+      "type": "string"
+    },
+    "cases": {
+      "description": "Every case of the test set, in the order they run.",
+      "items": {
+        "description": "A case, name@version, e.g. ap-fictitious-vendor-fy25@10: data/cases/<name>/<version>/. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0.",
+        "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+        "type": "string"
+      },
+      "title": "Cases",
+      "type": "array"
+    },
+    "runner": {
+      "description": "The runner, with its locked libraries (execution/runner/uv.lock is one of its files).",
+      "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+      "title": "Runner",
+      "type": "string"
+    },
+    "python": {
+      "description": "A package or Python, name@version, e.g. phased@0.17.0, runner@0.5.0 or python@3.12.11. A name is lowercase letters, digits, '.' and '-', starting with a letter or digit; a version is whole numbers separated by dots, such as 1, 1.2 or 0.11.0.",
+      "pattern": "^[a-z0-9][a-z0-9.-]*@(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+      "title": "Python",
+      "type": "string"
+    },
+    "digests": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Digests"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "What each ref named when the run was planned. None in a record from before runner@0.8.0."
+    },
+    "execution": {
+      "$ref": "#/$defs/Execution",
+      "description": "What happened as the run went."
+    }
+  },
+  "required": [
+    "run",
+    "manifest",
+    "sut",
+    "testset",
+    "cases",
+    "runner",
+    "python",
+    "execution"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,9 @@
+# Run manifest: 10 is 9 with je-understanding@3.2: a combination's months are a list.
+kind: run
+id: ap-understanding-sonnet-claude-code
+version: "10"
+
+environment: local
+system: je-understanding@3.2
+model: sonnet-5.5-claude-code@2     # effort: medium
+testset: ap-understanding@3.1       # ap-fictitious-vendor-fy25@9

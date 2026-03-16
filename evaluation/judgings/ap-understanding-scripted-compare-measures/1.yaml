@@ -1,0 +1,10 @@
+# Judging manifest: the six records of ap-understanding-scripted-compare@1, the planted
+# answer and the reference answer three times each, measured by understanding-measures.
+# No pass mark, and no model call.
+kind: judging
+id: ap-understanding-scripted-compare-measures
+version: "1"
+
+environment: local  # every record must name it
+records: ap-understanding-scripted-compare@1
+evaluators: understanding-measures@1

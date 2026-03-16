@@ -1,0 +1,9 @@
+# Model config: no model call; each phase answers with 18/<case>@<version>/<phase>.json.
+# 18 answers for the LLM judges, not a system: its "phase" is the evaluator's name
+# (one-matter, for one-matter@2 or any other version), and its answer is that
+# evaluator's, the same for every record of the case. So a judging with LLM judges runs
+# with no live model.
+kind: model
+id: scripted
+version: "18"
+api: scripted

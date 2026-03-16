@@ -1,0 +1,137 @@
+{
+  "prompt": "understanding@3.2, Stage 1: streams",
+  "made_by": "code",
+  "rows": [
+    {
+      "source_pattern": "SP1",
+      "source": "ACQ-MATCH",
+      "posting_pattern": "P1",
+      "accounts": ["Inventory"],
+      "current_period": true,
+      "prior_streams_on_source": ["PS3"],
+      "rule": "one prior stream names the source",
+      "prior_stream": "PS3",
+      "accounts_named": true,
+      "stream": "S1"
+    },
+    {
+      "source_pattern": "SP2",
+      "source": "AP-NONPO",
+      "posting_pattern": "P2",
+      "accounts": ["Freight and distribution expense"],
+      "current_period": true,
+      "prior_streams_on_source": ["PS1"],
+      "rule": "one prior stream names the source",
+      "prior_stream": "PS1",
+      "accounts_named": true,
+      "stream": "S2"
+    },
+    {
+      "source_pattern": "SP3",
+      "source": "AP-NONPO",
+      "posting_pattern": "P3",
+      "accounts": ["Professional fees"],
+      "current_period": true,
+      "prior_streams_on_source": ["PS1"],
+      "rule": "one prior stream names the source",
+      "prior_stream": "PS1",
+      "accounts_named": true,
+      "stream": "S2"
+    },
+    {
+      "source_pattern": "SP4",
+      "source": "AP-NONPO",
+      "posting_pattern": "P4",
+      "accounts": ["Repairs and maintenance"],
+      "current_period": true,
+      "prior_streams_on_source": ["PS1"],
+      "rule": "one prior stream names the source",
+      "prior_stream": "PS1",
+      "accounts_named": true,
+      "stream": "S2"
+    },
+    {
+      "source_pattern": "SP5",
+      "source": "AP-NONPO",
+      "posting_pattern": "P5",
+      "accounts": ["Utilities"],
+      "current_period": true,
+      "prior_streams_on_source": ["PS1"],
+      "rule": "one prior stream names the source",
+      "prior_stream": "PS1",
+      "accounts_named": true,
+      "stream": "S2"
+    },
+    {
+      "source_pattern": "SP6",
+      "source": "CD-RUN",
+      "posting_pattern": "P6",
+      "accounts": ["Cash in bank"],
+      "current_period": true,
+      "prior_streams_on_source": ["PS4"],
+      "rule": "one prior stream names the source",
+      "prior_stream": "PS4",
+      "accounts_named": true,
+      "stream": "S3"
+    },
+    {
+      "source_pattern": "SP7",
+      "source": "DM-JOURNAL",
+      "posting_pattern": "P7",
+      "accounts": ["Purchase returns and allowances"],
+      "current_period": true,
+      "prior_streams_on_source": ["PS2"],
+      "rule": "one prior stream names the source",
+      "prior_stream": "PS2",
+      "accounts_named": true,
+      "stream": "S4"
+    }
+  ],
+  "source_users": [
+    {"source_user": "U1", "source": "ACQ-MATCH", "posting_user": "K.NOVAK", "current_period": true, "stream": "S1", "prior_stream": "PS3", "named_in_prior_stream": false, "unexpected": true},
+    {"source_user": "U2", "source": "ACQ-MATCH", "posting_user": "SYS_MATCH", "current_period": true, "stream": "S1", "prior_stream": "PS3", "named_in_prior_stream": true, "unexpected": false},
+    {"source_user": "U3", "source": "ACQ-MATCH", "posting_user": "T.BAKER", "current_period": true, "stream": "S1", "prior_stream": "PS3", "named_in_prior_stream": false, "unexpected": true},
+    {"source_user": "U4", "source": "AP-NONPO", "posting_user": "K.NOVAK", "current_period": true, "stream": "S2", "prior_stream": "PS1", "named_in_prior_stream": true, "unexpected": false},
+    {"source_user": "U5", "source": "AP-NONPO", "posting_user": "T.BAKER", "current_period": true, "stream": "S2", "prior_stream": "PS1", "named_in_prior_stream": true, "unexpected": false},
+    {"source_user": "U6", "source": "CD-RUN", "posting_user": "SYS_PAY", "current_period": true, "stream": "S3", "prior_stream": "PS4", "named_in_prior_stream": true, "unexpected": false},
+    {"source_user": "U7", "source": "DM-JOURNAL", "posting_user": "T.BAKER", "current_period": true, "stream": "S4", "prior_stream": "PS2", "named_in_prior_stream": true, "unexpected": false}
+  ],
+  "streams": [
+    {
+      "id": "S1",
+      "prior_stream": "PS3",
+      "source_patterns": ["SP1"],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "unexpected_users",
+      "unexpected_source_users": ["U1", "U3"]
+    },
+    {
+      "id": "S2",
+      "prior_stream": "PS1",
+      "source_patterns": ["SP2", "SP3", "SP4", "SP5"],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "as_expected",
+      "unexpected_source_users": []
+    },
+    {
+      "id": "S3",
+      "prior_stream": "PS4",
+      "source_patterns": ["SP6"],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "as_expected",
+      "unexpected_source_users": []
+    },
+    {
+      "id": "S4",
+      "prior_stream": "PS2",
+      "source_patterns": ["SP7"],
+      "activity": "active",
+      "accounts_fit": "as_expected",
+      "users_fit": "as_expected",
+      "unexpected_source_users": []
+    }
+  ]
+}

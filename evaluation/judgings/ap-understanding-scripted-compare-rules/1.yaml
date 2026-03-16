@@ -1,0 +1,9 @@
+# Judging manifest: the same six records as ap-understanding-scripted-compare-checks@1,
+# judged by the deterministic evaluators of the prompt's rules. No model call.
+kind: judging
+id: ap-understanding-scripted-compare-rules
+version: "1"
+
+environment: local  # every record must name it
+records: ap-understanding-scripted-compare@1
+evaluators: understanding-rules@1

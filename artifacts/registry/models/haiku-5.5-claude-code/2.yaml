@@ -1,0 +1,12 @@
+# Model config: Haiku 5.5, the smallest current Claude model, through Claude Code.
+# 2 is 1 with effort medium, to test multi-step trend deduction on je-streams@2.0.
+kind: model
+id: haiku-5.5-claude-code
+version: "2"
+
+api: claude-code            # one isolated `claude -p` call per phase, on this machine
+command: claude
+model: claude-haiku-5-5
+effort: medium              # multi-step reasoning, with room left in max_output_tokens
+timeout_seconds: 600
+# No key: it uses this machine's Claude Code login. Claude Code has no temperature.

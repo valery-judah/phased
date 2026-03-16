@@ -1,0 +1,29 @@
+# Input schema: what the auditor brings to one test case (bundle.json -> context).
+# Every rule the engine checks for this input is here.
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Audit context (audit-context@1)
+type: object
+additionalProperties: false
+required: [objective]
+properties:
+  schema: { const: audit-context@1 }
+  objective: { $ref: "#/$defs/text" }      # what this assessment is for
+  expectations: { $ref: "#/$defs/texts" }  # what the auditor expects to see
+  known_events: { $ref: "#/$defs/texts" }  # events the auditor already knows about
+  # approved numbers, such as an investigation threshold
+  parameters:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [name, value]
+      properties:
+        name: { $ref: "#/$defs/text" }
+        value: { type: number }
+        unit: { $ref: "#/$defs/text" }
+        purpose: { $ref: "#/$defs/text" }
+        approved_by: { $ref: "#/$defs/text" }
+
+$defs:
+  text: { type: string, pattern: "\\S" }   # a string that is not blank
+  texts: { type: array, items: { $ref: "#/$defs/text" } }

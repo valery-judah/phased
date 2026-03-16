@@ -1,0 +1,88 @@
+# Input schema: what the auditor brings to one test case (bundle.json -> context).
+# 3 replaces the flat `expectations` list of 1 and 2 with typed sections like those of
+# the prior-year planning working papers, beside `known_events` and `parameters`. Each
+# item has an `id` and a `text` in prose, so the model still reads the working papers in
+# words against the views. Inlined without $ref.
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Audit context (audit-context@3)
+type: object
+additionalProperties: false
+required:
+  - objective
+  - prior_streams
+  - controls
+  - users_and_roles
+  - analytical_expectations
+  - known_events
+  - parameters
+
+properties:
+  schema: { const: audit-context@3 }
+  objective: { type: string, pattern: "\\S" }   # what this planning work is for
+
+  # prior-year process narratives for flows expected to post to the account
+  prior_streams:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, text]
+      properties:
+        id: { type: string, pattern: "^PS[1-9][0-9]*$" }
+        text: { type: string, pattern: "\\S" }
+
+  # prior-year internal controls over those flows (Risk and Control Matrix items)
+  controls:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, text]
+      properties:
+        id: { type: string, pattern: "^CTL[1-9][0-9]*$" }
+        text: { type: string, pattern: "\\S" }
+
+  users_and_roles:   # prior-year roster of system accounts and people in the process
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, text]
+      properties:
+        id: { type: string, pattern: "^USR[1-9][0-9]*$" }
+        text: { type: string, pattern: "\\S" }
+
+  # budget or non-financial volume/rate expectations for the period
+  analytical_expectations:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, text]
+      properties:
+        id: { type: string, pattern: "^AE[1-9][0-9]*$" }
+        text: { type: string, pattern: "\\S" }
+
+  # what management told the auditor at planning; to corroborate, not evidence
+  known_events:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, text]
+      properties:
+        id: { type: string, pattern: "^K[1-9][0-9]*$" }
+        text: { type: string, pattern: "\\S" }
+
+  parameters:   # approved numbers, such as investigation_threshold
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [name, value]
+      properties:
+        name: { type: string, pattern: "\\S" }
+        value: { type: number }
+        unit: { type: string, pattern: "\\S" }
+        purpose: { type: string, pattern: "\\S" }
+        approved_by: { type: string, pattern: "\\S" }

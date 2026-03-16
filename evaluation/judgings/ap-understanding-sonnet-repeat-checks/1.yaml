@@ -1,0 +1,9 @@
+# Judging manifest: today's checks of je-understanding on the three Sonnet runs of
+# je-understanding@3.3.
+kind: judging
+id: ap-understanding-sonnet-repeat-checks
+version: "1"
+
+environment: local  # every record must name it
+records: ap-understanding-sonnet-repeat@1
+evaluators: understanding-checks@1

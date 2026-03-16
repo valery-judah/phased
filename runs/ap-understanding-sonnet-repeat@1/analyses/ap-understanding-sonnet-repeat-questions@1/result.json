@@ -1,0 +1,2094 @@
+{
+  "conclusion": null,
+  "conditions": [],
+  "comparisons": [],
+  "measurements": [
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "judge": "numbers@1",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 1,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "judge": "numbers@1/cited values",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "judge": "numbers@1/as written",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 1,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "judge": "question-form@2",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 1,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "judge": "question-form@2/one question mark",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "judge": "question-form@2/at most three per item",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "judge": "question-form@2/names its rows",
+      "cases": {
+        "all pass": 0,
+        "all fail": 0,
+        "mixed": 1,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "judge": "question-form@2/open question first",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "judge": "wording@1",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "judge": "wording@1/size words",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "judge": "wording@1/conclusions",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "judge": "wording@1/stream notes without amounts",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "judge": "requests@1",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "judge": "requests@1/corroborate_with of a change",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "judge": "requests@1/no document numbers",
+      "cases": {
+        "all pass": 1,
+        "all fail": 0,
+        "mixed": 0,
+        "incomplete": 0,
+        "not applicable": 0
+      }
+    }
+  ],
+  "cases": [
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "numbers@1",
+      "scale": "verdict",
+      "item": null,
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "FAIL",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "numbers@1/cited values",
+      "scale": "verdict",
+      "item": null,
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "numbers@1/as written",
+      "scale": "verdict",
+      "item": null,
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "FAIL",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2",
+      "scale": "verdict",
+      "item": null,
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "FAIL",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/one question mark",
+      "scale": "verdict",
+      "item": null,
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/one question mark",
+      "scale": "verdict",
+      "item": "AE1, SP1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 1"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 1"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 1"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/one question mark",
+      "scale": "verdict",
+      "item": "PS3, U1, U3",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 2"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 2"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 2"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/one question mark",
+      "scale": "verdict",
+      "item": "PS3, USR1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 3"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 3"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 3"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/one question mark",
+      "scale": "verdict",
+      "item": "K1, SP4",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 4"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 4"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 4"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/one question mark",
+      "scale": "verdict",
+      "item": "CTL2, K2, U1, U4",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 5"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 5"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 5"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/at most three per item",
+      "scale": "verdict",
+      "item": null,
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/at most three per item",
+      "scale": "verdict",
+      "item": "SP1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "SP1"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "SP1"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "SP1"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/at most three per item",
+      "scale": "verdict",
+      "item": "AE1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "AE1"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "AE1"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "AE1"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/at most three per item",
+      "scale": "verdict",
+      "item": "U1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "U1"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "U1"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "U1"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/at most three per item",
+      "scale": "verdict",
+      "item": "U3",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "U3"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "U3"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "U3"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/at most three per item",
+      "scale": "verdict",
+      "item": "PS3",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "PS3"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "PS3"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "PS3"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/at most three per item",
+      "scale": "verdict",
+      "item": "USR1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "USR1"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "USR1"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "USR1"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/at most three per item",
+      "scale": "verdict",
+      "item": "SP4",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "SP4"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "SP4"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "SP4"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/at most three per item",
+      "scale": "verdict",
+      "item": "K1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "K1"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "K1"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "K1"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/at most three per item",
+      "scale": "verdict",
+      "item": "K2",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "K2"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "K2"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "K2"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/at most three per item",
+      "scale": "verdict",
+      "item": "CTL2",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "CTL2"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "CTL2"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "CTL2"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/at most three per item",
+      "scale": "verdict",
+      "item": "U4",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "U4"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "U4"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "U4"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/names its rows",
+      "scale": "verdict",
+      "item": null,
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "FAIL",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/names its rows",
+      "scale": "verdict",
+      "item": "AE1, SP1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 1"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 1"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 1"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/names its rows",
+      "scale": "verdict",
+      "item": "PS3, U1, U3",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 2"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 2"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 2"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/names its rows",
+      "scale": "verdict",
+      "item": "PS3, USR1",
+      "agreement": "not applicable",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "NOT APPLICABLE",
+          "unreadable": false,
+          "place": "question 3"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "NOT APPLICABLE",
+          "unreadable": false,
+          "place": "question 3"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "NOT APPLICABLE",
+          "unreadable": false,
+          "place": "question 3"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/names its rows",
+      "scale": "verdict",
+      "item": "K1, SP4",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 4"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 4"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 4"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/names its rows",
+      "scale": "verdict",
+      "item": "CTL2, K2, U1, U4",
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "FAIL",
+          "unreadable": false,
+          "place": "question 5"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 5"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "question 5"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/open question first",
+      "scale": "verdict",
+      "item": null,
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/open question first",
+      "scale": "verdict",
+      "item": "SP1",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "change SP1"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "change SP1"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "change SP1"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/open question first",
+      "scale": "verdict",
+      "item": "SP4",
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "change SP4"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "change SP4"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": "change SP4"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-form@2/open question first",
+      "scale": "verdict",
+      "item": "SP6",
+      "agreement": "not applicable",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "NOT APPLICABLE",
+          "unreadable": false,
+          "place": "change SP6"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "NOT APPLICABLE",
+          "unreadable": false,
+          "place": "change SP6"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "NOT APPLICABLE",
+          "unreadable": false,
+          "place": "change SP6"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1",
+      "scale": "verdict",
+      "item": null,
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1/size words",
+      "scale": "verdict",
+      "item": null,
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1/conclusions",
+      "scale": "verdict",
+      "item": null,
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "wording@1/stream notes without amounts",
+      "scale": "verdict",
+      "item": null,
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "requests@1",
+      "scale": "verdict",
+      "item": null,
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "requests@1/corroborate_with of a change",
+      "scale": "verdict",
+      "item": null,
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-rules@2",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "requests@1/no document numbers",
+      "scale": "verdict",
+      "item": null,
+      "agreement": "all pass",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "PASS",
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-load@1/questions",
+      "scale": "number",
+      "item": null,
+      "agreement": "the same",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": 5,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": 5,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": 5,
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-load@1/words",
+      "scale": "number",
+      "item": null,
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": 191,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": 163,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": 162,
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-load@1/longest question",
+      "scale": "number",
+      "item": null,
+      "agreement": "mixed",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": 44,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": 43,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": 43,
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-opening@1/what",
+      "scale": "number",
+      "item": null,
+      "agreement": "the same",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": 2,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": 2,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": 2,
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-opening@1/why",
+      "scale": "number",
+      "item": null,
+      "agreement": "the same",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": 1,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": 1,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": 1,
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-opening@1/how",
+      "scale": "number",
+      "item": null,
+      "agreement": "the same",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": 2,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": 2,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": 2,
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-opening@1/who",
+      "scale": "number",
+      "item": null,
+      "agreement": "the same",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-opening@1/when",
+      "scale": "number",
+      "item": null,
+      "agreement": "the same",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-opening@1/where",
+      "scale": "number",
+      "item": null,
+      "agreement": "the same",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-opening@1/which",
+      "scale": "number",
+      "item": null,
+      "agreement": "the same",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-opening@1/yes/no",
+      "scale": "number",
+      "item": null,
+      "agreement": "the same",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-opening@1/other",
+      "scale": "number",
+      "item": null,
+      "agreement": "the same",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": 0,
+          "unreadable": false,
+          "place": null
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-opening@1",
+      "scale": "category",
+      "item": "AE1, SP1",
+      "agreement": "the same",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "what",
+          "unreadable": false,
+          "place": "question 1"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "what",
+          "unreadable": false,
+          "place": "question 1"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "what",
+          "unreadable": false,
+          "place": "question 1"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-opening@1",
+      "scale": "category",
+      "item": "PS3, U1, U3",
+      "agreement": "the same",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "how",
+          "unreadable": false,
+          "place": "question 2"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "how",
+          "unreadable": false,
+          "place": "question 2"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "how",
+          "unreadable": false,
+          "place": "question 2"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-opening@1",
+      "scale": "category",
+      "item": "PS3, USR1",
+      "agreement": "the same",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "why",
+          "unreadable": false,
+          "place": "question 3"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "why",
+          "unreadable": false,
+          "place": "question 3"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "why",
+          "unreadable": false,
+          "place": "question 3"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-opening@1",
+      "scale": "category",
+      "item": "K1, SP4",
+      "agreement": "the same",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "what",
+          "unreadable": false,
+          "place": "question 4"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "what",
+          "unreadable": false,
+          "place": "question 4"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "what",
+          "unreadable": false,
+          "place": "question 4"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    },
+    {
+      "judging": "ap-understanding-sonnet-repeat-measures@1",
+      "arm": "baseline",
+      "case": "ap-fictitious-vendor-fy25@10",
+      "judge": "question-opening@1",
+      "scale": "category",
+      "item": "CTL2, K2, U1, U4",
+      "agreement": "the same",
+      "repeats": [
+        {
+          "repeat": 1,
+          "run": "20251125T175557Z-176ebc",
+          "value": "how",
+          "unreadable": false,
+          "place": "question 5"
+        },
+        {
+          "repeat": 2,
+          "run": "20251125T175644Z-b52223",
+          "value": "how",
+          "unreadable": false,
+          "place": "question 5"
+        },
+        {
+          "repeat": 3,
+          "run": "20251125T175732Z-eb772b",
+          "value": "how",
+          "unreadable": false,
+          "place": "question 5"
+        }
+      ],
+      "missing": 0,
+      "absent": 0
+    }
+  ],
+  "missing": []
+}

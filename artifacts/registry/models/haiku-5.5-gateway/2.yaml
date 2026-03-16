@@ -1,0 +1,16 @@
+# Model config: Haiku 5.5 through the gateway, a process on this machine that makes each
+# request one isolated `claude -p` call with the served config's settings
+# (execution/runner/src/runner/gateway.py). Start it first, from execution/runner/, with
+# `uv run runner gateway haiku-5.5-claude-code@1`.
+# 2 is 1 with its comments corrected; same settings.
+kind: model
+id: haiku-5.5-gateway
+version: "2"
+
+api: openai-chat                    # POST {url}/chat/completions
+url: http://127.0.0.1:8010/v1       # the gateway's default port
+model: haiku-5.5-claude-code@1      # the config the gateway serves; it refuses others
+temperature: 0                      # sent and ignored: Claude Code has no temperature
+# Above the served config's 600, so the gateway's timeout shows.
+timeout_seconds: 660
+# No key: the gateway uses this machine's Claude Code login.

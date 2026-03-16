@@ -1,0 +1,108 @@
+# Input schema: the population of one test case (bundle.json -> population).
+# The journal-entry population of one account: its views, and some of its lines. The
+# words are in docs/workstreams/ws001_terminology.md.
+#
+# What it states, in four ways:
+#   - views and lines are apart: a view is an aggregate, one row per value of its
+#     dimension; the lines are the journal-entry lines the views are added up from;
+#   - every table states its grain; the lines state which lines they hold (selection);
+#   - every column states its kind (amount, count, identifier, period, text), so a
+#     number can be checked by its kind;
+#   - a column of the lines can name the view that groups by it (view), or the record
+#     outside the case it names (refers_to): the links of the audit trail.
+#
+# Rules JSON Schema can't say; evaluation/forward/check_bundles.py checks them, the
+# engine doesn't:
+#   - a view's dimension and the lines' key name one of the table's columns, and each
+#     row's value there is non-blank and unique;
+#   - each row has exactly one value per column, and a column of kind amount or count
+#     holds only numbers or null;
+#   - a column's period is the scope's current_period or prior_period;
+#   - a column's view names one of the views, whose dimension has the same values.
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Journal-entry population (je-population@1)
+type: object
+additionalProperties: false
+required: [scope, views]
+properties:
+  schema: { const: je-population@1 }
+  scope:
+    type: object
+    additionalProperties: false
+    required: [entity, account, current_period, prior_period, currency]
+    properties:
+      entity: { $ref: "#/$defs/text" }
+      account: { $ref: "#/$defs/text" }
+      current_period: { $ref: "#/$defs/text" }   # such as FY25
+      prior_period: { $ref: "#/$defs/text" }     # such as FY24
+      currency: { $ref: "#/$defs/text" }
+      notes: { $ref: "#/$defs/texts" }
+  views:   # the aggregates, by name: sources, preparers, osje, trend, posting_patterns
+    type: object
+    minProperties: 1
+    propertyNames: { $ref: "#/$defs/name" }
+    additionalProperties: { $ref: "#/$defs/view" }
+  # optional: a drill down from the views to some of their lines
+  lines: { $ref: "#/$defs/lines" }
+
+$defs:
+  text: { type: string, pattern: "\\S" }   # a string that is not blank
+  texts: { type: array, items: { $ref: "#/$defs/text" } }
+  name: { type: string, pattern: "^[a-z][a-z0-9_]*$" }   # lower_snake_case
+
+  view:   # one row per value of its dimension, with the measures added up per period
+    type: object
+    additionalProperties: false
+    required: [grain, dimension, columns, rows]
+    properties:
+      description: { $ref: "#/$defs/text" }
+      # what one row stands for: "one journal source"
+      grain: { $ref: "#/$defs/text" }
+      # the column the view groups by, which names each row
+      dimension: { $ref: "#/$defs/name" }
+      notes: { $ref: "#/$defs/texts" }
+      columns: { $ref: "#/$defs/columns" }
+      rows: { $ref: "#/$defs/rows" }
+
+  lines:   # one row per journal-entry line, for the lines its selection says
+    type: object
+    additionalProperties: false
+    required: [grain, selection, key, columns, rows]
+    properties:
+      description: { $ref: "#/$defs/text" }
+      # "one journal-entry line posted to the account"
+      grain: { $ref: "#/$defs/text" }
+      selection: { $ref: "#/$defs/text" }   # which lines are here, and which are not
+      key: { $ref: "#/$defs/name" }         # the column that names each line
+      notes: { $ref: "#/$defs/texts" }
+      columns: { $ref: "#/$defs/columns" }
+      rows: { $ref: "#/$defs/rows" }
+
+  columns: { type: array, minItems: 1, items: { $ref: "#/$defs/column" } }
+  rows:
+    type: array
+    items:
+      type: array
+      items: { type: [string, number, "null"] }
+
+  column:
+    type: object
+    additionalProperties: false
+    required: [name, kind]
+    properties:
+      name: { $ref: "#/$defs/name" }
+      # how a number from it is checked
+      kind: { enum: [amount, count, identifier, period, text] }
+      description: { $ref: "#/$defs/text" }
+      unit: { $ref: "#/$defs/text" }       # amounts only: the currency
+      measure: { $ref: "#/$defs/name" }    # its measure for one period: amount, entries
+      period: { $ref: "#/$defs/text" }     # with measure: the period the values are for
+      view: { $ref: "#/$defs/name" }       # lines only: the view that groups by it
+      refers_to: { $ref: "#/$defs/text" }  # lines only: what it names outside the case
+    allOf:
+      - if: { properties: { kind: { const: amount } } }
+        then: { required: [unit] }
+      - if: { required: [measure] }
+        then: { required: [period], properties: { kind: { enum: [amount, count] } } }
+      - if: { required: [refers_to] }
+        then: { properties: { kind: { const: identifier } } }

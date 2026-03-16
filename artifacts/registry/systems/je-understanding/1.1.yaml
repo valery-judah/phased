@@ -1,0 +1,24 @@
+# System: updates the understanding of the flows of transactions in one account.
+# It follows je-streams with two changes (docs/workstreams/ws001_phase_one_proposal.md):
+# code gives it the view `combinations`, so it doesn't link the rows of the five views
+# by matching amounts, and it groups the combinations into streams; and it receives the
+# context, so it sets each stream and each change against what the auditor knew before
+# looking at the population.
+# 1.1 is 1.0 with its comments corrected.
+kind: pipeline
+id: je-understanding
+version: "1.1"
+engine: phased@0.13.0
+
+inputs:
+  # The prompt needs the view `combinations`; nothing checks that a case has it.
+  population: je-population@1
+  context: audit-context@1
+
+output_format: understanding-update@1   # evaluation/evals/understanding.py checks it
+
+phases:
+  - id: understanding
+    prompt: understanding@1.0
+    receives: [population.scope, population.views, context]
+    max_output_tokens: 40000

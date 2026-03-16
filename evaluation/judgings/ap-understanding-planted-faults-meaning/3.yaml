@@ -1,0 +1,14 @@
+# Judging manifest: building an evaluator. The record with planted faults, listed by its
+# folder in runs/, judged by understanding-meaning@4: no-suggested-answer@3 alone, asked
+# about each question. Its question 1 suggests its answer, which no-suggested-answer@1
+# failed in each repeat (ap-understanding-planted-faults-meaning@2). 1 record x 1 LLM
+# judge x 3 = 3 Sonnet calls.
+kind: judging
+id: ap-understanding-planted-faults-meaning
+version: "3"
+
+environment: local  # every record must name it
+records:
+  - ap-understanding-planted-faults
+evaluators: understanding-meaning@4
+question: Does no-suggested-answer@3 fail question 1 of the planted answer, in each repeat?

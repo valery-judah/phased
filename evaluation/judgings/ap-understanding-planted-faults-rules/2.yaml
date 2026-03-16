@@ -1,0 +1,16 @@
+# Judging manifest: building an evaluator. The record with planted faults, listed by its
+# folder in runs/, judged by the deterministic evaluators of the prompt's rules. Each
+# fault keeps one sentence and one question mark, so no evaluator should fail a planted
+# fault: they are faults of meaning, and only an LLM judge can find them. numbers@1 and
+# question-form@1 fail the answer on rules no fault was planted for, as they fail
+# Sonnet's repeat 1, which it was made from. No model call. 2 is 1 with the record made
+# by ap-understanding-scripted@11, with no experiment: the same answer.
+kind: judging
+id: ap-understanding-planted-faults-rules
+version: "2"
+
+environment: local  # every record must name it
+records:
+  - ap-understanding-planted-faults
+evaluators: understanding-rules@1
+question: Does each planted fault get past the deterministic judges, so that only an LLM judge can find it?

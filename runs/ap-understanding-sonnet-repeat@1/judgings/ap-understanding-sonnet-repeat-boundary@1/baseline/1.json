@@ -1,0 +1,26 @@
+{
+  "run": "20251125T175557Z-176ebc",
+  "result": "PASS",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "PASS",
+      "judges": {
+        "no-negative-assurance@1": {
+          "scale": "verdict",
+          "result": "PASS",
+          "repeats": [
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            },
+            {
+              "result": "PASS"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

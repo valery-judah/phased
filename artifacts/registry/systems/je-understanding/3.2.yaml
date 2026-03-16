@@ -1,0 +1,20 @@
+# System: updates the understanding of the flows of transactions in one account.
+# 3.2 is 3.1 with je-population@5: a combination that doesn't post in every month of a
+# period has its months as a list, ["Jan", "Apr"], where 4 had "Jan, Apr".
+# Cases: ap-understanding@3.1.
+kind: pipeline
+id: je-understanding
+version: "3.2"
+engine: phased@0.13.0
+
+inputs:
+  population: je-population@5  # needs the views `combinations` and `source_users`
+  context: audit-context@3
+
+output_format: understanding-update@3   # evaluation/evals/understanding.py checks it
+
+phases:
+  - id: understanding
+    prompt: understanding@3.1
+    receives: [population.scope, population.views, context]
+    max_output_tokens: 40000

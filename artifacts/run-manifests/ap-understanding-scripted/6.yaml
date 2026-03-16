@@ -1,0 +1,10 @@
+# Run manifest: scripted smoke run on a case where clerks post through ACQ-MATCH while
+# the automated match is stopped.
+kind: run
+id: ap-understanding-scripted
+version: "6"
+
+environment: local
+system: je-understanding@2.1
+model: scripted@11                  # the reference answer, no model call
+testset: ap-understanding@2.1       # ap-fictitious-vendor-fy25@7

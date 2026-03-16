@@ -1,0 +1,71 @@
+{
+  "run": "20251126T021532Z-a1af38",
+  "result": "FAIL",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "FAIL",
+      "judges": {
+        "numbers@1": {
+          "result": "PASS",
+          "checks": {
+            "cited values": {
+              "result": "PASS",
+              "detail": "every number is a cell or a stated number of what its item names"
+            },
+            "as written": {
+              "result": "PASS",
+              "detail": "every number is written as in its cell or the context"
+            }
+          }
+        },
+        "question-form@1": {
+          "result": "FAIL",
+          "checks": {
+            "one question mark": {
+              "result": "PASS",
+              "detail": "each of the 5 questions ends with its only question mark"
+            },
+            "at most three per item": {
+              "result": "PASS",
+              "detail": "no row or item is in more than three questions"
+            },
+            "names its rows": {
+              "result": "FAIL",
+              "detail": "question 5: U1 without any of its cells; question 5: U4 without any of its cells"
+            }
+          }
+        },
+        "wording@1": {
+          "result": "PASS",
+          "checks": {
+            "size words": {
+              "result": "PASS",
+              "detail": "no amount or change is given a size"
+            },
+            "conclusions": {
+              "result": "PASS",
+              "detail": "no word of an audit conclusion"
+            },
+            "stream notes without amounts": {
+              "result": "PASS",
+              "detail": "no stream note names an amount or amount_change"
+            }
+          }
+        },
+        "requests@1": {
+          "result": "PASS",
+          "checks": {
+            "corroborate_with of a change": {
+              "result": "PASS",
+              "detail": "a corroborate_with exactly where covered_by names a known event"
+            },
+            "no document numbers": {
+              "result": "PASS",
+              "detail": "none of the 6 requests names a document number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "run": "20251126T021934Z-9d9f22",
+  "result": "NOT JUDGEABLE",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "NOT JUDGEABLE",
+      "judges": {
+        "no-suggested-answer@3": {
+          "scale": "verdict",
+          "result": "NOT JUDGEABLE",
+          "note": "the answer can't be read, so it isn't judged"
+        }
+      }
+    }
+  }
+}

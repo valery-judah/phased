@@ -1,0 +1,20 @@
+# System: Phase I transaction streams and ISA 315 scoping inquiries.
+# 3.0 splits the prompt streams@2.1 into two stages (reconstruct and tie out; ISA 315
+# scoping inquiries) and adds a debit/credit `direction`, short `inference_notes`, more
+# triggers (manual JEs, opposite-direction pairs), `related_streams` and `audit_focus`
+# tags from a fixed list (docs/workstreams/ws001_prompt_refactor.md).
+kind: pipeline
+id: je-streams
+version: "3.0"
+engine: phased@0.13.0
+
+inputs:
+  population: je-population@1
+
+output_format: transaction-streams@2    # checked in evaluation/evals/streams.py
+
+phases:
+  - id: streams
+    prompt: streams@3.0
+    receives: [population.scope, population.views]
+    max_output_tokens: 16000

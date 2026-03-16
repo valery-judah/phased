@@ -1,0 +1,10 @@
+# Judging manifest: the three records of ap-understanding-sonnet-repeat@1, measured by
+# understanding-measures: how many questions and words each answer has, and how each
+# question opens. No pass mark, and no model call.
+kind: judging
+id: ap-understanding-sonnet-repeat-measures
+version: "1"
+
+environment: local  # every record must name it
+records: ap-understanding-sonnet-repeat@1
+evaluators: understanding-measures@1

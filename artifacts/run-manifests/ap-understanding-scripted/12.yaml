@@ -1,0 +1,11 @@
+# Run manifest: a Sonnet answer with three faults of negative assurance planted in it
+# (scripted@21), to try the LLM judge no-negative-assurance@1 on. No model call. Its
+# record is made with --into ap-understanding-planted-assurance, with no experiment.
+kind: run
+id: ap-understanding-scripted
+version: "12"
+
+environment: local
+system: je-understanding@3.3
+model: scripted@21                  # the planted faults, no model call
+testset: ap-understanding@3.2       # ap-fictitious-vendor-fy25@10

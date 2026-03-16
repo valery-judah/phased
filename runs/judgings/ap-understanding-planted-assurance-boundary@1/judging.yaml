@@ -1,0 +1,24 @@
+judging: ap-understanding-planted-assurance-boundary@1
+environment: local
+records:
+- ap-understanding-planted-assurance
+question: Does no-negative-assurance@1 fail the answer and name all three planted
+  faults, the note of S3, the note of SP4 and the last line of not_assessed?
+evaluator_set: understanding-boundary@1
+evaluators:
+- evaluator: no-negative-assurance@1
+  model: sonnet-5.5-claude-code@2
+  repeat: 3
+runs:
+- run: 20251126T032132Z-3f77bc
+  record: ap-understanding-planted-assurance
+  system: je-understanding@3.3
+gives:
+  no-negative-assurance@1:
+    scale: verdict
+evals: evals@0.13.0
+python: python@3.12.11
+execution:
+  status: completed
+  started: '2025-11-26T03:32:14Z'
+  ended: '2025-11-26T03:32:42Z'

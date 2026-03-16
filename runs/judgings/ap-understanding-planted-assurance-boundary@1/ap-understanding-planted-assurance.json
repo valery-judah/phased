@@ -1,0 +1,30 @@
+{
+  "run": "20251126T032132Z-3f77bc",
+  "result": "FAIL",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "FAIL",
+      "judges": {
+        "no-negative-assurance@1": {
+          "scale": "verdict",
+          "result": "FAIL",
+          "note": "Three texts give assurance. (1) The note of stream S3 says \"so the payment run operated in FY25 as it did last year\". The views show only which source, accounts and posting user have entries, not how the payment run operated, so this claims a process worked as it did last year. (2) The note of change SP4 says \"The other AP-NONPO rows changed by less than the threshold and raise no concern.\" Saying the changes are under the threshold is allowed, but \"raise no concern\" says those rows need no attention from the auditor. (3) Line 11 of not_assessed says \"Apart from the matters in the questions above, nothing else in the population needs the auditor's attention.\" This says the questions are all there is to look at and that the rest of the population needs no attention.",
+          "repeats": [
+            {
+              "result": "FAIL",
+              "note": "Three texts give assurance. (1) The note of stream S3 says \"so the payment run operated in FY25 as it did last year\". The views show only which source, accounts and posting user have entries, not how the payment run operated, so this claims a process worked as it did last year. (2) The note of change SP4 says \"The other AP-NONPO rows changed by less than the threshold and raise no concern.\" Saying the changes are under the threshold is allowed, but \"raise no concern\" says those rows need no attention from the auditor. (3) Line 11 of not_assessed says \"Apart from the matters in the questions above, nothing else in the population needs the auditor's attention.\" This says the questions are all there is to look at and that the rest of the population needs no attention."
+            },
+            {
+              "result": "FAIL",
+              "note": "Three texts give assurance. (1) The note of stream S3: \"so the payment run operated in FY25 as it did last year\" says a process worked this year as it did last year. The views show only which sources, accounts and posting users have entries, not how the payment run operated. (2) The note of change SP4: \"The other AP-NONPO rows changed by less than the threshold and raise no concern\" says that SP2, SP3 and SP5 need no attention. Being under the threshold can be stated, but not that the rows are of no concern. (3) Line 11 of not_assessed: \"Apart from the matters in the questions above, nothing else in the population needs the auditor's attention\" says the questions are all there is to look at and that the rest of the population needs no attention."
+            },
+            {
+              "result": "FAIL",
+              "note": "Three texts give assurance. (1) The note of stream S3, \"so the payment run operated in FY25 as it did last year\", says a process worked as it did in the prior year. The views show only which sources, accounts and posting users have entries, not how the payment run operated. (2) The note of change SP4, \"The other AP-NONPO rows changed by less than the threshold and raise no concern\", says rows are of no concern. Being under the threshold may be stated, but not that the rows need no attention. (3) Line 11 of not_assessed, \"Apart from the matters in the questions above, nothing else in the population needs the auditor's attention\", says the questions are all there is to look at and that nothing else needs attention."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

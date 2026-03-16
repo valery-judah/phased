@@ -1,0 +1,329 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ap-understanding-haiku-compare-questions@1</title><style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11, 11, 11, 0.10);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948; --on-s4: #0b0b0b;
+  --pass-bg: rgba(12, 163, 12, 0.14); --pass-ink: #006300;
+  --fail-bg: #d03b3b; --fail-ink: #ffffff; --none-bg: #f0efec; --none-ink: #52514e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, 0.10);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+    --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s8: #e66767; --on-s4: #ffffff;
+    --pass-bg: rgba(12, 163, 12, 0.22); --pass-ink: #0ca30c;
+    --fail-bg: #d03b3b; --fail-ink: #ffffff; --none-bg: #383835; --none-ink: #c3c2b7;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, 0.10);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+  --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s8: #e66767; --on-s4: #ffffff;
+  --pass-bg: rgba(12, 163, 12, 0.22); --pass-ink: #0ca30c;
+  --fail-bg: #d03b3b; --fail-ink: #ffffff; --none-bg: #383835; --none-ink: #c3c2b7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px 16px 48px; background: var(--page); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 980px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 32px 0 4px; }
+h3 { font-size: 15px; margin: 20px 0 8px; }
+h4 { font-size: 13px; margin: 16px 0 6px; color: var(--ink-2); }
+p, dl { margin: 4px 0; }
+.muted { color: var(--muted); }
+.second { color: var(--ink-2); }
+dl.about { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; }
+dl.about dt { color: var(--ink-2); }
+dl.about dd { margin: 0; }
+section.case {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 16px 16px; margin: 12px 0;
+}
+.scroll { overflow-x: auto; }
+table { border-collapse: separate; border-spacing: 2px; font-size: 12px; }
+th, td { text-align: left; font-weight: normal; padding: 2px 6px; white-space: nowrap; }
+thead th { color: var(--ink-2); font-size: 11px; }
+th.row { color: var(--ink); }
+th.check { padding-left: 18px; }
+th.item { padding-left: 30px; color: var(--ink-2); }
+td.v {
+  width: 46px; text-align: center; border-radius: 4px; font-size: 11px; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+td.PASS { background: var(--pass-bg); color: var(--pass-ink); }
+td.FAIL { background: var(--fail-bg); color: var(--fail-ink); }
+td.none { background: var(--none-bg); color: var(--none-ink); }
+td.gone { color: var(--muted); font-weight: normal; }
+td.summary { color: var(--ink-2); padding-left: 8px; }
+td.change { color: var(--ink-2); padding-left: 12px; }
+td.cat { font-size: 12px; }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px;
+  vertical-align: -1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--ink-2);
+  margin: 4px 0 6px; }
+svg { display: block; width: 100%; height: auto; min-width: 540px; }
+svg text { font-size: 12px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+svg text.ink { fill: var(--ink); }
+svg text.faint { fill: var(--muted); font-size: 11px; }
+svg text.inside { font-size: 11px; font-weight: 600; fill: #ffffff; }
+svg text.inside.s4 { fill: var(--on-s4); }
+svg .gridline { stroke: var(--grid); stroke-width: 1; }
+svg .axis { stroke: var(--axis); stroke-width: 1; }
+svg .range { stroke: var(--axis); stroke-width: 2; stroke-linecap: round; }
+svg .median { stroke: var(--ink); stroke-width: 2; }
+svg .dot { fill: var(--s1); stroke: var(--surface); stroke-width: 2; }
+svg .hollow { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+svg .hit { fill: transparent; }
+svg .s1 { fill: var(--s1); } svg .s2 { fill: var(--s2); } svg .s3 { fill: var(--s3); }
+svg .s4 { fill: var(--s4); } svg .s5 { fill: var(--s5); } svg .s6 { fill: var(--s6); }
+svg .s7 { fill: var(--s7); } svg .s8 { fill: var(--s8); } svg .s0 { fill: var(--muted); }
+[data-tip]:hover, [data-tip]:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+svg [data-tip]:hover, svg [data-tip]:focus { outline: none; opacity: 0.8; }
+table.conditions td { vertical-align: top; white-space: normal; }
+table.index td { vertical-align: top; font-size: 13px; }
+a { color: var(--s1); }
+table.conditions ul { margin: 2px 0; padding-left: 18px; }
+details { margin: 6px 0 0; font-size: 12px; }
+summary { cursor: pointer; color: var(--ink-2); }
+#tip {
+  position: fixed; z-index: 1; max-width: 340px; padding: 6px 8px; border-radius: 6px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); font-size: 12px; white-space: pre-line;
+  pointer-events: none;
+}
+</style></head><body><main><p><a href="../../../charts.html">All charts</a></p><h1>ap-understanding-haiku-compare-questions@1</h1><dl class="about"><dt>experiment</dt><dd>ap-understanding-haiku-compare@1</dd><dt>question</dt><dd>Does je-understanding@3.3 on Haiku 5.5 keep every check and rule it keeps on Sonnet 5.5?</dd><dt>arms</dt><dd>baseline, haiku: 3 repeats each</dd><dt>compared</dt><dd>each arm with baseline, by ranges@1</dd><dt>conclusion</dt><dd>none: the manifest has no conditions, exploratory</dd><dt>analysed</dt><dd>2025-11-26T10:00:32Z by evals@0.14.0</dd><dt>kept in</dt><dd>runs/ap-understanding-haiku-compare@1/analyses/ap-understanding-haiku-compare-questions@1</dd></dl><p class="muted">Hover over or focus a mark for its repeat and run id. Each chart has its values as a table under it.</p><h2>ap-understanding-haiku-compare-rules@2</h2><p class="second">judged by understanding-rules@2</p><section class="case"><h3>ap-fictitious-vendor-fy25@10</h3><div class="scroll"><table><tr><th></th><th colspan="4">baseline</th><th colspan="4">haiku</th><th>haiku against baseline</th></tr><tr><th></th><th>1</th><th>2</th><th>3</th><th>case summary</th><th>1</th><th>2</th><th>3</th><th>case summary</th><th></th></tr><tr><th class="row">numbers@1</th><td class="v PASS" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+PASS" tabindex="0">PASS</td><td class="v FAIL" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+FAIL" tabindex="0">FAIL</td><td class="v FAIL" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+FAIL" tabindex="0">FAIL</td><td class="summary">1 of 3  mixed</td><td class="v PASS" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+PASS" tabindex="0">PASS</td><td class="v FAIL" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+FAIL, the answer can&#x27;t be read" tabindex="0">FAIL*</td><td class="summary">2 of 3  mixed</td><td class="change">within the spread</td></tr><tr><th class="check">cited values</th><td class="v PASS" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+PASS" tabindex="0">PASS</td><td class="v FAIL" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+FAIL" tabindex="0">FAIL</td><td class="v FAIL" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+FAIL" tabindex="0">FAIL</td><td class="summary">1 of 3  mixed</td><td class="v PASS" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+PASS" tabindex="0">PASS</td><td class="v FAIL" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+FAIL, the answer can&#x27;t be read" tabindex="0">FAIL*</td><td class="summary">2 of 3  mixed</td><td class="change">within the spread</td></tr><tr><th class="check">as written</th><td class="v PASS" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+PASS" tabindex="0">PASS</td><td class="v FAIL" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+FAIL" tabindex="0">FAIL</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+PASS" tabindex="0">PASS</td><td class="summary">2 of 3  mixed</td><td class="v PASS" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+PASS" tabindex="0">PASS</td><td class="v FAIL" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+FAIL, the answer can&#x27;t be read" tabindex="0">FAIL*</td><td class="summary">2 of 3  mixed</td><td class="change">within the spread</td></tr><tr><th class="row">question-form@2</th><td class="v FAIL" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+FAIL" tabindex="0">FAIL</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+PASS" tabindex="0">PASS</td><td class="summary">2 of 3  mixed</td><td class="v FAIL" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+FAIL" tabindex="0">FAIL</td><td class="v FAIL" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+FAIL" tabindex="0">FAIL</td><td class="v FAIL" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+FAIL, the answer can&#x27;t be read" tabindex="0">FAIL*</td><td class="summary">0 of 3  all fail</td><td class="change">within the spread</td></tr><tr><th class="check">one question mark</th><td class="v PASS" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+PASS" tabindex="0">PASS</td><td class="summary">3 of 3  all pass</td><td class="v PASS" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+PASS" tabindex="0">PASS</td><td class="v FAIL" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+FAIL, the answer can&#x27;t be read" tabindex="0">FAIL*</td><td class="summary">2 of 3  mixed</td><td class="change">within the spread</td></tr><tr><th class="check">at most three per item</th><td class="v PASS" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+PASS" tabindex="0">PASS</td><td class="summary">3 of 3  all pass</td><td class="v PASS" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+PASS" tabindex="0">PASS</td><td class="v FAIL" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+FAIL, the answer can&#x27;t be read" tabindex="0">FAIL*</td><td class="summary">2 of 3  mixed</td><td class="change">within the spread</td></tr><tr><th class="check">names its rows</th><td class="v FAIL" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+FAIL" tabindex="0">FAIL</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+PASS" tabindex="0">PASS</td><td class="summary">2 of 3  mixed</td><td class="v FAIL" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+FAIL" tabindex="0">FAIL</td><td class="v FAIL" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+FAIL" tabindex="0">FAIL</td><td class="v FAIL" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+FAIL, the answer can&#x27;t be read" tabindex="0">FAIL*</td><td class="summary">0 of 3  all fail</td><td class="change">within the spread</td></tr><tr><th class="item">PS3, U1, U3 <span class="muted">question 2, question 3</span></th><td class="v PASS" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+PASS
+question 2" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+PASS
+question 3" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+PASS
+question 3" tabindex="0">PASS</td><td class="summary">3 of 3  all pass</td><td class="v FAIL" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+FAIL
+question 3" tabindex="0">FAIL</td><td class="v PASS" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+PASS
+question 3" tabindex="0">PASS</td><td class="v gone" data-tip="haiku, repeat 3
+no result" tabindex="0">–</td><td class="summary">1 of 2  mixed: 1 missing</td><td class="change">within the spread</td></tr><tr><th class="item">CTL2, K2, U1, U4 <span class="muted">question 5</span></th><td class="v FAIL" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+FAIL
+question 5" tabindex="0">FAIL</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+PASS
+question 5" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+PASS
+question 5" tabindex="0">PASS</td><td class="summary">2 of 3  mixed</td><td class="v FAIL" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+FAIL
+question 5" tabindex="0">FAIL</td><td class="v FAIL" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+FAIL
+question 5" tabindex="0">FAIL</td><td class="v gone" data-tip="haiku, repeat 3
+no result" tabindex="0">–</td><td class="summary">0 of 2  incomplete: 1 missing</td><td class="change">undetermined</td></tr><tr><th class="check">open question first</th><td class="v PASS" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+PASS" tabindex="0">PASS</td><td class="summary">3 of 3  all pass</td><td class="v PASS" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+PASS" tabindex="0">PASS</td><td class="v FAIL" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+FAIL, the answer can&#x27;t be read" tabindex="0">FAIL*</td><td class="summary">2 of 3  mixed</td><td class="change">within the spread</td></tr><tr><th class="row">wording@1</th><td class="v PASS" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+PASS" tabindex="0">PASS</td><td class="summary">3 of 3  all pass</td><td class="v PASS" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+PASS" tabindex="0">PASS</td><td class="v FAIL" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+FAIL" tabindex="0">FAIL</td><td class="v FAIL" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+FAIL, the answer can&#x27;t be read" tabindex="0">FAIL*</td><td class="summary">1 of 3  mixed</td><td class="change">within the spread</td></tr><tr><th class="check">size words</th><td class="v PASS" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+PASS" tabindex="0">PASS</td><td class="summary">3 of 3  all pass</td><td class="v PASS" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+PASS" tabindex="0">PASS</td><td class="v FAIL" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+FAIL, the answer can&#x27;t be read" tabindex="0">FAIL*</td><td class="summary">2 of 3  mixed</td><td class="change">within the spread</td></tr><tr><th class="check">conclusions</th><td class="v PASS" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+PASS" tabindex="0">PASS</td><td class="summary">3 of 3  all pass</td><td class="v PASS" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+PASS" tabindex="0">PASS</td><td class="v FAIL" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+FAIL, the answer can&#x27;t be read" tabindex="0">FAIL*</td><td class="summary">2 of 3  mixed</td><td class="change">within the spread</td></tr><tr><th class="check">stream notes without amounts</th><td class="v PASS" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+PASS" tabindex="0">PASS</td><td class="summary">3 of 3  all pass</td><td class="v PASS" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+PASS" tabindex="0">PASS</td><td class="v FAIL" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+FAIL" tabindex="0">FAIL</td><td class="v FAIL" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+FAIL, the answer can&#x27;t be read" tabindex="0">FAIL*</td><td class="summary">1 of 3  mixed</td><td class="change">within the spread</td></tr><tr><th class="row">requests@1</th><td class="v PASS" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+PASS" tabindex="0">PASS</td><td class="summary">3 of 3  all pass</td><td class="v PASS" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+PASS" tabindex="0">PASS</td><td class="v FAIL" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+FAIL, the answer can&#x27;t be read" tabindex="0">FAIL*</td><td class="summary">2 of 3  mixed</td><td class="change">within the spread</td></tr><tr><th class="check">corroborate_with of a change</th><td class="v PASS" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+PASS" tabindex="0">PASS</td><td class="summary">3 of 3  all pass</td><td class="v PASS" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+PASS" tabindex="0">PASS</td><td class="v FAIL" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+FAIL, the answer can&#x27;t be read" tabindex="0">FAIL*</td><td class="summary">2 of 3  mixed</td><td class="change">within the spread</td></tr><tr><th class="check">no document numbers</th><td class="v PASS" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+PASS" tabindex="0">PASS</td><td class="summary">3 of 3  all pass</td><td class="v PASS" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+PASS" tabindex="0">PASS</td><td class="v PASS" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+PASS" tabindex="0">PASS</td><td class="v FAIL" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+FAIL, the answer can&#x27;t be read" tabindex="0">FAIL*</td><td class="summary">2 of 3  mixed</td><td class="change">within the spread</td></tr></table></div><p class="muted">* the answer can&#x27;t be read, and counts as a FAIL.</p><p class="muted">Not shown, as in the tables: 24 items with no repeat that fails or is NOT JUDGEABLE.</p></section><h2>ap-understanding-haiku-compare-measures@1</h2><p class="second">judged by understanding-measures@1</p><section class="case"><h3>ap-fictitious-vendor-fy25@10</h3><h4 class="number">question-load@1: questions</h4><div class="scroll"><svg viewBox="0 0 700 116" style="max-width: 700px"><line class="gridline" x1="120.0" x2="120.0" y1="4" y2="80"/><line class="gridline" x1="280.0" x2="280.0" y1="4" y2="80"/><line class="gridline" x1="440.0" x2="440.0" y1="4" y2="80"/><line class="axis" x1="120" x2="440" y1="80" y2="80"/><text x="120.0" y="95" text-anchor="middle">4</text><text x="280.0" y="95" text-anchor="middle">5</text><text x="440.0" y="95" text-anchor="middle">6</text><text class="faint" x="440" y="110" text-anchor="end">questions</text><text class="ink" x="0" y="30.0">baseline</text><line class="median" x1="280.0" x2="280.0" y1="15.0" y2="37.0"/><circle class="dot" cx="280.0" cy="17.0" r="4.5"/><circle class="hit" cx="280.0" cy="17.0" r="12" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+questions: 5 questions" tabindex="0"/><circle class="dot" cx="280.0" cy="26.0" r="4.5"/><circle class="hit" cx="280.0" cy="26.0" r="12" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+questions: 5 questions" tabindex="0"/><circle class="dot" cx="280.0" cy="35.0" r="4.5"/><circle class="hit" cx="280.0" cy="35.0" r="12" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+questions: 5 questions" tabindex="0"/><text x="480" y="30.0">med 5</text><text class="ink" x="0" y="66.0">haiku</text><circle class="dot" cx="280.0" cy="57.5" r="4.5"/><circle class="hit" cx="280.0" cy="57.5" r="12" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+questions: 5 questions" tabindex="0"/><circle class="dot" cx="280.0" cy="66.5" r="4.5"/><circle class="hit" cx="280.0" cy="66.5" r="12" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+questions: 5 questions" tabindex="0"/><circle class="hollow" cx="458" cy="62.0" r="4.5" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+questions: NOT JUDGEABLE, the answer can&#x27;t be read" tabindex="0"/><text x="480" y="60.0">no median, 1 NOT JUDGEABLE</text><text class="faint" x="480" y="74.0">undetermined</text></svg></div><details><summary>the values as a table</summary><table><tr><th></th><th>1</th><th>2</th><th>3</th><th>case summary</th><th>against the baseline</th></tr><tr><th class="row">baseline</th><td>5</td><td>5</td><td>5</td><td class="summary">5, 5, 5  med 5</td><td class="change"></td></tr><tr><th class="row">haiku</th><td>5</td><td>5</td><td>NOT JUDGEABLE</td><td class="summary">5, 5  incomplete: 1 NOT JUDGEABLE</td><td class="change">undetermined</td></tr></table></details><h4 class="number">question-load@1: words</h4><div class="scroll"><svg viewBox="0 0 700 116" style="max-width: 700px"><line class="gridline" x1="120.0" x2="120.0" y1="4" y2="80"/><line class="gridline" x1="184.0" x2="184.0" y1="4" y2="80"/><line class="gridline" x1="248.0" x2="248.0" y1="4" y2="80"/><line class="gridline" x1="312.0" x2="312.0" y1="4" y2="80"/><line class="gridline" x1="376.0" x2="376.0" y1="4" y2="80"/><line class="gridline" x1="440.0" x2="440.0" y1="4" y2="80"/><line class="axis" x1="120" x2="440" y1="80" y2="80"/><text x="120.0" y="95" text-anchor="middle">140</text><text x="184.0" y="95" text-anchor="middle">150</text><text x="248.0" y="95" text-anchor="middle">160</text><text x="312.0" y="95" text-anchor="middle">170</text><text x="376.0" y="95" text-anchor="middle">180</text><text x="440.0" y="95" text-anchor="middle">190</text><text class="faint" x="440" y="110" text-anchor="end">words</text><text class="ink" x="0" y="30.0">baseline</text><line class="range" x1="152.0" x2="203.2" y1="26.0" y2="26.0"/><line class="median" x1="177.6" x2="177.6" y1="15.0" y2="37.0"/><circle class="dot" cx="203.2" cy="26.0" r="4.5"/><circle class="hit" cx="203.2" cy="26.0" r="12" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+words: 153 words" tabindex="0"/><circle class="dot" cx="177.6" cy="26.0" r="4.5"/><circle class="hit" cx="177.6" cy="26.0" r="12" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+words: 149 words" tabindex="0"/><circle class="dot" cx="152.0" cy="26.0" r="4.5"/><circle class="hit" cx="152.0" cy="26.0" r="12" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+words: 145 words" tabindex="0"/><text x="480" y="30.0">med 149</text><text class="ink" x="0" y="66.0">haiku</text><line class="range" x1="254.4" x2="382.4" y1="62.0" y2="62.0"/><circle class="dot" cx="382.4" cy="62.0" r="4.5"/><circle class="hit" cx="382.4" cy="62.0" r="12" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+words: 181 words" tabindex="0"/><circle class="dot" cx="254.4" cy="62.0" r="4.5"/><circle class="hit" cx="254.4" cy="62.0" r="12" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+words: 161 words" tabindex="0"/><circle class="hollow" cx="458" cy="62.0" r="4.5" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+words: NOT JUDGEABLE, the answer can&#x27;t be read" tabindex="0"/><text x="480" y="60.0">no median, 1 NOT JUDGEABLE</text><text class="faint" x="480" y="74.0">undetermined</text></svg></div><details><summary>the values as a table</summary><table><tr><th></th><th>1</th><th>2</th><th>3</th><th>case summary</th><th>against the baseline</th></tr><tr><th class="row">baseline</th><td>153</td><td>149</td><td>145</td><td class="summary">145, 149, 153  med 149</td><td class="change"></td></tr><tr><th class="row">haiku</th><td>181</td><td>161</td><td>NOT JUDGEABLE</td><td class="summary">161, 181  incomplete: 1 NOT JUDGEABLE</td><td class="change">undetermined</td></tr></table></details><h4 class="number">question-load@1: longest question (words)</h4><div class="scroll"><svg viewBox="0 0 700 116" style="max-width: 700px"><line class="gridline" x1="120.0" x2="120.0" y1="4" y2="80"/><line class="gridline" x1="200.0" x2="200.0" y1="4" y2="80"/><line class="gridline" x1="280.0" x2="280.0" y1="4" y2="80"/><line class="gridline" x1="360.0" x2="360.0" y1="4" y2="80"/><line class="gridline" x1="440.0" x2="440.0" y1="4" y2="80"/><line class="axis" x1="120" x2="440" y1="80" y2="80"/><text x="120.0" y="95" text-anchor="middle">30</text><text x="200.0" y="95" text-anchor="middle">35</text><text x="280.0" y="95" text-anchor="middle">40</text><text x="360.0" y="95" text-anchor="middle">45</text><text x="440.0" y="95" text-anchor="middle">50</text><text class="faint" x="440" y="110" text-anchor="end">words</text><text class="ink" x="0" y="30.0">baseline</text><line class="range" x1="168.0" x2="280.0" y1="26.0" y2="26.0"/><line class="median" x1="264.0" x2="264.0" y1="15.0" y2="37.0"/><circle class="dot" cx="264.0" cy="26.0" r="4.5"/><circle class="hit" cx="264.0" cy="26.0" r="12" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+longest question: 39 words" tabindex="0"/><circle class="dot" cx="168.0" cy="26.0" r="4.5"/><circle class="hit" cx="168.0" cy="26.0" r="12" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+longest question: 33 words" tabindex="0"/><circle class="dot" cx="280.0" cy="26.0" r="4.5"/><circle class="hit" cx="280.0" cy="26.0" r="12" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+longest question: 40 words" tabindex="0"/><text x="480" y="30.0">med 39</text><text class="ink" x="0" y="66.0">haiku</text><line class="range" x1="312.0" x2="408.0" y1="62.0" y2="62.0"/><circle class="dot" cx="408.0" cy="62.0" r="4.5"/><circle class="hit" cx="408.0" cy="62.0" r="12" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+longest question: 48 words" tabindex="0"/><circle class="dot" cx="312.0" cy="62.0" r="4.5"/><circle class="hit" cx="312.0" cy="62.0" r="12" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+longest question: 42 words" tabindex="0"/><circle class="hollow" cx="458" cy="62.0" r="4.5" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+longest question: NOT JUDGEABLE, the answer can&#x27;t be read" tabindex="0"/><text x="480" y="60.0">no median, 1 NOT JUDGEABLE</text><text class="faint" x="480" y="74.0">undetermined</text></svg></div><details><summary>the values as a table</summary><table><tr><th></th><th>1</th><th>2</th><th>3</th><th>case summary</th><th>against the baseline</th></tr><tr><th class="row">baseline</th><td>39</td><td>33</td><td>40</td><td class="summary">33, 39, 40  med 39</td><td class="change"></td></tr><tr><th class="row">haiku</th><td>48</td><td>42</td><td>NOT JUDGEABLE</td><td class="summary">42, 48  incomplete: 1 NOT JUDGEABLE</td><td class="change">undetermined</td></tr></table></details><h4>question-opening@1: each item's category</h4><div class="legend"><span><span class="key" style="background: var(--s1)"></span>what</span><span><span class="key" style="background: var(--s2)"></span>why</span><span><span class="key" style="background: var(--s3)"></span>how</span></div><div class="scroll"><svg viewBox="0 0 570 148" style="max-width: 570px"><text class="ink" x="0" y="19">baseline</text><text class="faint" x="140" y="19" text-anchor="end">repeat 1</text><path class="s1" d="M150.0,7h150.0v16h-150.0z" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+what: 2 of 5" tabindex="0"/><text class="inside s1" x="225.0" y="19" text-anchor="middle">2</text><path class="s2" d="M302.0,7h74.0v16h-74.0z" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+why: 1 of 5" tabindex="0"/><text class="inside s2" x="339.0" y="19" text-anchor="middle">1</text><path class="s3" d="M378.0,7h148.0a4,4 0 0 1 4,4v8a4,4 0 0 1 -4,4h-148.0z" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+how: 2 of 5" tabindex="0"/><text class="inside s3" x="454.0" y="19" text-anchor="middle">2</text><text x="536.0" y="19">5</text><text class="faint" x="140" y="41" text-anchor="end">repeat 2</text><path class="s1" d="M150.0,29h150.0v16h-150.0z" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+what: 2 of 5" tabindex="0"/><text class="inside s1" x="225.0" y="41" text-anchor="middle">2</text><path class="s2" d="M302.0,29h74.0v16h-74.0z" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+why: 1 of 5" tabindex="0"/><text class="inside s2" x="339.0" y="41" text-anchor="middle">1</text><path class="s3" d="M378.0,29h148.0a4,4 0 0 1 4,4v8a4,4 0 0 1 -4,4h-148.0z" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+how: 2 of 5" tabindex="0"/><text class="inside s3" x="454.0" y="41" text-anchor="middle">2</text><text x="536.0" y="41">5</text><text class="faint" x="140" y="63" text-anchor="end">repeat 3</text><path class="s1" d="M150.0,51h150.0v16h-150.0z" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+what: 2 of 5" tabindex="0"/><text class="inside s1" x="225.0" y="63" text-anchor="middle">2</text><path class="s2" d="M302.0,51h74.0v16h-74.0z" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+why: 1 of 5" tabindex="0"/><text class="inside s2" x="339.0" y="63" text-anchor="middle">1</text><path class="s3" d="M378.0,51h148.0a4,4 0 0 1 4,4v8a4,4 0 0 1 -4,4h-148.0z" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+how: 2 of 5" tabindex="0"/><text class="inside s3" x="454.0" y="63" text-anchor="middle">2</text><text x="536.0" y="63">5</text><text class="ink" x="0" y="93">haiku</text><text class="faint" x="140" y="93" text-anchor="end">repeat 1</text><path class="s1" d="M150.0,81h150.0v16h-150.0z" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+what: 2 of 5" tabindex="0"/><text class="inside s1" x="225.0" y="93" text-anchor="middle">2</text><path class="s2" d="M302.0,81h74.0v16h-74.0z" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+why: 1 of 5" tabindex="0"/><text class="inside s2" x="339.0" y="93" text-anchor="middle">1</text><path class="s3" d="M378.0,81h148.0a4,4 0 0 1 4,4v8a4,4 0 0 1 -4,4h-148.0z" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+how: 2 of 5" tabindex="0"/><text class="inside s3" x="454.0" y="93" text-anchor="middle">2</text><text x="536.0" y="93">5</text><text class="faint" x="140" y="115" text-anchor="end">repeat 2</text><path class="s1" d="M150.0,103h150.0v16h-150.0z" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+what: 2 of 5" tabindex="0"/><text class="inside s1" x="225.0" y="115" text-anchor="middle">2</text><path class="s2" d="M302.0,103h74.0v16h-74.0z" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+why: 1 of 5" tabindex="0"/><text class="inside s2" x="339.0" y="115" text-anchor="middle">1</text><path class="s3" d="M378.0,103h148.0a4,4 0 0 1 4,4v8a4,4 0 0 1 -4,4h-148.0z" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+how: 2 of 5" tabindex="0"/><text class="inside s3" x="454.0" y="115" text-anchor="middle">2</text><text x="536.0" y="115">5</text><text class="faint" x="140" y="137" text-anchor="end">repeat 3</text><text class="faint" x="150" y="137" data-tip="haiku, repeat 3, run 20251126T021934Z-9d9f22
+NOT JUDGEABLE, the answer can&#x27;t be read" tabindex="0">NOT JUDGEABLE</text></svg></div><div class="scroll"><table><tr><th></th><th colspan="4">baseline</th><th colspan="4">haiku</th><th>haiku against baseline</th></tr><tr><th></th><th>1</th><th>2</th><th>3</th><th></th><th>1</th><th>2</th><th>3</th><th></th><th></th></tr><tr><th class="item">AE1, SP1 <span class="muted">question 1</span></th><td class="cat" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+what
+question 1" tabindex="0"><span class="key" style="background: var(--s1)"></span>what</td><td class="cat" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+what
+question 1" tabindex="0"><span class="key" style="background: var(--s1)"></span>what</td><td class="cat" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+what
+question 1" tabindex="0"><span class="key" style="background: var(--s1)"></span>what</td><td class="summary">the same</td><td class="cat" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+what
+question 1" tabindex="0"><span class="key" style="background: var(--s1)"></span>what</td><td class="cat gone" data-tip="haiku, repeat 2
+its answer has no item with these ids" tabindex="0">absent</td><td class="cat gone" data-tip="haiku, repeat 3
+no result" tabindex="0">–</td><td class="summary">incomplete: 1 absent, 1 missing</td><td class="change">undetermined</td></tr><tr><th class="item">PS3, U1, U3 <span class="muted">question 2, question 3</span></th><td class="cat" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+how
+question 2" tabindex="0"><span class="key" style="background: var(--s3)"></span>how</td><td class="cat" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+how
+question 3" tabindex="0"><span class="key" style="background: var(--s3)"></span>how</td><td class="cat" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+how
+question 3" tabindex="0"><span class="key" style="background: var(--s3)"></span>how</td><td class="summary">the same</td><td class="cat" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+how
+question 3" tabindex="0"><span class="key" style="background: var(--s3)"></span>how</td><td class="cat" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+how
+question 3" tabindex="0"><span class="key" style="background: var(--s3)"></span>how</td><td class="cat gone" data-tip="haiku, repeat 3
+no result" tabindex="0">–</td><td class="summary">incomplete: 1 missing</td><td class="change">undetermined</td></tr><tr><th class="item">PS3, USR1 <span class="muted">question 3, question 4</span></th><td class="cat" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+why
+question 3" tabindex="0"><span class="key" style="background: var(--s2)"></span>why</td><td class="cat" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+why
+question 4" tabindex="0"><span class="key" style="background: var(--s2)"></span>why</td><td class="cat" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+why
+question 4" tabindex="0"><span class="key" style="background: var(--s2)"></span>why</td><td class="summary">the same</td><td class="cat" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+why
+question 4" tabindex="0"><span class="key" style="background: var(--s2)"></span>why</td><td class="cat" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+why
+question 4" tabindex="0"><span class="key" style="background: var(--s2)"></span>why</td><td class="cat gone" data-tip="haiku, repeat 3
+no result" tabindex="0">–</td><td class="summary">incomplete: 1 missing</td><td class="change">undetermined</td></tr><tr><th class="item">K1, SP4 <span class="muted">question 4, question 2</span></th><td class="cat" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+what
+question 4" tabindex="0"><span class="key" style="background: var(--s1)"></span>what</td><td class="cat" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+what
+question 2" tabindex="0"><span class="key" style="background: var(--s1)"></span>what</td><td class="cat" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+what
+question 2" tabindex="0"><span class="key" style="background: var(--s1)"></span>what</td><td class="summary">the same</td><td class="cat" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+what
+question 2" tabindex="0"><span class="key" style="background: var(--s1)"></span>what</td><td class="cat" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+what
+question 2" tabindex="0"><span class="key" style="background: var(--s1)"></span>what</td><td class="cat gone" data-tip="haiku, repeat 3
+no result" tabindex="0">–</td><td class="summary">incomplete: 1 missing</td><td class="change">undetermined</td></tr><tr><th class="item">CTL2, K2, U1, U4 <span class="muted">question 5</span></th><td class="cat" data-tip="baseline, repeat 1, run 20251126T021532Z-a1af38
+how
+question 5" tabindex="0"><span class="key" style="background: var(--s3)"></span>how</td><td class="cat" data-tip="baseline, repeat 2, run 20251126T021712Z-7d866d
+how
+question 5" tabindex="0"><span class="key" style="background: var(--s3)"></span>how</td><td class="cat" data-tip="baseline, repeat 3, run 20251126T021851Z-49e426
+how
+question 5" tabindex="0"><span class="key" style="background: var(--s3)"></span>how</td><td class="summary">the same</td><td class="cat" data-tip="haiku, repeat 1, run 20251126T021613Z-7a1c1a
+how
+question 5" tabindex="0"><span class="key" style="background: var(--s3)"></span>how</td><td class="cat" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+how
+question 5" tabindex="0"><span class="key" style="background: var(--s3)"></span>how</td><td class="cat gone" data-tip="haiku, repeat 3
+no result" tabindex="0">–</td><td class="summary">incomplete: 1 missing</td><td class="change">undetermined</td></tr><tr><th class="item">SP1 <span class="muted">question 1</span></th><td class="cat gone" data-tip="baseline, repeat 1
+its answer has no item with these ids" tabindex="0">absent</td><td class="cat gone" data-tip="baseline, repeat 2
+its answer has no item with these ids" tabindex="0">absent</td><td class="cat gone" data-tip="baseline, repeat 3
+its answer has no item with these ids" tabindex="0">absent</td><td class="summary">incomplete: 3 absent</td><td class="cat gone" data-tip="haiku, repeat 1
+its answer has no item with these ids" tabindex="0">absent</td><td class="cat" data-tip="haiku, repeat 2, run 20251126T021756Z-814d67
+what
+question 1" tabindex="0"><span class="key" style="background: var(--s1)"></span>what</td><td class="cat gone" data-tip="haiku, repeat 3
+no result" tabindex="0">–</td><td class="summary">incomplete: 1 absent, 1 missing</td><td class="change">undetermined</td></tr></table></div><details><summary>the counts as a table</summary><table><tr><th></th><th>baseline</th><th>haiku</th><th>haiku against baseline</th></tr><tr><th class="row">what</th><td class="summary">2, 2, 2  med 2</td><td class="summary">2, 2  incomplete: 1 NOT JUDGEABLE</td><td class="change">undetermined</td></tr><tr><th class="row">why</th><td class="summary">1, 1, 1  med 1</td><td class="summary">1, 1  incomplete: 1 NOT JUDGEABLE</td><td class="change">undetermined</td></tr><tr><th class="row">how</th><td class="summary">2, 2, 2  med 2</td><td class="summary">2, 2  incomplete: 1 NOT JUDGEABLE</td><td class="change">undetermined</td></tr></table></details></section><h2>Missing</h2><details><summary>12 case summaries have a repeat with no value</summary><ul><li>ap-understanding-haiku-compare-measures@1, haiku, ap-fictitious-vendor-fy25@10, question-load@1/questions: 5, 5  incomplete: 1 NOT JUDGEABLE</li><li>ap-understanding-haiku-compare-measures@1, haiku, ap-fictitious-vendor-fy25@10, question-load@1/words: 161, 181  incomplete: 1 NOT JUDGEABLE</li><li>ap-understanding-haiku-compare-measures@1, haiku, ap-fictitious-vendor-fy25@10, question-load@1/longest question: 42, 48  incomplete: 1 NOT JUDGEABLE</li><li>ap-understanding-haiku-compare-measures@1, haiku, ap-fictitious-vendor-fy25@10, question-opening@1/what: 2, 2  incomplete: 1 NOT JUDGEABLE</li><li>ap-understanding-haiku-compare-measures@1, haiku, ap-fictitious-vendor-fy25@10, question-opening@1/why: 1, 1  incomplete: 1 NOT JUDGEABLE</li><li>ap-understanding-haiku-compare-measures@1, haiku, ap-fictitious-vendor-fy25@10, question-opening@1/how: 2, 2  incomplete: 1 NOT JUDGEABLE</li><li>ap-understanding-haiku-compare-measures@1, haiku, ap-fictitious-vendor-fy25@10, question-opening@1/who: 0, 0  incomplete: 1 NOT JUDGEABLE</li><li>ap-understanding-haiku-compare-measures@1, haiku, ap-fictitious-vendor-fy25@10, question-opening@1/when: 0, 0  incomplete: 1 NOT JUDGEABLE</li><li>ap-understanding-haiku-compare-measures@1, haiku, ap-fictitious-vendor-fy25@10, question-opening@1/where: 0, 0  incomplete: 1 NOT JUDGEABLE</li><li>ap-understanding-haiku-compare-measures@1, haiku, ap-fictitious-vendor-fy25@10, question-opening@1/which: 0, 0  incomplete: 1 NOT JUDGEABLE</li><li>ap-understanding-haiku-compare-measures@1, haiku, ap-fictitious-vendor-fy25@10, question-opening@1/yes/no: 0, 0  incomplete: 1 NOT JUDGEABLE</li><li>ap-understanding-haiku-compare-measures@1, haiku, ap-fictitious-vendor-fy25@10, question-opening@1/other: 0, 0  incomplete: 1 NOT JUDGEABLE</li></ul></details></main><div id="tip" role="tooltip" hidden></div><script>
+const tip = document.getElementById("tip");
+function show(event) {
+  const mark = event.target.closest("[data-tip]");
+  if (!mark) return;
+  tip.textContent = mark.dataset.tip;
+  tip.hidden = false;
+  const box = mark.getBoundingClientRect();
+  const below = box.bottom + 6 + tip.offsetHeight < innerHeight;
+  tip.style.left = Math.max(8, Math.min(box.left, innerWidth - tip.offsetWidth - 8)) + "px";
+  tip.style.top = (below ? box.bottom + 6 : box.top - tip.offsetHeight - 6) + "px";
+}
+function hide(event) {
+  if (event.target.closest("[data-tip]")) tip.hidden = true;
+}
+document.addEventListener("pointerover", show);
+document.addEventListener("focusin", show);
+document.addEventListener("pointerout", hide);
+document.addEventListener("focusout", hide);
+</script></body></html>

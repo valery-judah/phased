@@ -1,0 +1,17 @@
+# System: transaction streams, with JSON output, four statuses and multi-stream sources.
+# 2.1 uses streams@2.1, and max_output_tokens 16000 for models that reason at medium.
+kind: pipeline
+id: je-streams
+version: "2.1"
+engine: phased@0.13.0
+
+inputs:
+  population: je-population@1
+
+output_format: transaction-streams@1    # checked in evaluation/evals/streams.py
+
+phases:
+  - id: streams
+    prompt: streams@2.1
+    receives: [population.scope, population.views]
+    max_output_tokens: 16000

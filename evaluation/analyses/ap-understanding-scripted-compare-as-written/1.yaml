@@ -1,0 +1,19 @@
+# Analysis manifest: the question of ap-understanding-scripted-compare@1, as two
+# conditions. Written on 2025-11-25, before the experiment ran. What was known then: the
+# first Sonnet answer fails `as written` of numbers@1 and `names its rows` of
+# question-form@1 (ap-understanding-sonnet-repeat-rules@1). The reference answer had not
+# been judged by understanding-rules@1.
+kind: analysis
+id: ap-understanding-scripted-compare-as-written
+version: "1"
+experiment: ap-understanding-scripted-compare@1
+judgings:
+  - ap-understanding-scripted-compare-checks@1
+  - ap-understanding-scripted-compare-rules@1
+baseline: planted   # the arm the reference answer is compared with
+rule: ranges@1      # a case changed when each arm's repeats agree and the arms differ
+conditions:
+  - reads: numbers@1/as written
+    expect: improved
+  - reads: others     # every other check of the two judgings
+    expect: not worsened

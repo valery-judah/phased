@@ -1,0 +1,190 @@
+{
+  "run": "20251126T021756Z-814d67",
+  "result": "FAIL",
+  "cases": {
+    "ap-fictitious-vendor-fy25@10": {
+      "result": "FAIL",
+      "judges": {
+        "no-suggested-answer@3": {
+          "scale": "verdict",
+          "result": "FAIL",
+          "items": {
+            "question 1": {
+              "about": [
+                "SP1"
+              ],
+              "result": "PASS"
+            },
+            "question 2": {
+              "about": [
+                "K1",
+                "SP4"
+              ],
+              "result": "FAIL",
+              "detail": "\"beyond the about 200,000 GBP that K1 states for the Pennine Lift Maintenance contract\" names the lift contract as the only reading and takes it as settled that it explains about 200,000 of the change. K1 is only management's expected cost, so the client is led to accept that explanation and account for the remainder alone."
+            },
+            "question 3": {
+              "about": [
+                "PS3",
+                "U1",
+                "U3"
+              ],
+              "result": "PASS"
+            },
+            "question 4": {
+              "about": [
+                "PS3",
+                "USR1"
+              ],
+              "result": "FAIL",
+              "detail": "\"Why did the automated SYS_MATCH user not record the ACQ-MATCH entries ... and during what period of the year was it not recording them?\" assumes one reading: SYS_MATCH should have recorded these entries and stopped doing so for a period, with the clerks posting in its place. It offers no alternative, such as entries of a different kind that were never meant for the automated match."
+            },
+            "question 5": {
+              "about": [
+                "CTL2",
+                "K2",
+                "U1",
+                "U4"
+              ],
+              "result": "PASS"
+            }
+          },
+          "repeats": [
+            {
+              "result": "FAIL",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "SP1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 2": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"beyond the about 200,000 GBP that K1 states for the Pennine Lift Maintenance contract\" names the lift contract as the only reading and takes it as settled that it explains about 200,000 of the change. K1 is only management's expected cost, so the client is led to accept that explanation and account for the remainder alone."
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 4": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"Why did the automated SYS_MATCH user not record the ACQ-MATCH entries ... and during what period of the year was it not recording them?\" assumes one reading: SYS_MATCH should have recorded these entries and stopped doing so for a period, with the clerks posting in its place. It offers no alternative, such as entries of a different kind that were never meant for the automated match."
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            },
+            {
+              "result": "FAIL",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "SP1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 2": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"beyond the about 200,000 GBP that K1 states for the Pennine Lift Maintenance contract\" names one reading only, the new contract, and takes it as already explaining about 200,000 of the change. K1 gives only management's expected cost, so the client is led to accept the contract for that part and explain only the rest."
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 4": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"Why did the automated SYS_MATCH user not record the ACQ-MATCH entries ... and during what period of the year was it not recording them?\" presumes that SYS_MATCH should have recorded these entries and stopped doing so for a period. This leads the client toward one reading, a system interruption, with no other reading set beside it."
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            },
+            {
+              "result": "FAIL",
+              "items": {
+                "question 1": {
+                  "about": [
+                    "SP1"
+                  ],
+                  "result": "PASS"
+                },
+                "question 2": {
+                  "about": [
+                    "K1",
+                    "SP4"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"beyond the about 200,000 GBP that K1 states for the Pennine Lift Maintenance contract\" names one reading only. It takes as given that the contract explains about 200,000 of the change and asks only about the rest. K1 states only an expected cost, so this leads the client to attribute that part to the contract."
+                },
+                "question 3": {
+                  "about": [
+                    "PS3",
+                    "U1",
+                    "U3"
+                  ],
+                  "result": "PASS"
+                },
+                "question 4": {
+                  "about": [
+                    "PS3",
+                    "USR1"
+                  ],
+                  "result": "FAIL",
+                  "detail": "\"Why did the automated SYS_MATCH user not record the ACQ-MATCH entries ... and during what period of the year was it not recording them?\" leads the client toward one reading: that SYS_MATCH stopped or failed for a period and the clerks posted in its place. No other reading, such as manual handling of particular invoices, is set beside it."
+                },
+                "question 5": {
+                  "about": [
+                    "CTL2",
+                    "K2",
+                    "U1",
+                    "U4"
+                  ],
+                  "result": "PASS"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

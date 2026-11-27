@@ -17,7 +17,7 @@ Possible way forward: step back and see clearly where we are. Group the symptoms
 We'll work in four layers, from the top down. Each layer depends on the one before it.
 
 1. **The product.** Settle the framing and the vision of the product: what's important for us and what isn't ([[docs/product/framing|the product framing]]).
-2. **The evaluation framework.** Choose a framework that turns what's important for the product into what we check and how, for example [this evaluation framework](https://valery.tech/ai-engineering/evaluation/framework/).
+2. **The evaluation framework.** Choose a framework that turns what's important for the product into what we check and how, for example [this evaluation framework](https://valery.tech/ai-engineering/evaluation/framework-v1/).
 3. **Tools and agreements.** Build the parts that do the work, each one separate: the runner, which runs a system on cases and keeps the records; the evaluation, which evaluators those records; the artifacts and their schemas; and the documents and agreements on how we manage all of them.
 4. **Experimentation.** Decide how we use the runner and the evaluation to understand the product: what we run, how many times, and what we compare.
 
@@ -35,20 +35,20 @@ The next aspect is the system itself. It may not be deployed yet, or it may be d
 
 ### second-step
 
-First, we should take the reasoning and the justification from discovery and delivery, and check whether we can apply them to our system ([discovery and delivery](https://valery.tech/ai-engineering/evaluation/framework/introduction/#evaluation-in-discovery-and-delivery)).
+First, we should take the reasoning and the justification from discovery and delivery, and check whether we can apply them to our system ([discovery and delivery](https://valery.tech/ai-engineering/evaluation/framework-v1/introduction/#evaluation-in-discovery-and-delivery)).
 
 We concentrate on discovery: we learn what we don't know yet. We don't yet know what a right answer is in every part, or which version of the system is better. So we try a candidate system, compare alternatives, find where it stops working, and find failures and missing assumptions. Delivery comes later, when auditors depend on the system.
 
-We work on discovery in the offline plane: we run the system on cases we wrote or simulated, with a fixed configuration, and nothing reaches a live auditor or a live engagement ([offline plane](https://valery.tech/ai-engineering/evaluation/framework/evaluation-subsystem/#where-evaluation-runs)). The offline plane serves several purposes: discovery, fast experiments, regression checks, comparing candidates, evidence for a release, checking evaluators, and failure analysis. Its limit is coverage: it shows only what our cases contain.
+We work on discovery in the offline plane: we run the system on cases we wrote or simulated, with a fixed configuration, and nothing reaches a live auditor or a live engagement ([offline plane](https://valery.tech/ai-engineering/evaluation/framework-v1/evaluation-subsystem/#where-evaluation-runs)). The offline plane serves several purposes: discovery, fast experiments, regression checks, comparing candidates, evidence for a release, checking evaluators, and failure analysis. Its limit is coverage: it shows only what our cases contain.
 
 From these purposes we take two, and build the runner, the evals and control panels for them:
 
 1. **Discovery.** Run the system on cases and read what it does, to find failures, missing assumptions and where it stops working.
-2. **Experiments that check a hypothesis.** State a hypothesis, make a candidate, run it offline, judge it, and then revise it or keep it ([offline feedback path](https://valery.tech/ai-engineering/evaluation/framework/conceptualization/)). This needs the same cases run on the candidate and on the version before it.
+2. **Experiments that check a hypothesis.** State a hypothesis, make a candidate, run it offline, judge it, and then revise it or keep it ([offline feedback path](https://valery.tech/ai-engineering/evaluation/framework-v1/conceptualization/)). This needs the same cases run on the candidate and on the version before it.
 
 The other purposes, such as regression checks and evidence for a release, belong to delivery and come later.
 
-Our framework also says the first evaluation doesn't need a platform, a large data set or automated evaluators ([start with the smallest useful evaluation](https://valery.tech/ai-engineering/evaluation/framework/introduction/#start-with-the-smallest-useful-evaluation)). So we build the parts the next experiment needs, and add more when we have to repeat the same experiment.
+Our framework also says the first evaluation doesn't need a platform, a large data set or automated evaluators ([start with the smallest useful evaluation](https://valery.tech/ai-engineering/evaluation/framework-v1/introduction/#start-with-the-smallest-useful-evaluation)). So we build the parts the next experiment needs, and add more when we have to repeat the same experiment.
 
 ---
 So far we've built the layer underneath: the infrastructure, the artifacts, and the method for building them. That layer isolates the product, the system under test, and the isolation is one of the reasons we spent so much time on it: it lets us experiment with the system and work with it quickly ([[#What isolating the system gives us|what isolation gives us]]). Next we work with the product, to learn what it is, what it can become, and what's important for us in it. This work has many sides, and these words name them: evaluate, explore, understand, examine, start, build, deploy, experiment with, access.
@@ -158,30 +158,30 @@ So we are working now on the minimal experiment model. What is the result? And w
 
 ## Symptoms of comparing whole answers
 
-The symptoms fall into four groups: judging one answer, the golden truth itself, reading many results together, and the set of cases. These are four parts of an evaluation in the [evaluation framework](https://valery.tech/ai-engineering/evaluation/framework/). The framework doesn't list the symptoms; each link below points to the part of it that explains the symptom.
+The symptoms fall into four groups: judging one answer, the golden truth itself, reading many results together, and the set of cases. These are four parts of an evaluation in the [evaluation framework](https://valery.tech/ai-engineering/evaluation/framework-v1/). The framework doesn't list the symptoms; each link below points to the part of it that explains the symptom.
 
 ### Judging one answer
 
-- **A fail doesn't say where the answer is wrong.** Our answer has four parts: the streams, the changes, the questions, and what the system can't assess. One fail or one score covers a row put in the wrong stream, a missed question and a note in other words alike. A mistake early in the answer, such as a wrong stream, also makes the later parts wrong, so the fail shows the effects and hides where they started ([failure understanding](https://valery.tech/ai-engineering/evaluation/framework/20-error-analysis/#purpose)).
-- **Right answers fail.** A task often has more than one right answer. Ours can number the streams in another order, and word each question in its own way. An exact match fails all of these ([reference-based judgment](https://valery.tech/ai-engineering/evaluation/framework/30-judgment-and-findings/#judgment-methods)).
+- **A fail doesn't say where the answer is wrong.** Our answer has four parts: the streams, the changes, the questions, and what the system can't assess. One fail or one score covers a row put in the wrong stream, a missed question and a note in other words alike. A mistake early in the answer, such as a wrong stream, also makes the later parts wrong, so the fail shows the effects and hides where they started ([failure understanding](https://valery.tech/ai-engineering/evaluation/framework-v1/20-error-analysis/#purpose)).
+- **Right answers fail.** A task often has more than one right answer. Ours can number the streams in another order, and word each question in its own way. An exact match fails all of these ([reference-based judgment](https://valery.tech/ai-engineering/evaluation/framework-v1/30-judgment-and-findings/#judgment-methods)).
 - **Wrong answers pass.** A similarity score counts how close the words are. An answer that matches the golden truth everywhere except one amount scores high, and in an audit that one amount can make the answer wrong.
-- **Nobody knows how often the LLM judge is wrong.** A model that decides whether two answers agree can accept other wording. It's a model too, so it can miss a wrong amount or reject a right answer. Checking it needs answers that people have already judged, and the team doesn't have them yet ([validating evaluators](https://valery.tech/ai-engineering/evaluation/framework/30-judgment-and-findings/#validate-evaluators)).
+- **Nobody knows how often the LLM judge is wrong.** A model that decides whether two answers agree can accept other wording. It's a model too, so it can miss a wrong amount or reject a right answer. Checking it needs answers that people have already judged, and the team doesn't have them yet ([validating evaluators](https://valery.tech/ai-engineering/evaluation/framework-v1/30-judgment-and-findings/#validate-evaluators)).
 
 ### The golden truth itself
 
 - **When the answer and the golden truth differ, nobody can say which one is wrong.** The golden truth holds the expected values. The reasons for each value stay with the person who wrote it, so settling a difference means working the case out again.
-- **Some differences are questions the rules never settled.** Where the prompt doesn't say what the right value is, the golden truth holds one person's choice, and it looks the same as the values the rules decide. In our case, the prompt doesn't say how far the payments, SP6, are covered ([[data/cases/ap-fictitious-vendor-fy25/10/golden/README|the case's golden answer]]). The framework asks for such a gap to be recorded ([the basis for judgment](https://valery.tech/ai-engineering/evaluation/framework/30-judgment-and-findings/#start-with-a-basis-for-judgment)).
-- **It goes out of date.** A change to the prompt's rules or to the output format can change the right answer. Nothing in the golden truth says which value follows from which rule, so the team writes it again, or keeps comparing with the old one ([keeping the evaluation work reliable](https://valery.tech/ai-engineering/evaluation/framework/conceptualization/#e6-keep-the-evaluation-work-reliable)).
+- **Some differences are questions the rules never settled.** Where the prompt doesn't say what the right value is, the golden truth holds one person's choice, and it looks the same as the values the rules decide. In our case, the prompt doesn't say how far the payments, SP6, are covered ([[data/cases/ap-fictitious-vendor-fy25/10/golden/README|the case's golden answer]]). The framework asks for such a gap to be recorded ([the basis for judgment](https://valery.tech/ai-engineering/evaluation/framework-v1/30-judgment-and-findings/#start-with-a-basis-for-judgment)).
+- **It goes out of date.** A change to the prompt's rules or to the output format can change the right answer. Nothing in the golden truth says which value follows from which rule, so the team writes it again, or keeps comparing with the old one ([keeping the evaluation work reliable](https://valery.tech/ai-engineering/evaluation/framework-v1/conceptualization/#e6-keep-the-evaluation-work-reliable)).
 
 ### Reading many results together
 
-- **A score that moves doesn't say what moved.** After a change to the prompt the score goes up or down. It doesn't say which part of the answer changed, or why ([findings](https://valery.tech/ai-engineering/evaluation/framework/30-judgment-and-findings/#findings)).
-- **A fail doesn't say what to change.** The fault can be in the prompt, the golden truth, the case or the evaluator, and each needs a different fix ([routing findings by what must change](https://valery.tech/ai-engineering/evaluation/framework/30-judgment-and-findings/#route-findings-by-what-must-change)).
+- **A score that moves doesn't say what moved.** After a change to the prompt the score goes up or down. It doesn't say which part of the answer changed, or why ([findings](https://valery.tech/ai-engineering/evaluation/framework-v1/30-judgment-and-findings/#findings)).
+- **A fail doesn't say what to change.** The fault can be in the prompt, the golden truth, the case or the evaluator, and each needs a different fix ([routing findings by what must change](https://valery.tech/ai-engineering/evaluation/framework-v1/30-judgment-and-findings/#route-findings-by-what-must-change)).
 - **Failures that come back don't show.** The same failure on ten cases shows as ten separate fails. Nobody sees that it's one kind of failure, or how often it happens, so the team can't fix the most common ones first.
 
 ### The set of cases
 
-- **The set stays small.** Each golden truth takes an expert's time, as much for the tenth case as for the first. So the set covers few situations, and a pass says nothing about the situations it leaves out ([coverage](https://valery.tech/ai-engineering/evaluation/framework/coverage-and-case-design/#decide-where-the-set-needs-more-coverage)).
+- **The set stays small.** Each golden truth takes an expert's time, as much for the tenth case as for the first. So the set covers few situations, and a pass says nothing about the situations it leaves out ([coverage](https://valery.tech/ai-engineering/evaluation/framework-v1/coverage-and-case-design/#decide-where-the-set-needs-more-coverage)).
 - **Each case runs once.** A model can give different answers to the same input. With one run per case, when the score changes after a change to the prompt, the team can't tell whether the change helped or the score only varied between runs.
 
 ## Where comparing whole answers gets stuck

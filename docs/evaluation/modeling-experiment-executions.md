@@ -4,7 +4,7 @@ Exported from a shared ChatGPT conversation (gpt-6-2-thinking, 2025-11-25). ([[#
 
 Embedded visuals have been converted to Markdown diagrams and tables.
 
-Related: [Evidence model for AI evaluation](https://valery.tech/ai-engineering/evaluation/framework/evidence-model/); [Evaluation harness and workspace](https://valery.tech/ai-engineering/evaluation/framework/evaluation-subsystem/#harness-and-wider-workspace); [Judgment and findings](https://valery.tech/ai-engineering/evaluation/framework/30-judgment-and-findings/).
+Related: [Evidence model for AI evaluation](https://valery.tech/ai-engineering/evaluation/framework-v1/evidence-model/); [Evaluation harness and workspace](https://valery.tech/ai-engineering/evaluation/framework-v1/evaluation-subsystem/#harness-and-wider-workspace); [Judgment and findings](https://valery.tech/ai-engineering/evaluation/framework-v1/30-judgment-and-findings/).
 
 ## User
 

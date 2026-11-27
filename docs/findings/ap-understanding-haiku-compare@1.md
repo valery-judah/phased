@@ -2,7 +2,7 @@
 
 ## What this page is
 
-The finding of one experiment, in words: what its results support, what they don't, and how far the evaluators can be trusted. It is kept in Git, since `runs/` is not. Written by hand on 2025-11-25 from the result files, before the analysis code was changed; the LLM judges' results on Haiku's third answer, and the section "After the analysis changed", were added the same night. Its fields are those of the minimum judgment record in the evaluation framework's page on judgment and findings ([Judgment and findings](https://valery.tech/ai-engineering/evaluation/framework/30-judgment-and-findings/)), with four added: when the conditions were written, the judgings not read, what the design could and couldn't have shown, and the status of each evaluator and reference.
+The finding of one experiment, in words: what its results support, what they don't, and how far the evaluators can be trusted. It is kept in Git, since `runs/` is not. Written by hand on 2025-11-25 from the result files, before the analysis code was changed; the LLM judges' results on Haiku's third answer, and the section "After the analysis changed", were added the same night. Its fields are those of the minimum judgment record in the evaluation framework's page on judgment and findings ([Judgment and findings](https://valery.tech/ai-engineering/evaluation/framework-v1/30-judgment-and-findings/)), with four added: when the conditions were written, the judgings not read, what the design could and couldn't have shown, and the status of each evaluator and reference.
 
 The experiment is [1.yaml](../../evaluation/experiments/ap-understanding-haiku-compare/1.yaml). How its results are summed up is in [[docs/evaluation/analysis|analysis: how it works]].
 

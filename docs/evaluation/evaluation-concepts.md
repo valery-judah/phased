@@ -13,7 +13,7 @@ The companion page [evaluation-concepts.html](evaluation-concepts.html) draws th
 | Conceptual model | [`evaluation/framework/conceptualization.md`][conceptual] | where evaluation sits: the question, the evaluation basis, and the SUT as a configured system |
 | Automated evaluators | the owner's notes on the course reader, not published | checking an evaluator against a person: alignment, TPR and TNR, and a person's results in three sets; reference-free and reference-based evaluators; a fault of the prompt beside a fault of the model. Chapter 5 of the AI evals course reader, by Husain and Shankar |
 
-The concepts are in the [wallet-evals](https://github.com/valery-judah/wallet-evals) repository, and the evidence model and the conceptual model are on [valery.tech](https://valery.tech/ai-engineering/evaluation/framework/). The notes on automated evaluators are not published, so their links lead to this table. The words of an experiment (purpose, arm, slot, repeat) and of an analysis (case summary, condition, conclusion) are this project's own. Their sources are on the pages that define them: [[docs/evaluation/experiment-model|the experiment model]] and [[docs/evaluation/analysis-model|the analysis model]].
+The concepts are in the [wallet-evals](https://github.com/valery-judah/wallet-evals) repository, and the evidence model and the conceptual model are on [valery.tech](https://valery.tech/ai-engineering/evaluation/framework-v1/). The notes on automated evaluators are not published, so their links lead to this table. The words of an experiment (purpose, arm, slot, repeat) and of an analysis (case summary, condition, conclusion) are this project's own. Their sources are on the pages that define them: [[docs/evaluation/experiment-model|the experiment model]] and [[docs/evaluation/analysis-model|the analysis model]].
 
 ## The stages
 
@@ -392,46 +392,46 @@ The companion page lets the reader add made-up repeats to each arm and see what 
 
 [c-eval-result]: https://github.com/valery-judah/wallet-evals/blob/main/docs/product/concepts.md#evaluation-result
 
-[evidence]: https://valery.tech/ai-engineering/evaluation/framework/evidence-model/
+[evidence]: https://valery.tech/ai-engineering/evaluation/framework-v1/evidence-model/
 
-[e-case]: https://valery.tech/ai-engineering/evaluation/framework/evidence-model/#evaluation-case
+[e-case]: https://valery.tech/ai-engineering/evaluation/framework-v1/evidence-model/#evaluation-case
 
-[e-sample]: https://valery.tech/ai-engineering/evaluation/framework/evidence-model/#production-sample
+[e-sample]: https://valery.tech/ai-engineering/evaluation/framework-v1/evidence-model/#production-sample
 
-[e-execution]: https://valery.tech/ai-engineering/evaluation/framework/evidence-model/#execution
+[e-execution]: https://valery.tech/ai-engineering/evaluation/framework-v1/evidence-model/#execution
 
-[e-trajectory]: https://valery.tech/ai-engineering/evaluation/framework/evidence-model/#trajectory
+[e-trajectory]: https://valery.tech/ai-engineering/evaluation/framework-v1/evidence-model/#trajectory
 
-[e-trace]: https://valery.tech/ai-engineering/evaluation/framework/evidence-model/#trace
+[e-trace]: https://valery.tech/ai-engineering/evaluation/framework-v1/evidence-model/#trace
 
-[e-capture]: https://valery.tech/ai-engineering/evaluation/framework/evidence-model/#capture-contract
+[e-capture]: https://valery.tech/ai-engineering/evaluation/framework-v1/evidence-model/#capture-contract
 
-[e-judgment]: https://valery.tech/ai-engineering/evaluation/framework/evidence-model/#judgment
+[e-judgment]: https://valery.tech/ai-engineering/evaluation/framework-v1/evidence-model/#judgment
 
-[e-statuses]: https://valery.tech/ai-engineering/evaluation/framework/evidence-model/#keep-execution-capture-and-judgment-separate
+[e-statuses]: https://valery.tech/ai-engineering/evaluation/framework-v1/evidence-model/#keep-execution-capture-and-judgment-separate
 
-[e-failure]: https://valery.tech/ai-engineering/evaluation/framework/evidence-model/#failure-knowledge-and-diagnosis
+[e-failure]: https://valery.tech/ai-engineering/evaluation/framework-v1/evidence-model/#failure-knowledge-and-diagnosis
 
-[e-reusable]: https://valery.tech/ai-engineering/evaluation/framework/evidence-model/#reusable-parts-of-evaluation
+[e-reusable]: https://valery.tech/ai-engineering/evaluation/framework-v1/evidence-model/#reusable-parts-of-evaluation
 
-[e-decision]: https://valery.tech/ai-engineering/evaluation/framework/evidence-model/#finding-and-decision
+[e-decision]: https://valery.tech/ai-engineering/evaluation/framework-v1/evidence-model/#finding-and-decision
 
-[j-disagreement]: https://valery.tech/ai-engineering/evaluation/framework/30-judgment-and-findings/#raw-results-labels-and-disagreement
+[j-disagreement]: https://valery.tech/ai-engineering/evaluation/framework-v1/30-judgment-and-findings/#raw-results-labels-and-disagreement
 
-[conceptual]: https://valery.tech/ai-engineering/evaluation/framework/conceptualization/
+[conceptual]: https://valery.tech/ai-engineering/evaluation/framework-v1/conceptualization/
 
-[m-system]: https://valery.tech/ai-engineering/evaluation/framework/conceptualization/#the-ai-system-and-its-execution
+[m-system]: https://valery.tech/ai-engineering/evaluation/framework-v1/conceptualization/#the-ai-system-and-its-execution
 
-[m-needs]: https://valery.tech/ai-engineering/evaluation/framework/conceptualization/#decision-and-knowledge-needs
+[m-needs]: https://valery.tech/ai-engineering/evaluation/framework-v1/conceptualization/#decision-and-knowledge-needs
 
-[m-connects]: https://valery.tech/ai-engineering/evaluation/framework/conceptualization/#what-evaluation-connects
+[m-connects]: https://valery.tech/ai-engineering/evaluation/framework-v1/conceptualization/#what-evaluation-connects
 
-[m-e3]: https://valery.tech/ai-engineering/evaluation/framework/conceptualization/#e3-judge-behavior-when-a-basis-for-judgment-exists
+[m-e3]: https://valery.tech/ai-engineering/evaluation/framework-v1/conceptualization/#e3-judge-behavior-when-a-basis-for-judgment-exists
 
-[m-goals]: https://valery.tech/ai-engineering/evaluation/framework/conceptualization/#evaluation-goals
+[m-goals]: https://valery.tech/ai-engineering/evaluation/framework-v1/conceptualization/#evaluation-goals
 
-[m-routes]: https://valery.tech/ai-engineering/evaluation/framework/conceptualization/#three-feedback-routes
+[m-routes]: https://valery.tech/ai-engineering/evaluation/framework-v1/conceptualization/#three-feedback-routes
 
-[m-product]: https://valery.tech/ai-engineering/evaluation/framework/conceptualization/#product-intent-and-expected-behavior
+[m-product]: https://valery.tech/ai-engineering/evaluation/framework-v1/conceptualization/#product-intent-and-expected-behavior
 
 [automated]: #sources

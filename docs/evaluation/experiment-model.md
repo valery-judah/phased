@@ -84,7 +84,7 @@ When an experiment compares arms, the discipline is the usual one: change one va
 
 ### The basis in our evaluation framework
 
-The evaluation framework is a set of notes published on [valery.tech](https://valery.tech/ai-engineering/evaluation/framework/). It was written before this project, from general reasoning, with no product to try it on. It was read on 2025-11-25 in two directions: what it gives this section, and what this project's experiments show about it.
+The evaluation framework is a set of notes published on [valery.tech](https://valery.tech/ai-engineering/evaluation/framework-v1/). It was written before this project, from general reasoning, with no product to try it on. It was read on 2025-11-25 in two directions: what it gives this section, and what this project's experiments show about it.
 
 What the framework gives each group:
 
@@ -119,19 +119,19 @@ What this project's experiments showed about the framework when it was read on 2
 
 On 2025-11-26 the framework also took the scales, the items and the rule for an answer that can't be read from [[docs/evaluation/evaluators/scales|the scales]].
 
-[f-concept]: https://valery.tech/ai-engineering/evaluation/framework/conceptualization/
+[f-concept]: https://valery.tech/ai-engineering/evaluation/framework-v1/conceptualization/
 
-[f-judgment]: https://valery.tech/ai-engineering/evaluation/framework/30-judgment-and-findings/
+[f-judgment]: https://valery.tech/ai-engineering/evaluation/framework-v1/30-judgment-and-findings/
 
-[f-failure]: https://valery.tech/ai-engineering/evaluation/framework/20-error-analysis/
+[f-failure]: https://valery.tech/ai-engineering/evaluation/framework-v1/20-error-analysis/
 
-[f-coverage]: https://valery.tech/ai-engineering/evaluation/framework/coverage-and-case-design/
+[f-coverage]: https://valery.tech/ai-engineering/evaluation/framework-v1/coverage-and-case-design/
 
-[f-subsystem]: https://valery.tech/ai-engineering/evaluation/framework/evaluation-subsystem/
+[f-subsystem]: https://valery.tech/ai-engineering/evaluation/framework-v1/evaluation-subsystem/
 
-[f-evidence]: https://valery.tech/ai-engineering/evaluation/framework/evidence-model/
+[f-evidence]: https://valery.tech/ai-engineering/evaluation/framework-v1/evidence-model/
 
-[f-production]: https://valery.tech/ai-engineering/evaluation/framework/production-learning/
+[f-production]: https://valery.tech/ai-engineering/evaluation/framework-v1/production-learning/
 
 ### The basis in empirical research methods
 
